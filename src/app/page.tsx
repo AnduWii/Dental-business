@@ -130,11 +130,6 @@ export default function LandingPage() {
               </Link>
             </div>
           </Reveal>
-          <Reveal className="mt-5" delay={320}>
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-              Free setup · No contract · Cancel anytime
-            </p>
-          </Reveal>
         </div>
 
         {/* Live recovery card: the conversation plays itself out on arrival.
