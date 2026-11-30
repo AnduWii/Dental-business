@@ -150,18 +150,12 @@ export default function LandingPage() {
             </div>
             <div className="flex flex-col gap-2.5 bg-[#fbfcfe] p-4">
               <Reveal
-                className="self-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-amber-800"
-                delay={600}
-              >
-                Missed call · 12:41 PM
-              </Reveal>
-              <Reveal
                 className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-[13px] text-white"
                 delay={1000}
               >
                 Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call. How can we help? This
                 is an automated assistant. Reply HUMAN anytime to reach our team.
-                <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70">
+                <div className="mt-1 text-[11px] font-medium text-white/75">
                   Instant text-back
                 </div>
               </Reveal>
@@ -177,7 +171,7 @@ export default function LandingPage() {
               >
                 Thanks, Maria. I&apos;ve marked this urgent and paged the front desk. If they can fit
                 you in today, what time works?
-                <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70">
+                <div className="mt-1 text-[11px] font-medium text-white/75">
                   Autopilot, intake only
                 </div>
               </Reveal>
@@ -192,7 +186,7 @@ export default function LandingPage() {
                 delay={5400}
               >
                 Hi Maria, it&apos;s Sana at the front desk. We can take you at 2:30 today. Want it?
-                <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70">
+                <div className="mt-1 text-[11px] font-medium text-white/75">
                   Your staff, taking over
                 </div>
               </Reveal>
