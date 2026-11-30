@@ -137,6 +137,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   already says "automated"). A patient replying HUMAN flips the thread to human mode, gets a
   confirmation, and the front desk is paged. The intake prompt no longer tells the AI to sound
   "human" and forbids claiming to be a person.
+- **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
+  to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
+  Vercel project moved to the `catchlineservices` team). Use the `www` address for
+  `NEXT_PUBLIC_APP_URL`, Twilio webhooks and Supabase Auth. `env.appUrl()` now strips trailing
+  slashes. **`/admin` has a "Phone number webhooks" panel** (`src/components/WebhookPanel.tsx`,
+  `src/app/admin/webhook-actions.ts`, `src/lib/webhooks.ts`): Check numbers shows where every
+  clinic number points; Re-point sets all of them to the current `NEXT_PUBLIC_APP_URL` in one
+  click (refuses non-https/localhost, audit-logged). After any domain change: update the env var,
+  redeploy, then re-point.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -153,7 +162,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 44 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 54 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -223,7 +232,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 44 unit tests (Vitest)
+npm run test       # 54 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit
