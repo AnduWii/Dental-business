@@ -147,14 +147,19 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   times from the clinic's hours minus busy times on its calendar (any private iCal feed: Google,
   Outlook/365, iCloud, PMS exports; `src/lib/calendar.ts`, only start/end are read) minus times
   already held. If the feed is set but unreadable, no times are offered. The patient's pick is
-  stored as a PENDING `appointments` row (one live hold per slot, unique index) and the AI says
-  it is not booked until the clinic confirms. Staff confirm (optionally changing the time) or
+  RESERVED as a PENDING `appointments` row and the AI says it is not booked until the clinic
+  approves. First come, first served (unique index, one live hold per slot): a later patient who
+  asks for a reserved time is told it's likely unavailable and put on that time's waitlist; when
+  it frees up (staff decline, staff move it, or the first patient switches times) the
+  longest-waiting patient is texted/emailed that it opened up (`src/lib/waitlist.ts`). Staff confirm (optionally changing the time) or
   decline on the conversation page or `/appointments`; confirm texts the patient and emails them
   if they gave an email (needs Resend). Front-desk pages now go to whoever is on shift
   (Settings > Front-desk schedule, `src/lib/roster.ts`), falling back to notify_phone/email, and
-  the end-of-intake page is a full summary (`src/lib/summary.ts`). ⚠️ Before enabling for a real
-  clinic: the Terms say Catchline "does not book appointments" and the Privacy Policy/DPA don't
-  cover patient emails or reading the clinic's calendar; update with counsel.
+  the end-of-intake page is a full summary (`src/lib/summary.ts`). Terms updated 2026-11-30
+  (app + `docs/legal/`): Catchline doesn't book on its own, it reserves times for staff approval.
+  ⚠️ Before enabling for a real clinic: counsel re-review of that Terms change, and the Privacy
+  Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing demo
+  still says the AI never offers times; owner says update it last (not live yet).
 - **AI disclosure + reply HUMAN (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
   `ai_enabled`, the first text-back gets "This is an automated assistant. Reply HUMAN anytime to
   reach our team." appended in code (`src/lib/disclosure.ts`, skipped if the clinic's own message

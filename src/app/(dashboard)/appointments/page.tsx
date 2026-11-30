@@ -19,7 +19,7 @@ export default async function AppointmentsPage() {
   const { data } = await supabase
     .from("appointments")
     .select("*, patient:patients(*)")
-    .in("status", ["pending", "confirmed"])
+    .in("status", ["pending", "confirmed", "waitlisted"])
     .gte("start_at", new Date(Date.now() - 86_400_000).toISOString())
     .order("start_at", { ascending: true })
     .limit(200)
@@ -27,6 +27,7 @@ export default async function AppointmentsPage() {
 
   const list = data ?? [];
   const pending = list.filter((a) => a.status === "pending").length;
+  const waiting = list.filter((a) => a.status === "waitlisted").length;
 
   return (
     <div className="flex h-full flex-col">
@@ -34,7 +35,8 @@ export default async function AppointmentsPage() {
       <header className="border-b border-slate-200 bg-white px-8 py-5">
         <h1 className="text-xl font-semibold text-brand-900">Appointment requests</h1>
         <p className="mt-2 text-sm text-slate-600">
-          <strong>{pending}</strong> waiting for you to confirm.
+          <strong>{pending}</strong> waiting for you to confirm · <strong>{waiting}</strong> on a
+          waitlist for a time someone else reserved first.
         </p>
       </header>
 
@@ -66,6 +68,8 @@ export default async function AppointmentsPage() {
                   <td className="px-4 py-3">
                     {a.status === "pending" ? (
                       <span className="text-amber-700">Pending</span>
+                    ) : a.status === "waitlisted" ? (
+                      <span className="text-slate-500">Waitlist</span>
                     ) : (
                       <span className="text-emerald-700">Confirmed</span>
                     )}

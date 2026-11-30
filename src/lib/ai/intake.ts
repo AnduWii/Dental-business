@@ -38,6 +38,8 @@ export interface IntakeContext {
     slots: Slot[]; // open times the AI may offer (nothing else)
     pendingLabel: string | null; // a request already waiting on the clinic
     hasEmail: boolean; // patient already gave an email
+    requestedByOthers?: Slot[]; // reserved first by someone else (waitlist if picked)
+    offeredLabel?: string | null; // a waitlisted time that just opened up for them
   };
 }
 
@@ -119,9 +121,24 @@ function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] 
       `  requested_slot if they clearly want a different time.`,
     );
   }
+  if (booking.offeredLabel) {
+    lines.push(
+      `- We just told them ${booking.offeredLabel} opened up. If they say yes, set requested_slot to`,
+      `  that time's ISO value from AVAILABLE TIMES.`,
+    );
+  }
   lines.push(``, `AVAILABLE TIMES (label = ISO value):`);
   if (booking.slots.length === 0) lines.push(`(none in the next week)`);
   for (const s of booking.slots) lines.push(`- ${s.label} = ${s.iso}`);
+  const others = booking.requestedByOthers ?? [];
+  if (others.length) {
+    lines.push(
+      ``,
+      `ALREADY REQUESTED BY ANOTHER PATIENT (never offer these; if the patient specifically asks`,
+      `for one, set requested_slot to its ISO value and the system will handle it):`,
+    );
+    for (const s of others) lines.push(`- ${s.label} = ${s.iso}`);
+  }
   return lines;
 }
 
@@ -196,7 +213,9 @@ function coerce(raw: any, ctx: IntakeContext): IntakeResult {
       email: typeof raw?.email === "string" && isValidEmail(raw.email.trim()) ? raw.email.trim() : null,
       requested_slot:
         typeof raw?.requested_slot === "string" &&
-        ctx.booking?.slots.some((s) => s.iso === raw.requested_slot)
+        [...(ctx.booking?.slots ?? []), ...(ctx.booking?.requestedByOthers ?? [])].some(
+          (s) => s.iso === raw.requested_slot,
+        )
           ? raw.requested_slot
           : null,
     },

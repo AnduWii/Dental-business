@@ -11,6 +11,7 @@ import { sendSms } from "@/lib/twilio";
 import { emailPatient } from "@/lib/notify";
 import { normalizeCalendarUrl } from "@/lib/calendar";
 import { parseRoster, ROSTER_ROWS } from "@/lib/roster";
+import { releaseSlot } from "@/lib/waitlist";
 import {
   WEEKDAYS,
   confirmationText,
@@ -318,6 +319,11 @@ export async function confirmAppointment(formData: FormData) {
     return;
   }
 
+  // Staff moved it to another time: the original time is free for the waitlist.
+  if (new Date(startAt).getTime() !== new Date(appt.start_at).getTime()) {
+    await releaseSlot(admin, clinic, appt.start_at);
+  }
+
   const label = formatSlot(startAt, clinic.timezone);
   const text = confirmationText(clinic.name, label);
   await textPatient(ctx, text);
@@ -345,6 +351,8 @@ export async function declineAppointment(formData: FormData) {
 
   await admin.from("appointments").update({ status: "declined" }).eq("id", appt.id);
   await textPatient(ctx, declinedText(clinic.name, formatSlot(appt.start_at, clinic.timezone)));
+  // The time is free again: offer it to the first patient waiting for it.
+  await releaseSlot(admin, clinic, appt.start_at);
 
   await logAudit({
     clinicId: clinic.id,

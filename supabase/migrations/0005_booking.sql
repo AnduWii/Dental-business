@@ -29,7 +29,14 @@ alter table clinics
 alter table patients add column if not exists email text;
 
 do $$ begin
-  create type appointment_status as enum ('pending', 'confirmed', 'declined', 'canceled');
+  create type appointment_status as enum (
+    'pending',     -- reserved, waiting for staff to approve
+    'confirmed',   -- staff approved, patient notified
+    'declined',    -- staff declined, patient asked to pick again
+    'canceled',    -- dropped (patient moved on or took another offer)
+    'waitlisted',  -- wanted a time someone else reserved first
+    'offered'      -- that time freed up and this patient was told
+  );
 exception when duplicate_object then null; end $$;
 
 create table if not exists appointments (
@@ -49,9 +56,11 @@ create table if not exists appointments (
 
 create index if not exists appointments_clinic_start on appointments (clinic_id, start_at);
 create index if not exists appointments_conversation on appointments (conversation_id);
+create index if not exists appointments_waitlist on appointments (clinic_id, start_at, created_at)
+  where status = 'waitlisted';
 
--- One live (pending or confirmed) hold per clinic per start time, so two
--- patients can't both be offered and request the same slot.
+-- One live (pending or confirmed) hold per clinic per start time: first
+-- request wins; later ones for the same time go on the waitlist.
 create unique index if not exists appointments_one_live_hold
   on appointments (clinic_id, start_at)
   where status in ('pending', 'confirmed');

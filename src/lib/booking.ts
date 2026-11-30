@@ -181,3 +181,11 @@ export function confirmationText(clinicName: string, label: string): string {
 export function declinedText(clinicName: string, label: string): string {
   return `Sorry, ${clinicName} can't do ${label} after all. Reply with another day and time that works and we'll find you a spot.`;
 }
+
+export function waitlistedText(label: string): string {
+  return `Sorry, ${label} was just requested by someone else, so it's likely unavailable. Could you pick another time? If it opens up, we'll let you know.`;
+}
+
+export function slotOpenedText(clinicName: string, label: string): string {
+  return `Good news from ${clinicName}: ${label} just opened up. Would you still like it? Reply YES and we'll reserve it for you, or reply with another time.`;
+}

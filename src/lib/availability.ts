@@ -11,6 +11,11 @@ export interface BookingContext {
   slots: Slot[];
   pending: Appointment | null;
   pendingLabel: string | null;
+  // Times another patient reserved first (pending). Asking for one puts this
+  // patient on its waitlist.
+  requestedByOthers: Slot[];
+  // A waitlisted time that opened up and was offered to this patient.
+  offeredLabel: string | null;
   slotMinutes: number;
   calendarError: boolean;
 }
@@ -69,10 +74,34 @@ export async function loadBookingContext(
   const pending =
     (held || []).find((a) => a.conversation_id === conversationId && a.status === "pending") ?? null;
 
+  const seen = new Set<string>();
+  const requestedByOthers: Slot[] = [];
+  for (const a of held || []) {
+    if (a.status !== "pending" || a.conversation_id === conversationId || seen.has(a.start_at)) continue;
+    if (new Date(a.start_at).getTime() > until.getTime()) continue;
+    seen.add(a.start_at);
+    const iso = new Date(a.start_at).toISOString();
+    requestedByOthers.push({ iso, label: formatSlot(iso, clinic.timezone) });
+  }
+
+  const { data: offered } = await admin
+    .from("appointments")
+    .select("start_at")
+    .eq("conversation_id", conversationId)
+    .eq("status", "offered")
+    .gte("start_at", now.toISOString())
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle<Pick<Appointment, "start_at">>();
+  const offeredIso = offered ? new Date(offered.start_at).toISOString() : null;
+
   return {
     slots,
     pending,
     pendingLabel: pending ? formatSlot(pending.start_at, clinic.timezone) : null,
+    requestedByOthers,
+    offeredLabel:
+      offeredIso && slots.some((s) => s.iso === offeredIso) ? formatSlot(offeredIso, clinic.timezone) : null,
     slotMinutes,
     calendarError,
   };

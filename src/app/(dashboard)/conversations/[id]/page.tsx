@@ -29,14 +29,19 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
 
   const patient = conversation.patient;
 
-  // Latest appointment request (table exists once migration 0005 is applied).
-  const { data: appointment } = await supabase
+  // Current appointment request (table exists once migration 0005 is applied):
+  // a live reservation first, else the most recent waitlist/other row.
+  const { data: appts } = await supabase
     .from("appointments")
     .select("*")
     .eq("conversation_id", id)
     .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle<Appointment>();
+    .limit(10)
+    .returns<Appointment[]>();
+  const appointment =
+    (appts ?? []).find((a) => a.status === "pending" || a.status === "confirmed") ??
+    (appts ?? [])[0] ??
+    null;
   const { data: clinic } = await supabase
     .from("clinics")
     .select("timezone")

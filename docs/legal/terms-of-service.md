@@ -1,7 +1,7 @@
 # Catchline - Terms of Service
 
 > Plain-text copy of the live page at `/terms`, provided for legal review.
-> Last updated June 21, 2026.
+> Last updated November 30, 2026.
 > Drafted to reflect the product and business model; counsel review still pending.
 
 These terms govern your use of Catchline. In short: it recovers missed calls for your clinic, it is not a medical or clinical service, you stay responsible for patient care and lawful messaging, and either of us can stop the service at any time.
@@ -10,9 +10,9 @@ These terms govern your use of Catchline. In short: it recovers missed calls for
 These Terms of Service (the Terms) govern your access to and use of Catchline, the missed-call recovery service operated by Catchline Services Inc. (Catchline, we, us). By creating an account or using the service, you agree to these Terms. If you accept on behalf of a clinic, you confirm you are authorised to bind that clinic.
 
 ## 2. What Catchline does
-When a call to your clinic goes unanswered, Catchline texts the caller back from the dedicated Catchline number set up for your clinic, runs a short automated intake to capture their name, reason, urgency, and booking intent, logs the conversation, and alerts your front desk. Your staff can take over any conversation at any time.
+When a call to your clinic goes unanswered, Catchline texts the caller back from the dedicated Catchline number set up for your clinic, runs a short automated intake to capture their name, reason, urgency, and booking intent, and, if your clinic turns on appointment requests, reserves the time the caller picks for your staff to approve. It logs the conversation and alerts your front desk. Your staff can take over any conversation at any time.
 
-> Catchline is not a medical or clinical service. It does not provide medical advice, diagnosis, triage, or treatment, and it does not book appointments or quote prices on your behalf. Catchline uses AI only for administrative intake and communication. It does not use AI to give medical or dental advice, to diagnose, to recommend or decide on treatment, or to make clinical judgments. When the assistant notes that a caller seems urgent, that is only to help your front desk prioritise and to prompt the caller to call 911 in an emergency; it is not a clinical assessment. Callers with an emergency are directed to call 911 or go to an emergency room.
+> Catchline is not a medical or clinical service. It does not provide medical advice, diagnosis, triage, or treatment, and it does not book appointments on its own or quote prices on your behalf. If your clinic turns on appointment requests, the assistant can offer open times and reserve the time a caller picks, but nothing is booked until your staff approve it, and your clinic remains responsible for its schedule. Catchline uses AI only for administrative intake and communication. It does not use AI to give medical or dental advice, to diagnose, to recommend or decide on treatment, or to make clinical judgments. When the assistant notes that a caller seems urgent, that is only to help your front desk prioritise and to prompt the caller to call 911 in an emergency; it is not a clinical assessment. Callers with an emergency are directed to call 911 or go to an emergency room.
 
 ## 3. Your account
 - Provide accurate information when you sign up and keep it current.

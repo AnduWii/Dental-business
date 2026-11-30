@@ -15,7 +15,8 @@ import { autoReplyLimitReached } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
 import { loadBookingContext } from "@/lib/availability";
-import { formatSlot } from "@/lib/booking";
+import { formatSlot, waitlistedText } from "@/lib/booking";
+import { clearOwnWaitlist, joinWaitlist, releaseSlot } from "@/lib/waitlist";
 import { leadSummary } from "@/lib/summary";
 import type { Clinic, Conversation, Message } from "@/lib/types";
 
@@ -202,7 +203,13 @@ export async function POST(req: NextRequest) {
     clinicName: clinic.name,
     history: turns,
     booking: booking
-      ? { slots: booking.slots, pendingLabel: booking.pendingLabel, hasEmail: Boolean(patient!.email) }
+      ? {
+          slots: booking.slots,
+          pendingLabel: booking.pendingLabel,
+          hasEmail: Boolean(patient!.email),
+          requestedByOthers: booking.requestedByOthers,
+          offeredLabel: booking.offeredLabel,
+        }
       : undefined,
     current: {
       caller_name: conversation.caller_name,
@@ -212,33 +219,54 @@ export async function POST(req: NextRequest) {
     },
   });
 
-  // --- hold the requested time as a PENDING appointment (staff confirm it) ---
+  // --- reserve the requested time as PENDING (staff approve it). First come,
+  //     first served: a time someone else already reserved puts this patient
+  //     on its waitlist, and they're told it's likely unavailable. ---
   let reply = result.reply;
   let requestedLabel: string | null = null;
   const slot = booking ? result.fields.requested_slot : null;
-  if (booking && slot && slot !== booking.pending?.start_at) {
-    const { error: holdErr } = booking.pending
-      ? await admin
-          .from("appointments")
-          .update({ start_at: slot, requested_start: slot })
-          .eq("id", booking.pending.id)
-      : await admin.from("appointments").insert({
-          clinic_id: clinic.id,
-          patient_id: patient!.id,
-          conversation_id: conversation.id,
-          requested_start: slot,
-          start_at: slot,
-          duration_minutes: booking.slotMinutes,
-          status: "pending",
-        });
-    if (holdErr) {
-      console.error("[sms] appointment hold failed:", holdErr.message);
-      reply =
-        holdErr.code === "23505"
-          ? "Sorry, that time was just taken. Could you pick another time that works?"
-          : "Thanks! A team member will text you shortly to lock in a time.";
-    } else {
-      requestedLabel = formatSlot(slot, clinic.timezone);
+  const samePending =
+    slot && booking?.pending && new Date(booking.pending.start_at).getTime() === new Date(slot).getTime();
+  if (booking && slot && !samePending) {
+    const label = formatSlot(slot, clinic.timezone);
+    let waitlist = booking.requestedByOthers.some((s) => s.iso === slot);
+    if (!waitlist) {
+      const oldStart = booking.pending?.start_at ?? null;
+      const { error: holdErr } = booking.pending
+        ? await admin
+            .from("appointments")
+            .update({ start_at: slot, requested_start: slot })
+            .eq("id", booking.pending.id)
+        : await admin.from("appointments").insert({
+            clinic_id: clinic.id,
+            patient_id: patient!.id,
+            conversation_id: conversation.id,
+            requested_start: slot,
+            start_at: slot,
+            duration_minutes: booking.slotMinutes,
+            status: "pending",
+          });
+      if (!holdErr) {
+        requestedLabel = label;
+        await clearOwnWaitlist(admin, conversation.id, slot);
+        // Their old time is free again: offer it to whoever was waiting.
+        if (oldStart) await releaseSlot(admin, clinic, oldStart);
+      } else if (holdErr.code === "23505") {
+        waitlist = true; // someone reserved it a moment earlier
+      } else {
+        console.error("[sms] appointment hold failed:", holdErr.message);
+        reply = "Thanks! A team member will text you shortly to lock in a time.";
+      }
+    }
+    if (waitlist) {
+      await joinWaitlist(admin, {
+        clinicId: clinic.id,
+        patientId: patient!.id,
+        conversationId: conversation.id,
+        startAt: slot,
+        durationMinutes: booking.slotMinutes,
+      });
+      reply = waitlistedText(label);
     }
   }
 

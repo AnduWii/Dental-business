@@ -123,7 +123,13 @@ export interface Notification {
 // Conversation joined with its patient, the shape the inbox renders.
 export type ConversationWithPatient = Conversation & { patient: Patient | null };
 
-export type AppointmentStatus = "pending" | "confirmed" | "declined" | "canceled";
+export type AppointmentStatus =
+  | "pending"
+  | "confirmed"
+  | "declined"
+  | "canceled"
+  | "waitlisted"
+  | "offered";
 
 export interface Appointment {
   id: string;

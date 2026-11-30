@@ -2,6 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   confirmationText,
   declinedText,
+  slotOpenedText,
+  waitlistedText,
   formatSlot,
   openSlots,
   parseHours,
@@ -173,6 +175,8 @@ describe("texts and summary", () => {
     const all = [
       confirmationText("Smile", "Wed, Dec 2, 10:00 AM"),
       declinedText("Smile", "Wed, Dec 2, 10:00 AM"),
+      waitlistedText("Wed, Dec 2, 10:00 AM"),
+      slotOpenedText("Smile", "Wed, Dec 2, 10:00 AM"),
       leadSummary({
         name: "Sarah",
         phone: "+16475550100",
@@ -233,6 +237,16 @@ describe("intake booking fields", () => {
     const res = await runIntake(ctx);
     expect(res.fields.requested_slot).toBe(slot.iso);
     expect(res.fields.email).toBe("sarah@example.com");
+  });
+
+  it("accepts a time another patient reserved first (it goes to the waitlist)", async () => {
+    const taken = { iso: "2026-12-02T16:00:00.000Z", label: "Wed, Dec 2, 11:00 AM" };
+    stubModel({ ...base, requested_slot: taken.iso, email: null });
+    const res = await runIntake({
+      ...ctx,
+      booking: { ...ctx.booking, requestedByOthers: [taken] },
+    });
+    expect(res.fields.requested_slot).toBe(taken.iso);
   });
 
   it("rejects a time that was not offered and a bad email", async () => {
