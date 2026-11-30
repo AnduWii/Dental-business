@@ -129,7 +129,8 @@ export type AppointmentStatus =
   | "declined"
   | "canceled"
   | "waitlisted"
-  | "offered";
+  | "offered"
+  | "expired";
 
 export interface Appointment {
   id: string;
@@ -141,6 +142,7 @@ export interface Appointment {
   duration_minutes: number;
   status: AppointmentStatus;
   confirmed_at: string | null;
+  offer_expires_at?: string | null;
   created_at: string;
   updated_at: string;
 }

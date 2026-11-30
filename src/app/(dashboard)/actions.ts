@@ -17,6 +17,7 @@ import {
   confirmationText,
   declinedText,
   formatSlot,
+  movedTimeUnavailableText,
   parseHours,
   parseLocalDateTime,
 } from "@/lib/booking";
@@ -310,17 +311,64 @@ export async function confirmAppointment(formData: FormData) {
   const chosen = parseLocalDateTime(String(formData.get("start_local") || ""), clinic.timezone);
   const startAt = chosen ? chosen.toISOString() : appt.start_at;
 
-  const { error } = await admin
-    .from("appointments")
-    .update({ status: "confirmed", start_at: startAt, confirmed_at: new Date().toISOString() })
-    .eq("id", appt.id);
+  // Staff moved it to a time another patient already holds (reserved,
+  // confirmed, or on offer from the waitlist): don't double-book. The request
+  // is released and the patient is told the time isn't available and can
+  // rebook by replying (the assistant takes it from there) or by calling.
+  const moved = new Date(startAt).getTime() !== new Date(appt.start_at).getTime();
+  let clash = false;
+  if (moved) {
+    const { data: others } = await admin
+      .from("appointments")
+      .select("id, status, offer_expires_at")
+      .eq("clinic_id", clinic.id)
+      .eq("start_at", startAt)
+      .neq("id", appt.id)
+      .in("status", ["pending", "confirmed", "offered"]);
+    clash = (others || []).some(
+      (o) =>
+        o.status !== "offered" ||
+        (o.offer_expires_at && new Date(o.offer_expires_at).getTime() > Date.now()),
+    );
+  }
+  const { error } = clash
+    ? { error: { code: "23505", message: "time already held" } }
+    : await admin
+        .from("appointments")
+        .update({ status: "confirmed", start_at: startAt, confirmed_at: new Date().toISOString() })
+        .eq("id", appt.id);
   if (error) {
-    console.error("[appointments] confirm failed:", error.message);
+    if (error.code !== "23505") {
+      console.error("[appointments] confirm failed:", error.message);
+      return;
+    }
+    await admin.from("appointments").update({ status: "declined" }).eq("id", appt.id);
+    const text = movedTimeUnavailableText(clinic.name, formatSlot(startAt, clinic.timezone));
+    await textPatient(ctx, text);
+    if (patient.email && !patient.opted_out) {
+      await emailPatient(patient.email, `Your appointment request at ${clinic.name}`, text);
+    }
+    // Let the assistant handle the rebooking by text.
+    if (appt.conversation_id && clinic.ai_enabled) {
+      await admin
+        .from("conversations")
+        .update({ mode: "ai", status: "active" })
+        .eq("id", appt.conversation_id);
+    }
+    await releaseSlot(admin, clinic, appt.start_at);
+    await logAudit({
+      clinicId: clinic.id,
+      actorEmail: user.email,
+      action: "appointment.move_clash",
+      target: appt.id,
+    });
+    if (appt.conversation_id) revalidatePath(`/conversations/${appt.conversation_id}`);
+    revalidatePath("/appointments");
     return;
   }
 
   // Staff moved it to another time: the original time is free for the waitlist.
-  if (new Date(startAt).getTime() !== new Date(appt.start_at).getTime()) {
+  if (moved) {
     await releaseSlot(admin, clinic, appt.start_at);
   }
 

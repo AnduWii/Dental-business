@@ -4,6 +4,10 @@ import {
   declinedText,
   slotOpenedText,
   waitlistedText,
+  offerExpiredText,
+  movedTimeUnavailableText,
+  offerDeadline,
+  formatDeadline,
   formatSlot,
   openSlots,
   parseHours,
@@ -74,6 +78,29 @@ describe("openSlots", () => {
       "2026-11-30T11:00",
       "2026-12-01T10:00",
     ]);
+  });
+});
+
+describe("waitlist reply deadline", () => {
+  const at = (d: number, h: number, m = 0) => zonedToUtc(2026, 12, d, h, m, TZ);
+  const local = (d: Date | null) => (d ? toLocalInputValue(d.toISOString(), TZ) : null);
+  const slotFarAway = at(10, 14).toISOString();
+
+  it("gives about 2 hours, rounded up to the hour", () => {
+    expect(local(offerDeadline(at(1, 13, 47), slotFarAway, TZ))).toBe("2026-12-01T16:00");
+    expect(formatDeadline(offerDeadline(at(1, 13, 47), slotFarAway, TZ)!, at(1, 13, 47), TZ)).toMatch(
+      /^4:00\s?PM$/,
+    );
+  });
+
+  it("moves an overnight deadline to 10 AM", () => {
+    expect(local(offerDeadline(at(1, 20, 10), slotFarAway, TZ))).toBe("2026-12-02T10:00");
+    expect(local(offerDeadline(at(2, 5, 0), slotFarAway, TZ))).toBe("2026-12-02T10:00");
+  });
+
+  it("ends at least 2 hours before the appointment, or skips the offer", () => {
+    expect(local(offerDeadline(at(1, 9, 0), at(1, 13, 0).toISOString(), TZ))).toBe("2026-12-01T11:00");
+    expect(offerDeadline(at(1, 9, 0), at(1, 11, 15).toISOString(), TZ)).toBeNull();
   });
 });
 
@@ -176,7 +203,9 @@ describe("texts and summary", () => {
       confirmationText("Smile", "Wed, Dec 2, 10:00 AM"),
       declinedText("Smile", "Wed, Dec 2, 10:00 AM"),
       waitlistedText("Wed, Dec 2, 10:00 AM"),
-      slotOpenedText("Smile", "Wed, Dec 2, 10:00 AM"),
+      slotOpenedText("Smile", "Wed, Dec 2, 10:00 AM", "4:00 PM"),
+      offerExpiredText("Wed, Dec 2, 10:00 AM"),
+      movedTimeUnavailableText("Smile", "Wed, Dec 2, 10:00 AM"),
       leadSummary({
         name: "Sarah",
         phone: "+16475550100",

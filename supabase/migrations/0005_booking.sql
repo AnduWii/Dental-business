@@ -35,7 +35,8 @@ do $$ begin
     'declined',    -- staff declined, patient asked to pick again
     'canceled',    -- dropped (patient moved on or took another offer)
     'waitlisted',  -- wanted a time someone else reserved first
-    'offered'      -- that time freed up and this patient was told
+    'offered',     -- that time freed up and this patient was told (held for them until offer_expires_at)
+    'expired'      -- they didn't reply in time; it moved to the next person
   );
 exception when duplicate_object then null; end $$;
 
@@ -50,12 +51,15 @@ create table if not exists appointments (
   duration_minutes int not null default 60,
   status           appointment_status not null default 'pending',
   confirmed_at     timestamptz,
+  offer_expires_at timestamptz,                     -- reply-by time for an 'offered' row
   created_at       timestamptz not null default now(),
   updated_at       timestamptz not null default now()
 );
 
 create index if not exists appointments_clinic_start on appointments (clinic_id, start_at);
 create index if not exists appointments_conversation on appointments (conversation_id);
+create index if not exists appointments_offers_due on appointments (offer_expires_at)
+  where status = 'offered';
 create index if not exists appointments_waitlist on appointments (clinic_id, start_at, created_at)
   where status = 'waitlisted';
 

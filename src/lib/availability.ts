@@ -33,17 +33,30 @@ export async function loadBookingContext(
   const until = new Date(now.getTime() + (DAYS_AHEAD + 1) * 86_400_000);
   const slotMinutes = clinic.slot_minutes || 60;
 
-  const { data: held, error } = await admin
+  const { data: rows, error } = await admin
     .from("appointments")
     .select("*")
     .eq("clinic_id", clinic.id)
-    .in("status", ["pending", "confirmed"])
+    .in("status", ["pending", "confirmed", "offered"])
     .gte("start_at", now.toISOString())
     .returns<Appointment[]>();
   if (error) {
     console.error("[booking] appointments unavailable (is migration 0005 applied?):", error.message);
     return null;
   }
+  // A freed time offered to a waitlisted patient is held for them until their
+  // reply-by time: taken for everyone else, open for them.
+  const liveOffer = (a: Appointment) =>
+    a.status === "offered" &&
+    !!a.offer_expires_at &&
+    new Date(a.offer_expires_at).getTime() > now.getTime();
+  const held = (rows || []).filter(
+    (a) => a.status !== "offered" || (liveOffer(a) && a.conversation_id !== conversationId),
+  );
+  const ownOffer =
+    (rows || [])
+      .filter((a) => liveOffer(a) && a.conversation_id === conversationId)
+      .sort((x, y) => y.created_at.localeCompare(x.created_at))[0] ?? null;
 
   // Real availability from the clinic's calendar. If the feed is configured
   // but can't be read, offer nothing rather than times that may be taken.
@@ -66,34 +79,25 @@ export async function loadBookingContext(
         slotMinutes,
         tz: clinic.timezone,
         now,
-        taken: (held || []).map((a) => a.start_at),
+        taken: held.map((a) => a.start_at),
         busy,
         days: DAYS_AHEAD,
       });
 
   const pending =
-    (held || []).find((a) => a.conversation_id === conversationId && a.status === "pending") ?? null;
+    held.find((a) => a.conversation_id === conversationId && a.status === "pending") ?? null;
 
   const seen = new Set<string>();
   const requestedByOthers: Slot[] = [];
   for (const a of held || []) {
-    if (a.status !== "pending" || a.conversation_id === conversationId || seen.has(a.start_at)) continue;
+    if (a.status === "confirmed" || a.conversation_id === conversationId || seen.has(a.start_at)) continue;
     if (new Date(a.start_at).getTime() > until.getTime()) continue;
     seen.add(a.start_at);
     const iso = new Date(a.start_at).toISOString();
     requestedByOthers.push({ iso, label: formatSlot(iso, clinic.timezone) });
   }
 
-  const { data: offered } = await admin
-    .from("appointments")
-    .select("start_at")
-    .eq("conversation_id", conversationId)
-    .eq("status", "offered")
-    .gte("start_at", now.toISOString())
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle<Pick<Appointment, "start_at">>();
-  const offeredIso = offered ? new Date(offered.start_at).toISOString() : null;
+  const offeredIso = ownOffer ? new Date(ownOffer.start_at).toISOString() : null;
 
   return {
     slots,

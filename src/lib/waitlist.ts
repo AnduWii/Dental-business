@@ -2,10 +2,17 @@
 // reserved puts the later patient on that time's waitlist. When the time frees
 // up (staff decline it, or the first patient moves to another time), the
 // longest-waiting patient is told it opened up, by text and by email if they
-// gave one. Only one patient is offered at a time; if they don't take it,
-// it stays open for anyone.
+// gave one, with a reply-by time. The time is held for them until then. If
+// they don't take it in time, the offer expires (checked every 10 minutes by
+// /api/cron/waitlist) and it moves to the next patient in line.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { formatSlot, slotOpenedText } from "@/lib/booking";
+import {
+  formatDeadline,
+  formatSlot,
+  offerDeadline,
+  offerExpiredText,
+  slotOpenedText,
+} from "@/lib/booking";
 import { sendSms } from "@/lib/twilio";
 import { emailPatient } from "@/lib/notify";
 import type { Appointment, Clinic, Patient } from "@/lib/types";
@@ -63,39 +70,70 @@ export async function releaseSlot(
   try {
     if (new Date(startAt).getTime() <= Date.now() + 60 * 60_000) return; // too late to offer
 
-    // Someone else may already have taken it.
+    // Someone else may already have taken it, or it's already on offer.
     const { data: live } = await admin
       .from("appointments")
-      .select("id")
+      .select("id, status, offer_expires_at")
       .eq("clinic_id", clinic.id)
       .eq("start_at", startAt)
-      .in("status", ["pending", "confirmed"])
-      .limit(1);
-    if (live && live.length) return;
+      .in("status", ["pending", "confirmed", "offered"]);
+    const held = (live || []).some(
+      (a) =>
+        a.status !== "offered" ||
+        (a.offer_expires_at && new Date(a.offer_expires_at).getTime() > Date.now()),
+    );
+    if (held) return;
 
-    const { data: next } = await admin
-      .from("appointments")
-      .select("*")
-      .eq("clinic_id", clinic.id)
-      .eq("start_at", startAt)
-      .eq("status", "waitlisted")
-      .order("created_at", { ascending: true })
-      .limit(1)
-      .maybeSingle<Appointment>();
-    if (!next) return;
+    const now = new Date();
+    const deadline = offerDeadline(now, startAt, clinic.timezone);
+    if (!deadline) return; // too close to the appointment to offer fairly
 
-    await admin.from("appointments").update({ status: "offered" }).eq("id", next.id);
+    // Longest-waiting patient first; skip anyone who has since opted out.
+    for (let i = 0; i < 20; i++) {
+      const { data: next } = await admin
+        .from("appointments")
+        .select("*")
+        .eq("clinic_id", clinic.id)
+        .eq("start_at", startAt)
+        .eq("status", "waitlisted")
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .maybeSingle<Appointment>();
+      if (!next) return;
 
-    const { data: patient } = await admin
-      .from("patients")
-      .select("*")
-      .eq("id", next.patient_id)
-      .maybeSingle<Patient>();
-    if (!patient || patient.opted_out) return;
+      const { data: patient } = await admin
+        .from("patients")
+        .select("*")
+        .eq("id", next.patient_id)
+        .maybeSingle<Patient>();
+      if (!patient || patient.opted_out) {
+        await admin.from("appointments").update({ status: "canceled" }).eq("id", next.id);
+        continue;
+      }
 
-    const label = formatSlot(startAt, clinic.timezone);
-    const body = slotOpenedText(clinic.name, label);
+      await admin
+        .from("appointments")
+        .update({ status: "offered", offer_expires_at: deadline.toISOString() })
+        .eq("id", next.id);
 
+      const label = formatSlot(startAt, clinic.timezone);
+      const body = slotOpenedText(clinic.name, label, formatDeadline(deadline, now, clinic.timezone));
+      await textAndEmail(admin, clinic, patient, next.conversation_id, body, `${label} opened up at ${clinic.name}`);
+      return;
+    }
+  } catch (err) {
+    console.error("[waitlist] release failed:", err);
+  }
+}
+
+async function textAndEmail(
+  admin: SupabaseClient,
+  clinic: Clinic,
+  patient: Patient,
+  conversationId: string | null,
+  body: string,
+  subject: string,
+): Promise<void> {
     if (clinic.twilio_number) {
       try {
         const msg = await sendSms({
@@ -104,10 +142,10 @@ export async function releaseSlot(
           messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
           body,
         });
-        if (next.conversation_id) {
+        if (conversationId) {
           await admin.from("messages").insert({
             clinic_id: clinic.id,
-            conversation_id: next.conversation_id,
+            conversation_id: conversationId,
             direction: "outbound",
             sender: "ai",
             body,
@@ -116,13 +154,59 @@ export async function releaseSlot(
           });
         }
       } catch (err) {
-        console.error("[waitlist] offer text failed:", err);
+        console.error("[waitlist] text failed:", err);
       }
     }
-    if (patient.email) {
-      await emailPatient(patient.email, `${label} opened up at ${clinic.name}`, body);
+    if (patient.email) await emailPatient(patient.email, subject, body);
+}
+
+// Expire offers past their reply-by time and pass each time to the next
+// patient waiting. Run by the cron route. Returns how many expired.
+export async function expireOffers(admin: SupabaseClient): Promise<number> {
+  const { data: due } = await admin
+    .from("appointments")
+    .select("*")
+    .eq("status", "offered")
+    .lt("offer_expires_at", new Date().toISOString())
+    .limit(50)
+    .returns<Appointment[]>();
+
+  let count = 0;
+  for (const appt of due || []) {
+    // Conditional update so two overlapping runs can't both process it.
+    const { data: claimed } = await admin
+      .from("appointments")
+      .update({ status: "expired" })
+      .eq("id", appt.id)
+      .eq("status", "offered")
+      .select("id");
+    if (!claimed || !claimed.length) continue;
+    count++;
+
+    const { data: clinic } = await admin
+      .from("clinics")
+      .select("*")
+      .eq("id", appt.clinic_id)
+      .maybeSingle<Clinic>();
+    if (!clinic) continue;
+
+    const { data: patient } = await admin
+      .from("patients")
+      .select("*")
+      .eq("id", appt.patient_id)
+      .maybeSingle<Patient>();
+    if (patient && !patient.opted_out) {
+      const label = formatSlot(appt.start_at, clinic.timezone);
+      await textAndEmail(
+        admin,
+        clinic,
+        patient,
+        appt.conversation_id,
+        offerExpiredText(label),
+        `${label} at ${clinic.name}`,
+      );
     }
-  } catch (err) {
-    console.error("[waitlist] release failed:", err);
+    await releaseSlot(admin, clinic, appt.start_at);
   }
+  return count;
 }

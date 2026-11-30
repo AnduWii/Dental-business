@@ -11,6 +11,7 @@ const STATUS_LABEL: Record<Appointment["status"], string> = {
   canceled: "Canceled",
   waitlisted: "On the waitlist (someone else reserved this time first)",
   offered: "Was on the waitlist, told the time opened up",
+  expired: "Offered a freed time but didn't reply in time",
 };
 
 export function AppointmentPanel({

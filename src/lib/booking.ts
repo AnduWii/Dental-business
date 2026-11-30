@@ -186,6 +186,45 @@ export function waitlistedText(label: string): string {
   return `Sorry, ${label} was just requested by someone else, so it's likely unavailable. Could you pick another time? If it opens up, we'll let you know.`;
 }
 
-export function slotOpenedText(clinicName: string, label: string): string {
-  return `Good news from ${clinicName}: ${label} just opened up. Would you still like it? Reply YES and we'll reserve it for you, or reply with another time.`;
+// When a patient offered a freed time must answer by: about 2 hours from now,
+// rounded up to the hour, moved to 10 AM if that lands overnight (9 PM to
+// 9 AM, clinic time), and at least 2 hours before the appointment. Null when
+// there isn't a fair window left (under 30 minutes), so nobody is offered it.
+export function offerDeadline(now: Date, slotStartIso: string, tz: string): Date | null {
+  const HOUR = 3_600_000;
+  let t = Math.ceil((now.getTime() + 2 * HOUR) / HOUR) * HOUR;
+  const p = zonedParts(new Date(t), tz);
+  if (p.hour >= 21 || p.hour < 9) {
+    const base = p.hour >= 21 ? new Date(Date.UTC(p.year, p.month - 1, p.day + 1, 12)) : new Date(Date.UTC(p.year, p.month - 1, p.day, 12));
+    t = zonedToUtc(base.getUTCFullYear(), base.getUTCMonth() + 1, base.getUTCDate(), 10, 0, tz).getTime();
+  }
+  t = Math.min(t, new Date(slotStartIso).getTime() - 2 * HOUR);
+  if (t - now.getTime() < 30 * 60_000) return null;
+  return new Date(t);
+}
+
+// "4:00 PM" today, otherwise "Tue, Dec 1, 10:00 AM".
+export function formatDeadline(deadline: Date, now: Date, tz: string): string {
+  const day = (d: Date) => new Date(d).toLocaleDateString("en-CA", { timeZone: tz });
+  if (day(deadline) === day(now)) {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: tz, hour: "numeric", minute: "2-digit", hour12: true })
+      .format(deadline)
+      .replace(/\u202f/g, " ")
+      .replace(/a\.m\./i, "AM")
+      .replace(/p\.m\./i, "PM");
+  }
+  return formatSlot(deadline.toISOString(), tz);
+}
+
+export function slotOpenedText(clinicName: string, label: string, replyBy: string): string {
+  return `Good news from ${clinicName}: ${label} just opened up. Would you still like it? Reply YES by ${replyBy} and we'll reserve it for you. After that it goes to the next person waiting.`;
+}
+
+export function offerExpiredText(label: string): string {
+  return `We didn't hear back in time, so ${label} has gone to the next person waiting. Reply anytime if you'd like to find another time.`;
+}
+
+// Staff tried to move a request to a time someone else already holds.
+export function movedTimeUnavailableText(clinicName: string, label: string): string {
+  return `Sorry, ${label} isn't available after all, so ${clinicName} couldn't confirm your appointment request and it has been canceled. Would you like to rebook? Reply here with a day and time that works and we'll find you a spot, or call the clinic.`;
 }
