@@ -270,6 +270,22 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  // --- they turned down a freed time we offered (or picked another time):
+  //     release it now, to the next person waiting or back to open ---
+  if (booking?.offer) {
+    const offerStart = new Date(booking.offer.start_at).getTime();
+    const tookIt = Boolean(requestedLabel && slot && new Date(slot).getTime() === offerStart);
+    if (!tookIt && (result.fields.decline_offer || requestedLabel)) {
+      const { data: released } = await admin
+        .from("appointments")
+        .update({ status: "canceled" })
+        .eq("id", booking.offer.id)
+        .eq("status", "offered")
+        .select("id");
+      if (released && released.length) await releaseSlot(admin, clinic, booking.offer.start_at);
+    }
+  }
+
   // --- save an email the patient gave for confirmations ---
   if (booking && result.fields.email && result.fields.email !== patient!.email) {
     await admin.from("patients").update({ email: result.fields.email }).eq("id", patient!.id);

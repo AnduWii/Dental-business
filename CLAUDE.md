@@ -155,7 +155,8 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   rounded up to the hour, pushed to 10 AM if overnight, at least 2h before the appointment).
   The time is held for them until then; Vercel Cron hits `/api/cron/waitlist` every 10 min
   (needs `CRON_SECRET` in Vercel, else the route returns 503 and offers never expire) to expire
-  unanswered offers and pass the time to the next person (`src/lib/waitlist.ts`). If staff move a
+  unanswered offers and pass the time to the next person (`src/lib/waitlist.ts`). A "no"
+  (the AI's `decline_offer`), or picking a different time, releases the offer immediately. If staff move a
   request to a time someone else holds, it isn't double-booked: the request is canceled, the
   patient is texted (and emailed) that the time is unavailable and can rebook by replying (the
   conversation is put back on autopilot) or by calling. Staff confirm (optionally changing the time) or

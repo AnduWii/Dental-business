@@ -16,6 +16,7 @@ export interface BookingContext {
   requestedByOthers: Slot[];
   // A waitlisted time that opened up and was offered to this patient.
   offeredLabel: string | null;
+  offer: Appointment | null; // the row behind offeredLabel
   slotMinutes: number;
   calendarError: boolean;
 }
@@ -104,6 +105,7 @@ export async function loadBookingContext(
     pending,
     pendingLabel: pending ? formatSlot(pending.start_at, clinic.timezone) : null,
     requestedByOthers,
+    offer: offeredIso && slots.some((s) => s.iso === offeredIso) ? ownOffer : null,
     offeredLabel:
       offeredIso && slots.some((s) => s.iso === offeredIso) ? formatSlot(offeredIso, clinic.timezone) : null,
     slotMinutes,

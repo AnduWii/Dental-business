@@ -278,6 +278,14 @@ describe("intake booking fields", () => {
     expect(res.fields.requested_slot).toBe(taken.iso);
   });
 
+  it("records a no to a freed time only when one was offered", async () => {
+    stubModel({ ...base, requested_slot: null, email: null, decline_offer: true });
+    const offered = await runIntake({ ...ctx, booking: { ...ctx.booking, offeredLabel: slot.label } });
+    expect(offered.fields.decline_offer).toBe(true);
+    const notOffered = await runIntake(ctx);
+    expect(notOffered.fields.decline_offer).toBe(false);
+  });
+
   it("rejects a time that was not offered and a bad email", async () => {
     stubModel({ ...base, requested_slot: "2026-12-02T16:00:00.000Z", email: "nope" });
     const res = await runIntake(ctx);

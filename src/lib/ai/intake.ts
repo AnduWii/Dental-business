@@ -53,6 +53,7 @@ export interface IntakeResult {
     intake_complete: boolean;
     email: string | null; // newly given email, validated
     requested_slot: string | null; // ISO start picked from booking.slots, validated
+    decline_offer: boolean; // said no to a freed time we offered them
   };
   emergency: boolean;
 }
@@ -124,7 +125,8 @@ function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] 
   if (booking.offeredLabel) {
     lines.push(
       `- We just told them ${booking.offeredLabel} opened up. If they say yes, set requested_slot to`,
-      `  that time's ISO value from AVAILABLE TIMES.`,
+      `  that time's ISO value from AVAILABLE TIMES. If they say no or don't want it anymore, set`,
+      `  decline_offer to true, thank them, and ask if another time would work.`,
     );
   }
   lines.push(``, `AVAILABLE TIMES (label = ISO value):`);
@@ -172,7 +174,9 @@ function systemPrompt(clinicName: string, booking?: IntakeContext["booking"]): s
     `  you back shortly to get you booked in.").`,
     `- Write plainly. Do not use em dashes; use commas, periods, or parentheses instead.`,
     `- Don't repeat questions you already have answers to.`,
-    ...(booking ? bookingRules(booking) : [`- Always set email and requested_slot to null.`]),
+    ...(booking
+      ? bookingRules(booking)
+      : [`- Always set email and requested_slot to null and decline_offer to false.`]),
   ].join("\n");
 }
 
@@ -186,6 +190,7 @@ const SCHEMA_FIELDS = {
   intake_complete: "boolean, true once name, reason, urgency and booking intent are known",
   email: "string or null, an email address the patient just gave",
   requested_slot: "string or null, the exact ISO value of the available time they picked",
+  decline_offer: "boolean, true only if they turned down a freed time we offered them",
 };
 
 function coerce(raw: any, ctx: IntakeContext): IntakeResult {
@@ -218,6 +223,7 @@ function coerce(raw: any, ctx: IntakeContext): IntakeResult {
         )
           ? raw.requested_slot
           : null,
+      decline_offer: Boolean(ctx.booking?.offeredLabel) && raw?.decline_offer === true,
     },
     emergency,
   };
@@ -259,6 +265,7 @@ async function runOpenAI(ctx: IntakeContext, key: string): Promise<IntakeResult>
               intake_complete: { type: "boolean" },
               email: { type: ["string", "null"] },
               requested_slot: { type: ["string", "null"] },
+              decline_offer: { type: "boolean" },
             },
             required: [
               "reply",
@@ -269,6 +276,7 @@ async function runOpenAI(ctx: IntakeContext, key: string): Promise<IntakeResult>
               "intake_complete",
               "email",
               "requested_slot",
+              "decline_offer",
             ],
           },
         },
@@ -316,6 +324,7 @@ async function runAnthropic(ctx: IntakeContext, key: string): Promise<IntakeResu
               intake_complete: { type: "boolean" },
               email: { type: ["string", "null"] },
               requested_slot: { type: ["string", "null"] },
+              decline_offer: { type: "boolean" },
             },
             required: ["reply", "urgency_level", "booking_intent", "intake_complete"],
           },
@@ -368,6 +377,7 @@ function runFallback(ctx: IntakeContext): IntakeResult {
         intake_complete: true,
         email: null,
         requested_slot: null,
+        decline_offer: false,
       },
       emergency: true,
     };
@@ -391,7 +401,15 @@ function runFallback(ctx: IntakeContext): IntakeResult {
 
   return {
     reply,
-    fields: { ...fields, caller_name, reason, intake_complete, email: null, requested_slot: null },
+    fields: {
+      ...fields,
+      caller_name,
+      reason,
+      intake_complete,
+      email: null,
+      requested_slot: null,
+      decline_offer: false,
+    },
     emergency: false,
   };
 }
