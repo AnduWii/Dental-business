@@ -10,6 +10,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, EMPTY_TWIML } from "@/lib/twilio";
 import { runIntake, type IntakeTurn } from "@/lib/ai/intake";
 import { notifyClinic } from "@/lib/notify";
+import { wantsHuman, humanHandoffReply } from "@/lib/disclosure";
 import { autoReplyLimitReached } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
@@ -120,6 +121,43 @@ export async function POST(req: NextRequest) {
       type: "new_message",
       title: "New patient reply",
       body: `${conversation.caller_name || patient!.name || from}: ${body.slice(0, 140)}`,
+    });
+    return xml(EMPTY_TWIML);
+  }
+
+  // --- patient asked for a person ("reply HUMAN"): stop the AI, confirm,
+  //     and page the front desk. RCDSO AI guidance, recommendation 14. ---
+  if (wantsHuman(body)) {
+    await admin
+      .from("conversations")
+      .update({ status: "needs_attention", mode: "human" })
+      .eq("id", conversation.id);
+    const reply = humanHandoffReply(clinic.name);
+    try {
+      const msg = await sendSms({
+        to: from,
+        from: clinic.twilio_number!,
+        messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
+        body: reply,
+      });
+      await admin.from("messages").insert({
+        clinic_id: clinic.id,
+        conversation_id: conversation.id,
+        direction: "outbound",
+        sender: "system",
+        body: reply,
+        twilio_sid: msg.sid,
+        status: msg.status,
+      });
+    } catch (err) {
+      console.error("[sms] HUMAN handoff reply failed:", err);
+    }
+    await notifyClinic({
+      clinic,
+      conversationId: conversation.id,
+      type: "new_message",
+      title: "Patient asked for a person",
+      body: `${conversation.caller_name || patient!.name || from} replied HUMAN. Please text or call them back.`,
     });
     return xml(EMPTY_TWIML);
   }

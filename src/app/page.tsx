@@ -159,7 +159,8 @@ export default function LandingPage() {
                 className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-[13px] text-white"
                 delay={1000}
               >
-                Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call. How can we help?
+                Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call. How can we help? This
+                is an automated assistant. Reply HUMAN anytime to reach our team.
                 <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70">
                   Instant text-back
                 </div>
@@ -174,8 +175,8 @@ export default function LandingPage() {
                 className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-[13px] text-white"
                 delay={3300}
               >
-                That sounds painful, Maria. I&apos;ve marked this urgent and paged the front desk.
-                If they can fit you in today, what time works?
+                Thanks, Maria. I&apos;ve marked this urgent and paged the front desk. If they can fit
+                you in today, what time works?
                 <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.1em] text-white/70">
                   Autopilot, intake only
                 </div>

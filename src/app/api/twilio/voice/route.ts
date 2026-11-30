@@ -9,6 +9,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, missedCallTwiml } from "@/lib/twilio";
+import { withDisclosure } from "@/lib/disclosure";
 import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
@@ -111,7 +112,10 @@ export async function POST(req: NextRequest) {
   // --- text the caller back instantly (unless they've opted out) ---
   let textbackSent = false;
   if (!patient!.opted_out) {
-    const body = clinic.textback_message.replaceAll("{{clinic}}", clinic.name);
+    const body = withDisclosure(
+      clinic.textback_message.replaceAll("{{clinic}}", clinic.name),
+      clinic.ai_enabled,
+    );
     try {
       const msg = await sendSms({
         to: caller,
