@@ -59,7 +59,8 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 appointment requests + front-desk schedule
+NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -140,6 +141,20 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   existing `voicemail` call status and `messages`). Hidden caller IDs skip the text-back and hear
   a voicemail-only greeting. ⏳ Still to do before relying on it: a "this call may be recorded"
   notice in the greeting and Privacy Policy/DPA coverage of recordings + transcripts (counsel).
+- **Appointment requests + calendar + front-desk schedule (2026-11-30, same branch, migration
+  `0005_booking.sql` NOT YET APPLIED; everything below is inert until it is, and booking is off
+  per clinic until Settings > Appointment requests is ticked):** the AI offers up to 3 open
+  times from the clinic's hours minus busy times on its calendar (any private iCal feed: Google,
+  Outlook/365, iCloud, PMS exports; `src/lib/calendar.ts`, only start/end are read) minus times
+  already held. If the feed is set but unreadable, no times are offered. The patient's pick is
+  stored as a PENDING `appointments` row (one live hold per slot, unique index) and the AI says
+  it is not booked until the clinic confirms. Staff confirm (optionally changing the time) or
+  decline on the conversation page or `/appointments`; confirm texts the patient and emails them
+  if they gave an email (needs Resend). Front-desk pages now go to whoever is on shift
+  (Settings > Front-desk schedule, `src/lib/roster.ts`), falling back to notify_phone/email, and
+  the end-of-intake page is a full summary (`src/lib/summary.ts`). ⚠️ Before enabling for a real
+  clinic: the Terms say Catchline "does not book appointments" and the Privacy Policy/DPA don't
+  cover patient emails or reading the clinic's calendar; update with counsel.
 - **AI disclosure + reply HUMAN (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
   `ai_enabled`, the first text-back gets "This is an automated assistant. Reply HUMAN anytime to
   reach our team." appended in code (`src/lib/disclosure.ts`, skipped if the clinic's own message

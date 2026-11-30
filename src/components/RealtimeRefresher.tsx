@@ -11,7 +11,7 @@ export function RealtimeRefresher({
   table,
   clinicId,
 }: {
-  table: "conversations" | "messages" | "notifications";
+  table: "conversations" | "messages" | "notifications" | "appointments";
   clinicId: string;
 }) {
   const router = useRouter();

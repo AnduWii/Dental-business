@@ -14,6 +14,9 @@ import { wantsHuman, humanHandoffReply } from "@/lib/disclosure";
 import { autoReplyLimitReached } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
+import { loadBookingContext } from "@/lib/availability";
+import { formatSlot } from "@/lib/booking";
+import { leadSummary } from "@/lib/summary";
 import type { Clinic, Conversation, Message } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -192,9 +195,15 @@ export async function POST(req: NextRequest) {
     body: m.body,
   }));
 
+  // Appointment requests (only when the clinic turned them on).
+  const booking = await loadBookingContext(admin, clinic, conversation.id);
+
   const result = await runIntake({
     clinicName: clinic.name,
     history: turns,
+    booking: booking
+      ? { slots: booking.slots, pendingLabel: booking.pendingLabel, hasEmail: Boolean(patient!.email) }
+      : undefined,
     current: {
       caller_name: conversation.caller_name,
       reason: conversation.reason,
@@ -203,20 +212,55 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  // --- hold the requested time as a PENDING appointment (staff confirm it) ---
+  let reply = result.reply;
+  let requestedLabel: string | null = null;
+  const slot = booking ? result.fields.requested_slot : null;
+  if (booking && slot && slot !== booking.pending?.start_at) {
+    const { error: holdErr } = booking.pending
+      ? await admin
+          .from("appointments")
+          .update({ start_at: slot, requested_start: slot })
+          .eq("id", booking.pending.id)
+      : await admin.from("appointments").insert({
+          clinic_id: clinic.id,
+          patient_id: patient!.id,
+          conversation_id: conversation.id,
+          requested_start: slot,
+          start_at: slot,
+          duration_minutes: booking.slotMinutes,
+          status: "pending",
+        });
+    if (holdErr) {
+      console.error("[sms] appointment hold failed:", holdErr.message);
+      reply =
+        holdErr.code === "23505"
+          ? "Sorry, that time was just taken. Could you pick another time that works?"
+          : "Thanks! A team member will text you shortly to lock in a time.";
+    } else {
+      requestedLabel = formatSlot(slot, clinic.timezone);
+    }
+  }
+
+  // --- save an email the patient gave for confirmations ---
+  if (booking && result.fields.email && result.fields.email !== patient!.email) {
+    await admin.from("patients").update({ email: result.fields.email }).eq("id", patient!.id);
+  }
+
   // --- send the AI reply ---
   try {
     const msg = await sendSms({
       to: from,
       from: clinic.twilio_number!,
       messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
-      body: result.reply,
+      body: reply,
     });
     await admin.from("messages").insert({
       clinic_id: clinic.id,
       conversation_id: conversation.id,
       direction: "outbound",
       sender: "ai",
-      body: result.reply,
+      body: reply,
       twilio_sid: msg.sid,
       status: msg.status,
     });
@@ -227,7 +271,9 @@ export async function POST(req: NextRequest) {
   // --- persist captured lead fields ---
   const wasComplete = conversation.intake_complete;
   const newStatus =
-    result.emergency || result.fields.intake_complete ? "needs_attention" : "active";
+    result.emergency || result.fields.intake_complete || requestedLabel
+      ? "needs_attention"
+      : "active";
 
   await admin
     .from("conversations")
@@ -254,14 +300,23 @@ export async function POST(req: NextRequest) {
       title: "Possible emergency",
       body: `${result.fields.caller_name || from}: ${result.fields.reason || body.slice(0, 140)}`,
     });
-  } else if (result.fields.intake_complete && !wasComplete) {
-    const intent = result.fields.booking_intent.replace("_", " ");
+  } else if (requestedLabel || (result.fields.intake_complete && !wasComplete)) {
+    // The AI is done (or a time was requested): page whoever is on the front
+    // desk now with the full summary.
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
       type: "new_lead",
-      title: "New patient lead",
-      body: `${result.fields.caller_name || from}, ${result.fields.reason || "wants to talk"} (${intent})`,
+      title: requestedLabel ? "Appointment request" : "New patient lead",
+      body: leadSummary({
+        name: result.fields.caller_name,
+        phone: from,
+        reason: result.fields.reason,
+        urgency: result.fields.urgency_level,
+        intent: result.fields.booking_intent,
+        requestedLabel,
+        email: result.fields.email || patient!.email || null,
+      }),
     });
   }
 

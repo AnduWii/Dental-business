@@ -4,6 +4,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms } from "@/lib/twilio";
 import { env } from "@/lib/env";
+import { onDutyContacts, parseRoster } from "@/lib/roster";
 import type { Clinic, NotificationType } from "@/lib/types";
 
 interface NotifyArgs {
@@ -28,12 +29,19 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
     status: "sent",
   });
 
+  // Who is on the front desk right now (schedule in Settings), else the default contact.
+  const contacts = onDutyContacts(parseRoster(clinic.notify_schedule), clinic.timezone, new Date(), {
+    phone: clinic.notify_phone,
+    email: clinic.notify_email,
+  });
+
   // 2) SMS page to the front desk (the core "pager" alert).
-  if (clinic.notify_phone && clinic.twilio_number) {
+  for (const { phone } of contacts) {
+    if (!phone || !clinic.twilio_number) continue;
     const smsBody = `${title}\n${body}\n\nOpen: ${env.appUrl()}/conversations/${conversationId}`;
     try {
       await sendSms({
-        to: clinic.notify_phone,
+        to: phone,
         from: clinic.twilio_number,
         messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
         body: smsBody,
@@ -63,14 +71,15 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
 
   // 3) Optional email page (only if Resend is configured).
   const resendKey = env.resendKey();
-  if (resendKey && clinic.notify_email) {
+  for (const { email } of contacts) {
+    if (!resendKey || !email) continue;
     try {
       await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
         body: JSON.stringify({
           from: env.notifyFromEmail(),
-          to: clinic.notify_email,
+          to: email,
           subject: title,
           text: `${body}\n\nOpen the conversation: ${env.appUrl()}/conversations/${conversationId}`,
         }),
@@ -87,5 +96,23 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
     } catch (err) {
       console.error("[notify] email page failed:", err);
     }
+  }
+}
+
+// Email a patient (appointment confirmations). Only when Resend is configured
+// and the patient gave an email. Returns whether it was sent.
+export async function emailPatient(to: string, subject: string, text: string): Promise<boolean> {
+  const resendKey = env.resendKey();
+  if (!resendKey || !to) return false;
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${resendKey}` },
+      body: JSON.stringify({ from: env.notifyFromEmail(), to, subject, text }),
+    });
+    return res.ok;
+  } catch (err) {
+    console.error("[notify] patient email failed:", err);
+    return false;
   }
 }
