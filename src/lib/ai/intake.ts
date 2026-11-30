@@ -125,8 +125,12 @@ function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] 
   if (booking.offeredLabel) {
     lines.push(
       `- We just told them ${booking.offeredLabel} opened up. If they say yes, set requested_slot to`,
-      `  that time's ISO value from AVAILABLE TIMES. If they say no or don't want it anymore, set`,
-      `  decline_offer to true, thank them, and ask if another time would work.`,
+      `  that time's ISO value from AVAILABLE TIMES. Set decline_offer to true ONLY when, reading the`,
+      `  whole conversation, their latest message is clearly turning down that offered time (for`,
+      `  example the offer was the last thing asked and they said no, or they said they don't want`,
+      `  that time anymore). A "no" to anything else (email, another question) is NOT a decline.`,
+      `  If unsure, ask them to confirm whether they still want ${booking.offeredLabel}. When they`,
+      `  do decline, thank them and ask if another time would work.`,
     );
   }
   lines.push(``, `AVAILABLE TIMES (label = ISO value):`);

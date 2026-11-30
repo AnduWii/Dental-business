@@ -96,9 +96,9 @@ export async function POST(req: NextRequest) {
       .from("messages")
       .select("direction, body")
       .eq("conversation_id", conversation.id)
-      .order("created_at", { ascending: true })
-      .limit(24);
-    const turns: IntakeTurn[] = (history || []).map(
+      .order("created_at", { ascending: false })
+      .limit(40);
+    const turns: IntakeTurn[] = [...(history || [])].reverse().map(
       (m: Pick<Message, "direction" | "body">) => ({
         role: m.direction === "inbound" ? "patient" : "assistant",
         body: m.body,
