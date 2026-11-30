@@ -13,6 +13,11 @@ new session: read this, then `README.md` and `docs/`.
 > periods, or parentheses instead. The AI intake prompt enforces this too. Keep the repo at zero
 > em dashes.
 >
+> **Positioning rule (applies to all copy, SMS, voice, legal, docs, pitch): Catchline is a text
+> message assistant, NOT an AI receptionist.** Nothing may say or imply that an AI answers,
+> takes, or talks on phone calls. The call leg is only a short pre-set greeting + voicemail; all
+> automated conversation is by text ("automated text assistant"). Landing page updated last.
+>
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
 > Steel-blue accent on a near-monochrome base, Young Serif headings + Public Sans body + Fragment
 > Mono micro-labels, `rounded-md`
@@ -169,7 +174,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing demo
   still says the AI never offers times; owner says update it last (not live yet).
 - **AI disclosure + reply HUMAN (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
-  `ai_enabled`, the first text-back gets "This is an automated assistant. Reply HUMAN anytime to
+  `ai_enabled`, the first text-back gets "This is an automated text assistant. Reply HUMAN anytime to
   reach our team." appended in code (`src/lib/disclosure.ts`, skipped if the clinic's own message
   already says "automated"). A patient replying HUMAN flips the thread to human mode, gets a
   confirmation, and the front desk is paged. The intake prompt no longer tells the AI to sound

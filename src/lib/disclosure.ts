@@ -8,7 +8,7 @@
 // =====================================================================
 
 export const AI_DISCLOSURE =
-  "This is an automated assistant. Reply HUMAN anytime to reach our team.";
+  "This is an automated text assistant. Reply HUMAN anytime to reach our team.";
 
 // A reply that is only a request for a person (punctuation allowed).
 export const HUMAN_WORDS = /^\s*(human|person|a person|real person|agent|staff|someone real)[\s.!]*$/i;
