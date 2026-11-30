@@ -42,7 +42,7 @@ export default async function MissedCallsPage() {
         {list.length === 0 ? (
           <EmptyState
             title="No missed calls yet"
-            body="When your line forwards an unanswered call to Catchline, it shows up here with its text-back status."
+            body="Unanswered calls forwarded to Catchline show up here, with whether the text-back went out."
             actionHref="/settings"
             actionLabel="Check your phone setup"
           />

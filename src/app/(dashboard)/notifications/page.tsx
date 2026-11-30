@@ -35,7 +35,7 @@ export default async function NotificationsPage() {
         {list.length === 0 ? (
           <EmptyState
             title="No notifications yet"
-            body="New leads, emergencies, and patient replies land here the moment they happen."
+            body="New leads, emergencies, and patient replies show up here."
             actionHref="/dashboard"
             actionLabel="Open the inbox"
           />

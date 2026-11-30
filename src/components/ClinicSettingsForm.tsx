@@ -26,7 +26,7 @@ export function ClinicSettingsForm({
           label="Timezone"
           name="timezone"
           defaultValue={clinic.timezone}
-          hint="IANA timezone, e.g. America/Toronto"
+          hint="For example, America/Toronto"
         />
       </Section>
 
@@ -36,14 +36,14 @@ export function ClinicSettingsForm({
           name="twilio_number"
           defaultValue={clinic.twilio_number ?? ""}
           placeholder="+16475550100"
-          hint="The Twilio number missed calls forward to, and that texts patients. E.164 format."
+          hint="The number missed calls forward to and patients get texts from. Start with +1."
         />
         <Field
           label="Messaging Service SID (optional)"
           name="twilio_messaging_service_sid"
           defaultValue={clinic.twilio_messaging_service_sid ?? ""}
           placeholder="MGxxxxxxxx"
-          hint="Recommended for 10DLC. If set, texts send via this service."
+          hint="Leave blank unless we set one up for you."
         />
       </Section>
 

@@ -45,7 +45,7 @@ export default async function InboxPage() {
         {list.length === 0 ? (
           <EmptyState
             title="No conversations yet"
-            body="When a call is missed and forwarded to your Catchline number, the text-back conversation lands here with the caller's details."
+            body="Missed calls forwarded to your Catchline number show up here as text conversations."
             actionHref="/settings"
             actionLabel="Set up call forwarding"
           />

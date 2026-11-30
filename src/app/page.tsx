@@ -49,23 +49,19 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What do patients see when we text back?",
-    a: "A text from your dedicated Catchline number that opens with your clinic's name, so it reads like your office texting back. The whole conversation continues on that number.",
+    a: "A text from your dedicated Catchline number that opens with your clinic's name. The whole conversation continues on that number.",
   },
   {
     q: "Will the AI give dental advice or book appointments?",
-    a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately. A person always does the booking.",
+    a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
   },
   {
     q: "Where is patient data stored?",
-    a: "In Canada, in a Montreal data region, with retention limits and an append-only audit log. The full details are in our Privacy Policy and the clinic Data Processing Agreement, both linked below.",
+    a: "In Canada, in Montreal. The details are in our Privacy Policy and Data Processing Agreement, linked at the bottom of this page.",
   },
   {
     q: "What happens after hours?",
-    a: "The same thing that happens at lunch. The 9 PM caller gets a text back within seconds, the conversation captures what they need, and your front desk opens the morning with the whole story instead of a hang-up in the call log.",
-  },
-  {
-    q: "What does it cost, and how do I cancel?",
-    a: "The first 14 days on your real line are free. After that it is $150 CAD per month, no contract, cancel anytime. If the pilot doesn't recover patients, we take it off your line and you owe nothing.",
+    a: "The 9 PM caller gets a text back within seconds, and your front desk starts the morning knowing who called and why.",
   },
 ];
 
@@ -208,8 +204,7 @@ export default function LandingPage() {
                 <Check className="h-3.5 w-3.5" />
               </span>
               <div className="text-xs text-slate-600">
-                <strong className="text-brand-900">Front desk paged.</strong> The lead was captured
-                before anyone picked up a phone.
+                <strong className="text-brand-900">Front desk paged.</strong>
               </div>
             </Reveal>
           </div>
@@ -217,7 +212,7 @@ export default function LandingPage() {
             className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400"
             delay={6900}
           >
-            Two minutes, reconstructed · Example conversation
+            Example conversation
           </Reveal>
         </Reveal>
       </section>
@@ -229,13 +224,6 @@ export default function LandingPage() {
             <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
               A catch line for patients that slip through the cracks
             </h2>
-          </Reveal>
-          <Reveal className="mt-6" delay={120}>
-            <p className="max-w-[40em] text-lg leading-relaxed text-slate-600">
-              When your line goes unanswered, {BRAND.name} texts the caller back from a dedicated
-              Catchline number, holds a short conversation about what they need, and pages your
-              front desk. You keep your current number, your staff, and your workflow.
-            </p>
           </Reveal>
         </div>
       </section>
@@ -252,14 +240,12 @@ export default function LandingPage() {
             <Reveal className="mt-5" delay={120}>
               <p className="text-lg leading-relaxed text-slate-600">
                 Every recovered call lands in a shared inbox with the story already written: who
-                called, why, how urgent, and whether they want to book. Your front desk opens a
-                conversation, not a mystery.
+                called, why, how urgent, and whether they want to book.
               </p>
             </Reveal>
             <Reveal className="mt-4" delay={200}>
               <p className="text-[15px] leading-relaxed text-slate-500">
-                Emergencies page the desk by text the moment they are flagged. Everything else
-                waits politely in the queue.
+                Emergencies page the desk by text the moment they are flagged.
               </p>
             </Reveal>
           </div>
@@ -371,7 +357,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-[860px] px-8">
           <Reveal>
             <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-              Questions dentists actually ask
+              Questions
             </h2>
           </Reveal>
           <div className="mt-10">
@@ -387,40 +373,7 @@ export default function LandingPage() {
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-6" delay={120}>
-            <p className="text-[13px] text-slate-400">
-              The fine print lives in our{" "}
-              <Link
-                href="/terms"
-                className="underline transition-colors duration-150 hover:text-slate-600"
-              >
-                Terms
-              </Link>
-              ,{" "}
-              <Link
-                href="/privacy"
-                className="underline transition-colors duration-150 hover:text-slate-600"
-              >
-                Privacy Policy
-              </Link>
-              , and{" "}
-              <Link
-                href="/dpa"
-                className="underline transition-colors duration-150 hover:text-slate-600"
-              >
-                Data Processing Agreement
-              </Link>
-              .
-            </p>
-          </Reveal>
         </div>
-      </section>
-
-      {/* Sign-off */}
-      <section className="pb-10">
-        <p className="text-center font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
-          A catch line for patients that slip through the cracks
-        </p>
       </section>
 
       <footer className="border-t border-slate-200 py-8">
