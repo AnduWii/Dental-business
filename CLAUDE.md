@@ -131,6 +131,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
 - **First pilot in progress: Emerald Park Dental** (owner's relative, free 14-day pilot). Clinic
   configured, internal tests passed; blocked only on conditional forwarding on their Rogers
   business landline (see "Immediate next steps").
+- **Voicemail capture (2026-11-30, branch `claude/project-thread-44bzi8`):** the forwarded call
+  now plays a greeting ("we've just texted you, or leave a message after the tone"), records up
+  to 2 minutes, and Twilio posts the transcript to `POST /api/twilio/recording`. The transcript
+  is stored as an inbound "Voicemail: ..." message on the conversation, run through the intake
+  extractor (name/reason/urgency, reply discarded, never texted), the call is marked
+  `voicemail`, and the front desk is paged ("New voicemail", or emergency). No migration (uses the
+  existing `voicemail` call status and `messages`). Hidden caller IDs skip the text-back and hear
+  a voicemail-only greeting. ⏳ Still to do before relying on it: a "this call may be recorded"
+  notice in the greeting and Privacy Policy/DPA coverage of recordings + transcripts (counsel).
 - **AI disclosure + reply HUMAN (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
   `ai_enabled`, the first text-back gets "This is an automated assistant. Reply HUMAN anytime to
   reach our team." appended in code (`src/lib/disclosure.ts`, skipped if the clinic's own message
