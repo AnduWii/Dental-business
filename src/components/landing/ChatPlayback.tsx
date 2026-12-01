@@ -101,7 +101,12 @@ export function ChatPlayback({
     if (!el) return;
     // Scene mode: each bit of scroll plays the next part of the conversation,
     // and scrolling back up takes it back.
-    const off = onSceneProgress(el, (progress) => {
+    // The conversation finishes at PLAY_END of the scene's dwell; the rest is
+    // a hold so the last message can be read before the next scene comes in
+    // (Sir, 2026-12-01: the last text barely showed before the transition).
+    const PLAY_END = 0.75;
+    const off = onSceneProgress(el, (raw) => {
+      const progress = Math.min(1, raw / PLAY_END);
       const steps = progress * count;
       const whole = Math.floor(steps);
       setStarted(true);

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/landing/Scenes";
 import { BRAND } from "@/lib/constants";
+import { Photo } from "@/components/landing/Photo";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 // Landing v2 (2026-12-01, Sir): more about the product, why it is different
 // from AI voice receptionists, and why a clinic should pick it. Rendered as
@@ -87,6 +89,86 @@ const CONTRAST: Array<{ topic: string; them: string; us: string }> = [
     us: "Your carrier forwards unanswered calls to your Catchline number. Nothing changes in your phone system or software.",
   },
 ];
+
+// Checkmark version of the comparison (Sir, 2026-12-01: "make it easy for
+// people to tell it's not the same"). "varies" is used wherever the category
+// is mixed, so we never claim every AI receptionist lacks something.
+type Mark = "yes" | "no" | "varies";
+const CHECKS: Array<{ label: string; them: Mark; us: Mark }> = [
+  { label: "No AI voice on your phone line", them: "no", us: "yes" },
+  { label: "Only steps in on calls your team could not take", them: "no", us: "yes" },
+  { label: "Patients reply by text, in their own time", them: "varies", us: "yes" },
+  { label: "A person takes over as soon as the patient asks", them: "varies", us: "yes" },
+  { label: "Your staff book every appointment", them: "no", us: "yes" },
+  { label: "Keeps your number and your phone system", them: "varies", us: "yes" },
+  { label: "No scripts or call flows to build and maintain", them: "no", us: "yes" },
+];
+
+function MarkIcon({ mark }: { mark: Mark }) {
+  if (mark === "yes") {
+    return (
+      <span className="inline-flex items-center gap-2 text-emerald-300">
+        <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+          <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="sr-only">Yes</span>
+      </span>
+    );
+  }
+  if (mark === "no") {
+    return (
+      <span className="inline-flex items-center gap-2 text-slate-500">
+        <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+          <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <span className="sr-only">No</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-2 text-[12px] font-medium text-amber-300">
+      <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+        <path d="M5.5 10h9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      Varies
+    </span>
+  );
+}
+
+function CheckTable() {
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-white/15 text-[12px] font-medium">
+          <th scope="col" className="py-4 pr-4 font-medium text-slate-400">
+            <span className="sr-only">Feature</span>
+          </th>
+          <th scope="col" className="w-[6.5rem] py-4 pr-3 font-medium text-slate-400 sm:w-[13rem] sm:pr-4 lg:w-[18rem]">
+            Typical AI voice receptionist
+          </th>
+          <th scope="col" className="w-[5rem] py-4 font-medium text-white sm:w-[10rem] lg:w-[14rem]">
+            {BRAND.name}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {CHECKS.map((row) => (
+          <tr key={row.label} className="border-b border-white/15">
+            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white md:text-[16px]">
+              {row.label}
+            </th>
+            <td className="py-4 pr-4">
+              <MarkIcon mark={row.them} />
+            </td>
+            <td className="py-4">
+              <MarkIcon mark={row.us} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
 
 const MORE_PATIENTS: Array<{ title: string; body: string }> = [
   {
@@ -178,6 +260,32 @@ export function WhyCatchlineScenes() {
                 </p>
               </Reveal>
             </div>
+            <Reveal variant="tilt-up" className="mt-12" delay={120}>
+              <div className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+                <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" />
+                <div>
+                  <p className="max-w-[22em] font-display text-[26px] leading-snug text-brand-900 sm:text-[32px]">
+                    The caller gets a text from your clinic, and answers when it suits them
+                  </p>
+                  <p className="mt-6 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    Most people who hang up on a ringing line have not given up on you yet. They are
+                    in the car, at work, or about to try the next number. A text reaches them wherever
+                    they are, and replying takes a few seconds.
+                  </p>
+                  <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    The text comes from your dedicated {BRAND.name} number and opens in your clinic&apos;s
+                    own words. The assistant then asks the few questions your desk would ask, one at a
+                    time: who they are, what they need, how urgent it is, and whether they want to come
+                    in. It never gives clinical advice or quotes prices, and your staff stay in charge of
+                    the schedule.
+                  </p>
+                  <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    The moment the answers are in, your front desk gets a short summary by text, and the
+                    full conversation waits in the shared inbox for whoever picks it up.
+                  </p>
+                </div>
+              </div>
+            </Reveal>
             <div className="mt-14 grid gap-x-12 border-t border-slate-200 md:grid-cols-2">
               {CAPABILITIES.map((row, i) => (
                 <Reveal
@@ -202,7 +310,8 @@ export function WhyCatchlineScenes() {
       <Scene effect="zoom-out" className="bg-brand-900">
         <section id="different" className="scroll-mt-20 bg-brand-900 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
-            <div className="max-w-[44em]">
+            <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+              <div>
               <Reveal>
                 <Eyebrow dark>Why it is different</Eyebrow>
               </Reveal>
@@ -211,7 +320,8 @@ export function WhyCatchlineScenes() {
                   A text message assistant, not another AI receptionist
                 </h2>
               </Reveal>
-              <Reveal variant="tilt-up" className="mt-5" delay={140}>
+              </div>
+              <Reveal variant="tilt-up" delay={140}>
                 <p className="text-[17px] leading-relaxed text-slate-300">
                   An AI receptionist puts a voice bot on your phone line. {BRAND.name} leaves the phone to your team. It only steps in once a call
                   has gone unanswered, and it does its work by text, where a patient can reply when
@@ -220,7 +330,12 @@ export function WhyCatchlineScenes() {
               </Reveal>
             </div>
 
-            <div className="mt-14">
+            <Reveal variant="tilt-up" className="mt-12" delay={180}>
+              <CheckTable />
+            </Reveal>
+
+            <div className="mt-16">
+              <p className="mb-2 text-[12px] font-medium text-slate-400">In more detail</p>
               <div className="hidden grid-cols-[10rem_1fr_1fr] gap-8 border-b border-white/15 pb-4 text-[12px] font-medium md:grid">
                 <span />
                 <span className="text-slate-400">A typical AI voice receptionist</span>
@@ -249,7 +364,7 @@ export function WhyCatchlineScenes() {
                 </Reveal>
               ))}
               <p className="mt-6 text-[13px] text-slate-500">
-                Describes the category in general, not any one product. Features vary by vendor.
+                Describes the category in general, not any one product. Features vary by vendor, which is what &ldquo;Varies&rdquo; means above.
               </p>
             </div>
           </div>
@@ -260,14 +375,19 @@ export function WhyCatchlineScenes() {
       <Scene effect="from-top" className="bg-white">
         <section id="why" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
-            <div className="max-w-[44em]">
-              <Reveal>
-                <Eyebrow>Why clinics choose {BRAND.name}</Eyebrow>
-              </Reveal>
-              <Reveal variant="swing-left" className="mt-5" delay={80}>
-                <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                  More patients from the calls you already get, and calmer days at the desk
-                </h2>
+            <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+              <div className="max-w-[44em]">
+                <Reveal>
+                  <Eyebrow>Why clinics choose {BRAND.name}</Eyebrow>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
+                    More patients from the calls you already get, and calmer days at the desk
+                  </h2>
+                </Reveal>
+              </div>
+              <Reveal variant="swing-right" delay={140}>
+                <Photo image={LANDING_IMAGES.busyDesk} aspect="aspect-[16/10]" />
               </Reveal>
             </div>
             <div className="mt-14 grid gap-12 md:grid-cols-2">
