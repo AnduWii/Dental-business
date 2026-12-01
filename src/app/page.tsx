@@ -61,7 +61,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if a patient wants to talk to a person?",
-    a: "They just say so. A patient who writes HUMAN, or asks in plain words to talk to someone, is handed to your team: the automated replies stop, the patient is told your team will follow up, and your front desk is paged. Staff can also take over any conversation from the inbox.",
+    a: "Your staff can take over any conversation from the inbox at any time. The moment someone replies by hand, the automated replies stop and the patient is talking to your team on the same thread.",
   },
   {
     q: "Can we change what the text says?",
@@ -84,7 +84,7 @@ const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
   {
     label: "The text",
     title: "The caller gets a text from your clinic",
-    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant. If they ask for a person at any point, your team is paged.",
+    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant.",
   },
   {
     label: "The intake",
@@ -123,7 +123,7 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
   },
   {
     label: "Disclosure",
-    body: "The first text always says it is an automated assistant, and a patient who asks for a person is handed to your team.",
+    body: "The first text always says it is an automated assistant, and your staff can take over any conversation at any time.",
   },
   {
     label: "Model training",
