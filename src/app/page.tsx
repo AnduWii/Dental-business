@@ -6,6 +6,7 @@ import {
   type ChatMessage,
 } from "@/components/landing/ChatPlayback";
 import { InboxArrival } from "@/components/landing/InboxArrival";
+import { ExploreCarousel } from "@/components/landing/ExploreCarousel";
 
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
@@ -173,51 +174,51 @@ const DEMO_CHAT: ChatMessage[] = [
 
 // Category descriptions only, never named products (features vary by vendor).
 const COMPARE_COLS = [
+  "Catchline",
   "Voicemail",
   "Answering service",
   "AI voice receptionist",
   "Phone-system text-back",
-  "Catchline",
 ];
 const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
   {
     label: "What the caller gets",
     cells: [
+      "A text from your clinic within seconds, then a short intake by text",
       "A beep and a prompt to leave a message",
       "A live agent working off-site",
       "A voice bot on the call",
       "One automatic text",
-      "A text from your clinic within seconds, then a short intake by text",
     ],
   },
   {
     label: "Who speaks for your clinic",
     cells: [
+      "An assistant that says it is automated, by text only",
       "Nobody",
       "An outside agent",
       "AI, by voice",
       "A fixed template",
-      "An assistant that says it is automated, by text only",
     ],
   },
   {
     label: "What your desk receives",
     cells: [
+      "Name, reason, urgency and booking intent, plus a text page",
       "Audio to listen to",
       "A message from the service",
       "A transcript or summary",
       "A text thread",
-      "Name, reason, urgency and booking intent, plus a text page",
     ],
   },
   {
     label: "Who books the patient",
     cells: [
+      "Your staff, always",
       "Your staff, after calling back",
       "Depends on the service",
       "Often the AI",
       "Your staff",
-      "Your staff, always",
     ],
   },
 ];
@@ -244,7 +245,7 @@ const PILOT: Array<{ when: string; body: string }> = [
 
 const NAV: Array<{ href: string; label: string }> = [
   { href: "#how-it-works", label: "How it works" },
-  { href: "#security", label: "Privacy" },
+  { href: "#explore", label: "Explore" },
   { href: "#pricing", label: "Pricing" },
   { href: "#questions", label: "Questions" },
 ];
@@ -579,211 +580,85 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Who it is for */}
-      <section className="py-24">
+      {/* Get to know Catchline: sliding cards, each opens its detail */}
+      <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
         <div className="mx-auto max-w-[1080px] px-8">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-              Who it is for
-            </p>
-          </Reveal>
-          <Reveal className="mt-5" delay={80}>
-            <h2 className="max-w-[18em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-              Built for owner-run clinics that still live on the phone
-            </h2>
-          </Reveal>
-          <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-10 md:grid-cols-2">
-            <Reveal delay={120} className="border-t-2 border-brand-600 pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
-                A strong fit
-              </p>
-              <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-                A single-location clinic that takes new patients and books most
-                of them by phone. You pay for ads, reviews or referrals to make
-                that phone ring, and a small front desk is also checking
-                patients in, taking payments and answering questions at the
-                counter. The owner feels every patient who goes elsewhere.
-              </p>
-            </Reveal>
-            <Reveal delay={180} className="border-t-2 border-slate-200 pt-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
-                Probably not a fit yet
-              </p>
-              <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-                Large groups with their own call centre, practices that already
-                pay an answering service they are happy with, and clinics that
-                want software to book appointments with no person involved.
-                {` ${BRAND.name}`} keeps a person in charge of every booking, on
-                purpose.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* How it compares: categories, not named competitors */}
-      <section className="border-t border-slate-200 py-24">
-        <div className="mx-auto max-w-[1080px] px-8">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-              How it compares
-            </p>
-          </Reveal>
-          <Reveal className="mt-5" delay={80}>
-            <h2 className="max-w-[18em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-              What happens to a missed call, depending on what answers it
-            </h2>
-          </Reveal>
-          <Reveal className="mt-12" delay={140}>
-            <div className="-mx-8 overflow-x-auto px-8">
-              <table className="w-full min-w-[860px] border-collapse text-left text-[14px]">
-                <thead>
-                  <tr>
-                    <th className="w-[15%] pb-4" />
-                    {COMPARE_COLS.map((col, i) => (
-                      <th
-                        key={col}
-                        scope="col"
-                        className={`px-4 pb-4 pt-4 align-bottom font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] ${
-                          i === COMPARE_COLS.length - 1
-                            ? "rounded-t-md border-t-2 border-brand-600 bg-brand-50 text-brand-700"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        {col}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPARE_ROWS.map((row) => (
-                    <tr key={row.label} className="border-t border-slate-200">
-                      <th
-                        scope="row"
-                        className="py-4 pr-4 align-top text-[13px] font-semibold text-brand-900"
-                      >
-                        {row.label}
-                      </th>
-                      {row.cells.map((cell, i) => (
-                        <td
-                          key={i}
-                          className={`px-4 py-4 align-top leading-relaxed ${
-                            i === row.cells.length - 1
-                              ? "bg-brand-50 font-medium text-brand-900"
-                              : "text-slate-500"
-                          }`}
-                        >
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                  Get to know {BRAND.name}
+                </p>
+              </Reveal>
+              <Reveal className="mt-5" delay={80}>
+                <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                  Everything a clinic owner asks before saying yes
+                </h2>
+              </Reveal>
             </div>
+            <Reveal delay={140}>
+              <p className="max-w-[22em] text-[15px] leading-relaxed text-slate-500">
+                Slide through, and open any card for the full detail.
+              </p>
+            </Reveal>
+          </div>
+          <Reveal className="mt-12" delay={120}>
+            <ExploreCarousel
+              cards={[
+                {
+                  id: "fit",
+                  eyebrow: "Who it is for",
+                  title: "Owner-run clinics that still live on the phone",
+                  big: "Single location",
+                  teaser:
+                    "Takes new patients, books by phone, and has a small front desk doing three jobs at once.",
+                  tone: "ink",
+                  detail: <FitDetail />,
+                },
+                {
+                  id: "compare",
+                  eyebrow: "How it compares",
+                  title:
+                    "What happens to a missed call, depending on what answers it",
+                  big: "No bot on the phone",
+                  teaser:
+                    "Voicemail, answering services, AI voice receptionists and phone-system texts, side by side.",
+                  tone: "light",
+                  detail: <CompareDetail />,
+                },
+                {
+                  id: "privacy",
+                  eyebrow: "Privacy and safeguards",
+                  title: "Built for patient information from the start",
+                  big: "Hosted in Montreal",
+                  teaser:
+                    "Clinic-level separation, an append-only audit log, a 365-day purge and no model training.",
+                  tone: "accent",
+                  detail: <PrivacyDetail />,
+                },
+                {
+                  id: "pilot",
+                  eyebrow: "The 14-day pilot",
+                  title: "Judge it on your own calls, not on our word",
+                  big: "14 days, free",
+                  teaser:
+                    "Set up with you, tested on your real line, reviewed call by call at the end.",
+                  tone: "ink",
+                  detail: <PilotDetail />,
+                },
+                {
+                  id: "line",
+                  eyebrow: "Your phone line",
+                  title: "A forwarding setting, not a new phone system",
+                  big: "Keep your number",
+                  teaser:
+                    "Your carrier forwards only the calls nobody picks up. Turn it off and everything is as it was.",
+                  tone: "light",
+                  detail: <LineDetail />,
+                },
+              ]}
+            />
           </Reveal>
-          <Reveal className="mt-5" delay={180}>
-            <p className="text-[13px] leading-relaxed text-slate-400">
-              General descriptions of each kind of service, not of any specific
-              product. Features vary by vendor.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Privacy and safeguards: a spec sheet, not a badge wall */}
-      <section id="security" className="scroll-mt-20 py-24">
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                Privacy and safeguards
-              </p>
-            </Reveal>
-            <Reveal className="mt-5" delay={80}>
-              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                Built for patient information from the start
-              </h2>
-            </Reveal>
-            <Reveal className="mt-5" delay={160}>
-              <p className="text-[16px] leading-relaxed text-slate-600">
-                Here is exactly how patient data is handled. The full terms are
-                in our{" "}
-                <Link
-                  href="/privacy"
-                  className="font-medium text-brand-700 underline underline-offset-4 transition-colors duration-150 hover:text-brand-900"
-                >
-                  Privacy Policy
-                </Link>{" "}
-                and{" "}
-                <Link
-                  href="/dpa"
-                  className="font-medium text-brand-700 underline underline-offset-4 transition-colors duration-150 hover:text-brand-900"
-                >
-                  Data Processing Agreement
-                </Link>
-                , which every clinic can review before the pilot starts.
-              </p>
-            </Reveal>
-          </div>
-          <dl className="border-t border-slate-200">
-            {SAFEGUARDS.map((row, i) => (
-              <Reveal
-                key={row.label}
-                delay={Math.min(i * 60, 300)}
-                className="draw-row grid gap-1.5 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-              >
-                <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
-                  {row.label}
-                </dt>
-                <dd className="text-[15px] leading-relaxed text-slate-700">
-                  {row.body}
-                </dd>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* The 14-day pilot, in order */}
-      <section className="border-t border-slate-200 py-24">
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                The 14-day pilot
-              </p>
-            </Reveal>
-            <Reveal className="mt-5" delay={80}>
-              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                Judge it on your own calls, not on our word
-              </h2>
-            </Reveal>
-            <Reveal className="mt-5" delay={160}>
-              <p className="text-[16px] leading-relaxed text-slate-600">
-                The pilot runs on your real phone line, and at the end you see
-                the same numbers we do: calls caught, callers who replied,
-                appointments your staff booked from them, and how many seconds
-                each caller waited for the first text.
-              </p>
-            </Reveal>
-          </div>
-          <div className="border-t border-slate-200">
-            {PILOT.map((row, i) => (
-              <Reveal
-                key={row.when}
-                delay={Math.min(i * 80, 240)}
-                className="draw-row grid gap-2 py-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-              >
-                <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
-                  {row.when}
-                </p>
-                <p className="text-[15px] leading-relaxed text-slate-600">
-                  {row.body}
-                </p>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -1002,5 +877,183 @@ export default function LandingPage() {
         </div>
       </footer>
     </main>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Detail panels for the "Get to know" cards. Plain content: the panel itself
+// handles the motion.
+
+function FitDetail() {
+  return (
+    <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
+      <div className="border-t-2 border-brand-600 pt-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+          A strong fit
+        </p>
+        <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
+          A single-location clinic that takes new patients and books most of
+          them by phone. You pay for ads, reviews or referrals to make that
+          phone ring, and a small front desk is also checking patients in,
+          taking payments and answering questions at the counter. The owner
+          feels every patient who goes elsewhere.
+        </p>
+      </div>
+      <div className="border-t-2 border-slate-200 pt-5">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+          Probably not a fit yet
+        </p>
+        <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
+          Large groups with their own call centre, practices that already pay an
+          answering service they are happy with, and clinics that want software
+          to book appointments with no person involved. {BRAND.name} keeps a
+          person in charge of every booking, on purpose.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function CompareDetail() {
+  return (
+    <div>
+      <div className="-mx-6 overflow-x-auto px-6 sm:-mx-10 sm:px-10">
+        <table className="w-full min-w-[760px] border-collapse text-left text-[14px]">
+          <thead>
+            <tr>
+              <th className="w-[15%] pb-4" />
+              {COMPARE_COLS.map((col, i) => (
+                <th
+                  key={col}
+                  scope="col"
+                  className={`px-3 pb-4 pt-4 align-bottom font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] ${
+                    i === 0
+                      ? "rounded-t-md border-t-2 border-brand-600 bg-brand-50 text-brand-700"
+                      : "text-slate-400"
+                  }`}
+                >
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE_ROWS.map((row) => (
+              <tr key={row.label} className="border-t border-slate-200">
+                <th
+                  scope="row"
+                  className="py-4 pr-3 align-top text-[13px] font-semibold text-brand-900"
+                >
+                  {row.label}
+                </th>
+                {row.cells.map((cell, i) => (
+                  <td
+                    key={i}
+                    className={`px-3 py-4 align-top leading-relaxed ${
+                      i === 0
+                        ? "bg-brand-50 font-medium text-brand-900"
+                        : "text-slate-500"
+                    }`}
+                  >
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-5 text-[13px] leading-relaxed text-slate-400">
+        General descriptions of each kind of service, not of any specific
+        product. Features vary by vendor.
+      </p>
+    </div>
+  );
+}
+
+function PrivacyDetail() {
+  return (
+    <div>
+      <p className="max-w-[40em] text-[16px] leading-relaxed text-slate-600">
+        Here is exactly how patient data is handled. The full terms are in our{" "}
+        <Link
+          href="/privacy"
+          className="font-medium text-brand-700 underline underline-offset-4 transition-colors duration-150 hover:text-brand-900"
+        >
+          Privacy Policy
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="/dpa"
+          className="font-medium text-brand-700 underline underline-offset-4 transition-colors duration-150 hover:text-brand-900"
+        >
+          Data Processing Agreement
+        </Link>
+        , which every clinic can review before the pilot starts.
+      </p>
+      <dl className="mt-8 border-t border-slate-200">
+        {SAFEGUARDS.map((row) => (
+          <div
+            key={row.label}
+            className="grid gap-1.5 border-b border-slate-200 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
+          >
+            <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+              {row.label}
+            </dt>
+            <dd className="text-[15px] leading-relaxed text-slate-700">
+              {row.body}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+function PilotDetail() {
+  return (
+    <div>
+      <p className="max-w-[40em] text-[16px] leading-relaxed text-slate-600">
+        The pilot runs on your real phone line, and at the end you see the same
+        numbers we do: calls caught, callers who replied, appointments your
+        staff booked from them, and how many seconds each caller waited for the
+        first text.
+      </p>
+      <div className="mt-8 border-t border-slate-200">
+        {PILOT.map((row) => (
+          <div
+            key={row.when}
+            className="grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
+          >
+            <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+              {row.when}
+            </p>
+            <p className="text-[15px] leading-relaxed text-slate-600">
+              {row.body}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LineDetail() {
+  return (
+    <div className="grid grid-cols-1 gap-x-12 gap-y-6 md:grid-cols-2">
+      <p className="text-[16px] leading-relaxed text-slate-600">
+        You keep your current number, your staff and your phone system. Your
+        carrier forwards calls that ring out or hit a busy line to a dedicated{" "}
+        {BRAND.name} number we set up for you, usually after about four rings.
+        Calls your team answers never touch {BRAND.name}.
+      </p>
+      <p className="text-[16px] leading-relaxed text-slate-600">
+        It works with any line that supports conditional call forwarding, which
+        most business landlines and VoIP systems offer. We confirm yours and
+        turn it on with you during setup. There is no hardware to install, and
+        nothing changes in your practice management software. Turn the
+        forwarding off and everything is back to exactly how it was.
+      </p>
+    </div>
   );
 }

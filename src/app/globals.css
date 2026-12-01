@@ -194,3 +194,61 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* "Get to know" cards (ExploreCarousel): staggered entrance as the row is
+   revealed, and a short fade for the detail panel. */
+.js [data-reveal] [data-explore-card] {
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out,
+    background-color 0.15s;
+}
+.js [data-reveal].is-visible [data-explore-card] {
+  opacity: 1;
+  transform: none;
+}
+/* Let the card row run to the right edge of the window, Apple style, while
+   the first card stays aligned with the page content. */
+.explore-bleed {
+  --bleed: max(2rem, calc((100vw - 1080px) / 2 + 2rem));
+  margin-right: calc(-1 * var(--bleed));
+  padding-right: var(--bleed);
+  scroll-padding-inline: 0;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.explore-dialog[open] {
+  animation: dialog-in 0.28s ease-out;
+}
+.explore-dialog[open]::backdrop {
+  animation: backdrop-in 0.28s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] [data-explore-card] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .explore-dialog[open],
+  .explore-dialog[open]::backdrop {
+    animation: none;
+  }
+}
