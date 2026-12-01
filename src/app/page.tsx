@@ -53,7 +53,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "Will the AI give dental advice or book appointments?",
-    a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
+    a: "It never gives clinical advice or quotes prices. By default it handles administrative intake only: name, reason for calling, urgency, and whether they want to book. If your clinic turns on appointment requests, it can also offer open times from your calendar and hold the one the patient picks, but nothing is booked until your staff approve it. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
   },
   {
     q: "Where is patient data stored?",
