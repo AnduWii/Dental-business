@@ -180,6 +180,14 @@ export function WhyCatchlineScenes() {
                 </p>
               </Reveal>
             </div>
+            <Reveal variant="tilt-up" className="mt-12" delay={120}>
+              <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr]">
+                <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" className="max-w-[24rem]" />
+                <p className="max-w-[26em] font-display text-[24px] leading-snug text-brand-900 sm:text-[28px]">
+                  The caller gets a text from your clinic, and answers when it suits them
+                </p>
+              </div>
+            </Reveal>
             <div className="mt-14 grid gap-x-12 border-t border-slate-200 md:grid-cols-2">
               {CAPABILITIES.map((row, i) => (
                 <Reveal
@@ -274,7 +282,7 @@ export function WhyCatchlineScenes() {
                 </Reveal>
               </div>
               <Reveal variant="swing-right" delay={140}>
-                <Photo image={LANDING_IMAGES.ownerOnPhone} aspect="aspect-[3/2]" />
+                <Photo image={LANDING_IMAGES.busyDesk} aspect="aspect-[16/10]" />
               </Reveal>
             </div>
             <div className="mt-14 grid gap-12 md:grid-cols-2">

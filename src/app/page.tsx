@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
 import { Photo } from "@/components/landing/Photo";
-import { DeskPagePhone, RingOutPhone } from "@/components/landing/PhoneScenes";
+import { DeskPagePhone } from "@/components/landing/PhoneScenes";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 import { WhyCatchlineScenes } from "@/components/landing/WhyCatchline";
 import {
@@ -388,7 +388,7 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr]">
               <Reveal variant="swing-left">
                 <Photo
-                  image={LANDING_IMAGES.quietDesk}
+                  image={LANDING_IMAGES.catchLine}
                   aspect="aspect-[3/2]"
                 />
               </Reveal>
@@ -418,7 +418,10 @@ export default function LandingPage() {
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-10" delay={160}>
-                  <RingOutPhone />
+                  <Photo
+                    image={LANDING_IMAGES.emptyDesk}
+                    aspect="aspect-[16/9]"
+                  />
                 </Reveal>
               </div>
               <div className="md:pt-10">
@@ -793,7 +796,7 @@ export default function LandingPage() {
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal variant="zoom-far">
                 <Photo
-                  image={LANDING_IMAGES.calmWaiting}
+                  image={LANDING_IMAGES.calmReception}
                   aspect="aspect-[21/8]"
                 />
               </Reveal>

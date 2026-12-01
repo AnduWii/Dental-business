@@ -17,8 +17,8 @@ export function Photo({
     <figure
       className={`relative overflow-hidden rounded-lg border border-slate-200 bg-slate-100 ${aspect} ${className}`}
     >
-      {/* Plain img on purpose: the photos come from a CDN and the static
-          preview build has no image optimizer. */}
+      {/* Plain img on purpose: the static preview build has no image
+          optimizer, and the files in public/images are already compressed. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={image.src}
