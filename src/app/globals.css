@@ -76,6 +76,20 @@ body {
 .typing-dot {
   animation: typing-dot 1.1s ease-in-out infinite;
 }
+@keyframes field-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.field-in {
+  display: inline-block;
+  animation: field-in 0.45s ease-out both;
+}
 
 /* Hairlines and the hero underline draw themselves in once revealed. */
 .draw-row {
@@ -169,7 +183,8 @@ body {
     stroke-dashoffset: 0;
     transition: none;
   }
-  .typing-dot {
+  .typing-dot,
+  .field-in {
     animation: none;
   }
 }

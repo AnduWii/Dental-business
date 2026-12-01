@@ -14,23 +14,6 @@ function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   );
 }
 
-function Check({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <path d="M3.5 8.5l3 3 6-7" />
-    </svg>
-  );
-}
-
 function Plus({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -158,22 +141,104 @@ const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
     text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
-    caption: "Instant text-back",
+    meta: "12:41:06 PM · Instant text-back · Delivered",
   },
   {
     from: "patient",
-    text: "Hi, I cracked a molar at lunch and it really hurts. Can I be seen today?",
+    text: "Hi, it's Maria Alvarez. I cracked a molar at lunch and it really hurts. Can I be seen today?",
+    meta: "12:41:48 PM",
+    fields: {
+      name: "Maria Alvarez",
+      reason: "Cracked molar, in pain",
+      urgency: "Urgent, flagged",
+    },
   },
   {
     from: "clinic",
     text: "Thanks, Maria. I've marked this urgent and paged the front desk. If they can fit you in today, what time works?",
-    caption: "Text assistant, intake only",
+    meta: "12:41:51 PM · Text assistant · Desk paged",
   },
-  { from: "patient", text: "Anytime after 1, please." },
+  {
+    from: "patient",
+    text: "Anytime after 1, please.",
+    meta: "12:42:10 PM",
+    fields: { booking: "Yes, today after 1" },
+  },
   {
     from: "staff",
     text: "Hi Maria, it's Sana at the front desk. We can take you at 2:30 today. Want it?",
-    caption: "Your staff, taking over",
+    meta: "12:44:32 PM · Sana, front desk",
+  },
+];
+
+// Category descriptions only, never named products (features vary by vendor).
+const COMPARE_COLS = [
+  "Voicemail",
+  "Answering service",
+  "AI voice receptionist",
+  "Phone-system text-back",
+  "Catchline",
+];
+const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
+  {
+    label: "What the caller gets",
+    cells: [
+      "A beep and a prompt to leave a message",
+      "A live agent working off-site",
+      "A voice bot on the call",
+      "One automatic text",
+      "A text from your clinic within seconds, then a short intake by text",
+    ],
+  },
+  {
+    label: "Who speaks for your clinic",
+    cells: [
+      "Nobody",
+      "An outside agent",
+      "AI, by voice",
+      "A fixed template",
+      "An assistant that says it is automated, by text only",
+    ],
+  },
+  {
+    label: "What your desk receives",
+    cells: [
+      "Audio to listen to",
+      "A message from the service",
+      "A transcript or summary",
+      "A text thread",
+      "Name, reason, urgency and booking intent, plus a text page",
+    ],
+  },
+  {
+    label: "Who books the patient",
+    cells: [
+      "Your staff, after calling back",
+      "Depends on the service",
+      "Often the AI",
+      "Your staff",
+      "Your staff, always",
+    ],
+  },
+];
+
+// The pilot, in order. Mirrors the onboarding playbook (docs/18).
+const PILOT: Array<{ when: string; body: string }> = [
+  {
+    when: "Before day 1",
+    body: "We set up your dedicated Catchline number, your text-back message in your clinic's words, and who on your team gets paged.",
+  },
+  {
+    when: "Day 1",
+    body: "We turn on call forwarding with you and place a test call on your real line together, so you hear and read exactly what a patient will.",
+  },
+  {
+    when: "Days 2 to 13",
+    body: "Unanswered calls get a text back, your desk gets paged, and every call lands in your missed-call log, whether or not the caller replies.",
+  },
+  {
+    when: "Day 14",
+    body: "We go through every caught call with you, and every appointment your staff booked from one. Keep it at $150 a month, or we take it off your line and you owe nothing.",
   },
 ];
 
@@ -307,35 +372,13 @@ export default function LandingPage() {
             aria-hidden="true"
             className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
           />
-          <div className="relative overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 bg-slate-50 px-4 py-3">
-              <span className="flex h-[30px] w-[30px] items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-800">
-                MA
-              </span>
-              <div className="leading-tight">
-                <div className="text-sm font-semibold text-brand-900">
-                  Maria Alvarez
-                </div>
-                <div className="text-[11px] text-slate-400">(416) 555-0142</div>
-              </div>
-              <span className="ml-auto inline-flex items-center rounded-full bg-red-100 px-2.5 py-1 text-[11px] font-semibold text-red-800">
-                Emergency
-              </span>
-            </div>
+          <div className="relative">
             <ChatPlayback
+              caller="Maria Alvarez"
+              phone="(416) 555-0142"
+              missedAt="12:41 PM"
               messages={DEMO_CHAT}
-              footer={
-                <div className="flex items-center gap-2.5 border-t border-slate-100 bg-white px-4 py-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                    <Check className="h-3.5 w-3.5" />
-                  </span>
-                  <div className="text-xs text-slate-600">
-                    <strong className="text-brand-900">
-                      Front desk paged.
-                    </strong>
-                  </div>
-                </div>
-              }
+              pagedLine="Front desk paged with the summary · 12:41 PM"
             />
           </div>
         </Reveal>
@@ -350,6 +393,41 @@ export default function LandingPage() {
               cracks&rdquo;
             </h2>
           </Reveal>
+        </div>
+      </section>
+
+      {/* The lunch-hour test: the problem, proven by the reader */}
+      <section className="border-t border-slate-200 py-24">
+        <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <Reveal>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                Try this tomorrow
+              </p>
+            </Reveal>
+            <Reveal className="mt-5" delay={80}>
+              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
+                Call your own front desk at 12:40
+              </h2>
+            </Reveal>
+          </div>
+          <div className="md:pt-10">
+            <Reveal delay={140}>
+              <p className="text-[17px] leading-relaxed text-slate-600">
+                If it rings out, that caller just met your voicemail. Some will
+                leave a message. Some will dial the next clinic on the list, and
+                you will never know they called. It is the same test we run
+                before we talk to any clinic.
+              </p>
+            </Reveal>
+            <Reveal className="mt-4" delay={200}>
+              <p className="text-[17px] leading-relaxed text-slate-600">
+                With {BRAND.name}, that call would have been forwarded, the
+                caller texted back within seconds, and your desk paged with who
+                it was and what they need.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
@@ -501,6 +579,118 @@ export default function LandingPage() {
         </div>
       </section>
 
+      {/* Who it is for */}
+      <section className="py-24">
+        <div className="mx-auto max-w-[1080px] px-8">
+          <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+              Who it is for
+            </p>
+          </Reveal>
+          <Reveal className="mt-5" delay={80}>
+            <h2 className="max-w-[18em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+              Built for owner-run clinics that still live on the phone
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-x-14 gap-y-10 md:grid-cols-2">
+            <Reveal delay={120} className="border-t-2 border-brand-600 pt-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                A strong fit
+              </p>
+              <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
+                A single-location clinic that takes new patients and books most
+                of them by phone. You pay for ads, reviews or referrals to make
+                that phone ring, and a small front desk is also checking
+                patients in, taking payments and answering questions at the
+                counter. The owner feels every patient who goes elsewhere.
+              </p>
+            </Reveal>
+            <Reveal delay={180} className="border-t-2 border-slate-200 pt-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                Probably not a fit yet
+              </p>
+              <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
+                Large groups with their own call centre, practices that already
+                pay an answering service they are happy with, and clinics that
+                want software to book appointments with no person involved.
+                {` ${BRAND.name}`} keeps a person in charge of every booking, on
+                purpose.
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* How it compares: categories, not named competitors */}
+      <section className="border-t border-slate-200 py-24">
+        <div className="mx-auto max-w-[1080px] px-8">
+          <Reveal>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+              How it compares
+            </p>
+          </Reveal>
+          <Reveal className="mt-5" delay={80}>
+            <h2 className="max-w-[18em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+              What happens to a missed call, depending on what answers it
+            </h2>
+          </Reveal>
+          <Reveal className="mt-12" delay={140}>
+            <div className="-mx-8 overflow-x-auto px-8">
+              <table className="w-full min-w-[860px] border-collapse text-left text-[14px]">
+                <thead>
+                  <tr>
+                    <th className="w-[15%] pb-4" />
+                    {COMPARE_COLS.map((col, i) => (
+                      <th
+                        key={col}
+                        scope="col"
+                        className={`px-4 pb-4 pt-4 align-bottom font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] ${
+                          i === COMPARE_COLS.length - 1
+                            ? "rounded-t-md border-t-2 border-brand-600 bg-brand-50 text-brand-700"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {COMPARE_ROWS.map((row) => (
+                    <tr key={row.label} className="border-t border-slate-200">
+                      <th
+                        scope="row"
+                        className="py-4 pr-4 align-top text-[13px] font-semibold text-brand-900"
+                      >
+                        {row.label}
+                      </th>
+                      {row.cells.map((cell, i) => (
+                        <td
+                          key={i}
+                          className={`px-4 py-4 align-top leading-relaxed ${
+                            i === row.cells.length - 1
+                              ? "bg-brand-50 font-medium text-brand-900"
+                              : "text-slate-500"
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Reveal>
+          <Reveal className="mt-5" delay={180}>
+            <p className="text-[13px] leading-relaxed text-slate-400">
+              General descriptions of each kind of service, not of any specific
+              product. Features vary by vendor.
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Privacy and safeguards: a spec sheet, not a badge wall */}
       <section id="security" className="scroll-mt-20 py-24">
         <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
@@ -552,6 +742,48 @@ export default function LandingPage() {
               </Reveal>
             ))}
           </dl>
+        </div>
+      </section>
+
+      {/* The 14-day pilot, in order */}
+      <section className="border-t border-slate-200 py-24">
+        <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <Reveal>
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                The 14-day pilot
+              </p>
+            </Reveal>
+            <Reveal className="mt-5" delay={80}>
+              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                Judge it on your own calls, not on our word
+              </h2>
+            </Reveal>
+            <Reveal className="mt-5" delay={160}>
+              <p className="text-[16px] leading-relaxed text-slate-600">
+                The pilot runs on your real phone line, and at the end you see
+                the same numbers we do: calls caught, callers who replied,
+                appointments your staff booked from them, and how many seconds
+                each caller waited for the first text.
+              </p>
+            </Reveal>
+          </div>
+          <div className="border-t border-slate-200">
+            {PILOT.map((row, i) => (
+              <Reveal
+                key={row.when}
+                delay={Math.min(i * 80, 240)}
+                className="draw-row grid gap-2 py-6 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+              >
+                <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                  {row.when}
+                </p>
+                <p className="text-[15px] leading-relaxed text-slate-600">
+                  {row.body}
+                </p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
