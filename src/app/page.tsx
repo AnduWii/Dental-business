@@ -444,7 +444,7 @@ export default function LandingPage() {
                 </Reveal>
                 <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                    What happens to a call nobody could answer
+                    What happens when a call rings out
                   </h2>
                 </Reveal>
                 <Reveal variant="swing-left" className="mt-5" delay={160}>
