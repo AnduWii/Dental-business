@@ -1,7 +1,7 @@
 // Branding lives in one place so the SaaS name is a one-line change.
 export const BRAND = {
   name: "Catchline",
-  tagline: "Every missed call, recovered.",
+  tagline: "Every missed call, followed up.",
   supportEmail: "team.catchlineservices@gmail.com",
   // Legal operating entity (used in the clinic DPA signature block).
   legalEntity: "Catchline Services Inc.",
