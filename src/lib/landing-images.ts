@@ -27,22 +27,6 @@ export const LANDING_IMAGES = {
     source: "https://www.pexels.com/photo/telephone-and-document-organizer-laying-on-office-desk-10347148/",
     license: "Pexels License",
   },
-  // "Call your own front desk at 12:40": the desk is already busy.
-  busyDesk: {
-    src: pexels(7820316),
-    alt: "A front desk worker on the phone while holding paperwork",
-    credit: "Mikhail Nilov",
-    source: "https://www.pexels.com/photo/a-woman-talking-on-the-phone-7820316/",
-    license: "Pexels License",
-  },
-  // How it works: the caller answers by text.
-  textReply: {
-    src: pexels(6669813),
-    alt: "Close-up of thumbs typing a reply on a smartphone",
-    credit: "RDNE Stock project",
-    source: "https://www.pexels.com/photo/man-s-thumbs-typing-on-a-smartphone-6669813/",
-    license: "Pexels License",
-  },
   // Why choose: a small business owner handling the phone and notes.
   ownerOnPhone: {
     src: pexels(5414046),

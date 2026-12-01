@@ -3,6 +3,7 @@ import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
 import { Photo } from "@/components/landing/Photo";
+import { DeskPagePhone, RingOutPhone } from "@/components/landing/PhoneScenes";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 import { WhyCatchlineScenes } from "@/components/landing/WhyCatchline";
 import {
@@ -417,10 +418,7 @@ export default function LandingPage() {
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-10" delay={160}>
-                  <Photo
-                    image={LANDING_IMAGES.busyDesk}
-                    aspect="aspect-[16/10]"
-                  />
+                  <RingOutPhone />
                 </Reveal>
               </div>
               <div className="md:pt-10">
@@ -471,11 +469,7 @@ export default function LandingPage() {
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-10" delay={220}>
-                  <Photo
-                    image={LANDING_IMAGES.textReply}
-                    aspect="aspect-[4/5]"
-                    className="max-w-[22rem]"
-                  />
+                  <DeskPagePhone />
                 </Reveal>
               </div>
               <div className="border-t border-slate-200">

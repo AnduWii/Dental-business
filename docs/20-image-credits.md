@@ -1,7 +1,7 @@
 # 20 · Landing page images: credits, placement, Gemini prompts
 
-Added 2026-12-01 (final UI pass). The landing page read as all text, so it now carries five
-photos. All of them are free for commercial use. Neither licence requires credit, but the source
+Added 2026-12-01 (final UI pass). The landing page read as all text, so it now carries three
+photos and two phone visuals drawn in code (`src/components/landing/PhoneScenes.tsx`). All of them are free for commercial use. Neither licence requires credit, but the source
 of every image is recorded here so the licence trail stays on file.
 
 The list in code is `src/lib/landing-images.ts`; the frame is `src/components/landing/Photo.tsx`
@@ -22,10 +22,10 @@ The list in code is `src/lib/landing-images.ts`; the frame is `src/components/la
 | Key | Section | Photo | Photographer | Licence |
 |---|---|---|---|---|
 | `quietDesk` | Slogan ("A catch line for patients...") | [Desk phone on an empty desk](https://www.pexels.com/photo/telephone-and-document-organizer-laying-on-office-desk-10347148/) | Ron Lach | Pexels License |
-| `busyDesk` | "Call your own front desk at 12:40" | [Front desk worker on the phone](https://www.pexels.com/photo/a-woman-talking-on-the-phone-7820316/) | Mikhail Nilov | Pexels License |
-| `textReply` | How it works | [Thumbs typing on a smartphone](https://www.pexels.com/photo/man-s-thumbs-typing-on-a-smartphone-6669813/) | RDNE Stock project | Pexels License |
 | `ownerOnPhone` | Why clinics choose Catchline | [Owner on the phone, taking notes](https://www.pexels.com/photo/female-florist-talking-on-phone-and-writing-notes-in-shop-5414046/) | Amina Filkins | Pexels License |
 | `calmWaiting` | Closing ("Talk to the people who set it up") | [Bright, empty waiting room](https://www.pexels.com/photo/modern-waiting-room-with-natural-light-34002026/) | Alejandro Robles Duque | Pexels License |
+
+**Rejected by Sir (2026-12-01):** the front desk worker on the phone (Pexels 7820316, a face mask dates it) and the thumbs-typing photo (Pexels 6669813). Both were replaced by the phone visuals: `RingOutPhone` (12:40 section) and `DeskPagePhone` (how it works, mirrors the real paging text in `src/lib/notify.ts`). Sir also said the desk phone photo is acceptable but "doesn't feel like us"; Gemini prompt 7 below is its replacement.
 
 Licence wording was read on each photo page ("Free", linking to https://www.pexels.com/license/).
 **Not yet checked by eye:** the build environment could not download the image files, so each
@@ -83,6 +83,14 @@ of field, 35mm look, no text, no logos, no signage, no brand names, no visible s
    nobody present. Soft natural daylight, muted cool palette of slate grey, off-white and steel
    blue, 35mm look. No text, no logos, no product bottles with labels, no signage. 21:8 wide
    banner."
+
+7. **Replacement for the desk phone photo (slogan scene).** "Minimal editorial still life,
+   shot from slightly above: a modern cordless desk phone resting on a pale grey reception
+   counter, its small screen lit, beside a closed paper appointment book and a ceramic mug. A
+   single thin steel-blue (#4a6d93) line, like a taut cord, runs across the counter and off the
+   frame. Large calm empty area of off-white wall behind. Soft north-window daylight, muted palette
+   of slate grey, off-white and steel blue, real soft shadows, 50mm look. No people, no text, no
+   numbers on the screen, no logos, no signage. 3:2 landscape."
 
 **Check every Gemini image before use:** hands and fingers, garbled text on screens or signs
 (regenerate if any appears), and that nothing looks like a real clinic. Generated images carry a
