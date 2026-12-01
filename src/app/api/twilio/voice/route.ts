@@ -11,7 +11,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } from "@/lib/twilio";
 import { isValidE164 } from "@/lib/validation";
-import { withDisclosure } from "@/lib/disclosure";
 import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
@@ -116,10 +115,7 @@ export async function POST(req: NextRequest) {
   let textbackSent = false;
   const textable = isValidE164(caller);
   if (!patient!.opted_out && textable) {
-    const body = withDisclosure(
-      clinic.textback_message.replaceAll("{{clinic}}", clinic.name),
-      clinic.ai_enabled,
-    );
+    const body = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
     try {
       const msg = await sendSms({
         to: caller,

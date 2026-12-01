@@ -49,6 +49,10 @@ export const env = {
   // Email (optional)
   resendKey: () => optional("RESEND_API_KEY"),
   notifyFromEmail: () => process.env.NOTIFY_FROM_EMAIL || "alerts@trycatchline.com",
+  // Sender for website contact-form emails. Resend's shared sender works with no domain setup
+  // as long as the Resend account is registered to the team inbox it delivers to.
+  contactFromEmail: () =>
+    process.env.CONTACT_FROM_EMAIL || "Catchline website <onboarding@resend.dev>",
 
   // Stripe (billing). All optional; billing routes return 503 until these are set.
   stripeSecretKey: () => optional("STRIPE_SECRET_KEY"),

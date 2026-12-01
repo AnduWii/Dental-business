@@ -169,7 +169,7 @@ export function ExploreCarousel({ cards }: { cards: ExploreCard[] }) {
               className={`explore-card relative flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col rounded-lg border p-7 sm:h-[480px] lg:h-[540px] lg:w-[420px] lg:max-w-none lg:p-10 xl:h-[580px] xl:w-[460px] ${t.card}`}
             >
               <p
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] lg:text-[12px] ${t.eyebrow}`}
+                className={`text-[12px] font-medium lg:text-[12px] ${t.eyebrow}`}
               >
                 {card.eyebrow}
               </p>
@@ -264,7 +264,7 @@ export function ExploreCarousel({ cards }: { cards: ExploreCard[] }) {
           }}
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 sm:px-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+            <p className="text-[12px] font-medium text-slate-500">
               {card.eyebrow}
             </p>
             <button

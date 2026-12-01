@@ -173,14 +173,14 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   ⚠️ Before enabling for a real clinic: counsel re-review of that Terms change, and the Privacy
   Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing demo
   still says the AI never offers times; owner says update it last (not live yet).
-- **AI disclosure + ask for a person (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
-  `ai_enabled`, the first text-back gets "This is an automated text assistant." appended in code
-  (`src/lib/disclosure.ts`, skipped if the clinic's own message already says "automated"). The
-  "reply HUMAN" feature was removed at the owner's request (2026-12-01): no "Reply HUMAN" line and
-  no HUMAN keyword. A patient who asks for a person in plain words ("can I talk to a person?")
-  flips the thread to human mode, gets a
-  confirmation, and the front desk is paged. The intake prompt no longer tells the AI to sound
-  "human" and forbids claiming to be a person.
+- **Ask for a person (2026-11-30; changed 2026-12-01, RCDSO AI guidance recs 11 and 14):** the
+  owner removed both the "Reply HUMAN" keyword and the automated first-text notice ("This is an
+  automated text assistant.") on 2026-12-01, so the text-back is sent exactly as the clinic wrote
+  it. ⚠️ RCDSO rec 11 says patients should be told they're talking to AI; get counsel's view
+  before a real clinic goes live. A patient who asks for a person in plain words ("can I talk to
+  a person?", `wantsHuman` in `src/lib/disclosure.ts`) flips the thread to human mode, gets a
+  confirmation, and the front desk is paged. The intake prompt still forbids claiming to be a
+  person and says it's automated if asked.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
   to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
   Vercel project moved to the `catchlineservices` team). Use the `www` address for
@@ -190,6 +190,18 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   clinic number points; Re-point sets all of them to the current `NEXT_PUBLIC_APP_URL` in one
   click (refuses non-https/localhost, audit-logged). After any domain change: update the env var,
   redeploy, then re-point.
+- **Landing page (2026-12-01):** a teammate built scroll-driven full-screen scenes, 3D reveals, a
+  sliding card carousel and a console-style hero demo. **Keep these; the owner wants them.** Owner-
+  approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
+  per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
+  "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
+- **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
+  `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
+  submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
+  `/admin`) and emailed to `BRAND.supportEmail` via Resend when `RESEND_API_KEY` is set (sender
+  `CONTACT_FROM_EMAIL`, default `onboarding@resend.dev`, which only delivers to the Resend
+  account's own email, so register Resend with team.catchlineservices@gmail.com or verify the
+  domain). The homepage's three mailto links now point to `/contact`.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -206,7 +218,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 84 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 88 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -276,7 +288,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 84 unit tests (Vitest)
+npm run test       # 88 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit
