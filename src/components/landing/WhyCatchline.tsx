@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/landing/Scenes";
 import { BRAND } from "@/lib/constants";
+import { Photo } from "@/components/landing/Photo";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 // Landing v2 (2026-12-01, Sir): more about the product, why it is different
 // from AI voice receptionists, and why a clinic should pick it. Rendered as
@@ -260,14 +262,19 @@ export function WhyCatchlineScenes() {
       <Scene effect="from-top" className="bg-white">
         <section id="why" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
-            <div className="max-w-[44em]">
-              <Reveal>
-                <Eyebrow>Why clinics choose {BRAND.name}</Eyebrow>
-              </Reveal>
-              <Reveal variant="swing-left" className="mt-5" delay={80}>
-                <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                  More patients from the calls you already get, and calmer days at the desk
-                </h2>
+            <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
+              <div className="max-w-[44em]">
+                <Reveal>
+                  <Eyebrow>Why clinics choose {BRAND.name}</Eyebrow>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
+                    More patients from the calls you already get, and calmer days at the desk
+                  </h2>
+                </Reveal>
+              </div>
+              <Reveal variant="swing-right" delay={140}>
+                <Photo image={LANDING_IMAGES.ownerOnPhone} aspect="aspect-[3/2]" />
               </Reveal>
             </div>
             <div className="mt-14 grid gap-12 md:grid-cols-2">

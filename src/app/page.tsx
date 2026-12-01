@@ -2,6 +2,8 @@ import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
+import { Photo } from "@/components/landing/Photo";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 import { WhyCatchlineScenes } from "@/components/landing/WhyCatchline";
 import {
   ChatPlayback,
@@ -382,8 +384,14 @@ export default function LandingPage() {
         {/* The slogan statement */}
         <Scene effect="zoom-in" className="bg-white">
           <section className="py-24">
-            <div className="mx-auto max-w-[860px] px-8">
-              <Reveal variant="zoom-far">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr]">
+              <Reveal variant="swing-left">
+                <Photo
+                  image={LANDING_IMAGES.quietDesk}
+                  aspect="aspect-[3/2]"
+                />
+              </Reveal>
+              <Reveal variant="zoom-far" delay={120}>
                 <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
                   &ldquo;A catch line for patients that slip through the
                   cracks&rdquo;
@@ -407,6 +415,12 @@ export default function LandingPage() {
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
                     Call your own front desk at 12:40
                   </h2>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-10" delay={160}>
+                  <Photo
+                    image={LANDING_IMAGES.busyDesk}
+                    aspect="aspect-[16/10]"
+                  />
                 </Reveal>
               </div>
               <div className="md:pt-10">
@@ -455,6 +469,13 @@ export default function LandingPage() {
                     automated happens by text. Your staff stay in charge of the
                     schedule.
                   </p>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-10" delay={220}>
+                  <Photo
+                    image={LANDING_IMAGES.textReply}
+                    aspect="aspect-[4/5]"
+                    className="max-w-[22rem]"
+                  />
                 </Reveal>
               </div>
               <div className="border-t border-slate-200">
@@ -775,6 +796,14 @@ export default function LandingPage() {
         {/* Closing: talk to a person */}
         <Scene effect="slide-left" className="bg-white" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
+            <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
+              <Reveal variant="zoom-far">
+                <Photo
+                  image={LANDING_IMAGES.calmWaiting}
+                  aspect="aspect-[21/8]"
+                />
+              </Reveal>
+            </div>
             <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
               <div className="max-w-[34em]">
                 <Reveal variant="zoom-far">
