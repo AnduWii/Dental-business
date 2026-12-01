@@ -18,18 +18,11 @@ export type LeadField = "name" | "reason" | "urgency" | "booking";
 export type ChatMessage = {
   from: "clinic" | "patient" | "staff";
   text: string;
-  /** Mono meta line under the bubble, e.g. "12:41:06 PM · Delivered". */
+  /** Short caption under the bubble, e.g. "Instant text-back". Empty for none. */
   meta: string;
   /** Lead fields this message fills in once it lands. */
   fields?: Partial<Record<LeadField, string>>;
 };
-
-const FIELD_LABELS: Array<{ key: LeadField; label: string }> = [
-  { key: "name", label: "Name" },
-  { key: "reason", label: "Reason" },
-  { key: "urgency", label: "Urgency" },
-  { key: "booking", label: "Wants to book" },
-];
 
 const BUBBLE: Record<ChatMessage["from"], string> = {
   clinic: "rounded-[14px_14px_4px_14px] bg-brand-600 text-white",
@@ -171,7 +164,7 @@ export function ChatPlayback({
       className="overflow-hidden rounded-lg border border-brand-800 bg-brand-900 text-slate-100 shadow-sm"
     >
       {/* Line header */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
+      <div className="text-[12px] font-medium flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-slate-500">
         <span>Catchline · Text assistant</span>
         <span>Missed call {missedAt}</span>
       </div>
@@ -198,7 +191,7 @@ export function ChatPlayback({
       {/* Thread */}
       <div className="relative flex flex-col gap-3 bg-[#18242f] p-4">
         {scrubbed && shown < 0 && typing === null && (
-          <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+          <p className="text-[12px] font-medium absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-slate-500">
             Scroll to play the conversation
           </p>
         )}
@@ -216,41 +209,18 @@ export function ChatPlayback({
               >
                 {m.text}
               </div>
-              <div
-                className={`mt-1 font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-500 ${
-                  m.from === "patient" ? "text-left" : "text-right"
-                }`}
-              >
-                {m.meta}
-              </div>
+              {m.meta && (
+                <div
+                  className={`mt-1 text-[12px] font-medium text-slate-400 ${
+                    m.from === "patient" ? "text-left" : "text-right"
+                  }`}
+                >
+                  {m.meta}
+                </div>
+              )}
             </div>
           </div>
         ))}
-      </div>
-
-      {/* Lead fields the front desk receives */}
-      <div className="border-t border-white/10 px-4 py-3">
-        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">
-          Captured for your front desk
-        </div>
-        <dl className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-2.5">
-          {FIELD_LABELS.map(({ key, label }) => (
-            <div key={key} className="min-w-0">
-              <dt className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-slate-500">
-                {label}
-              </dt>
-              <dd className="mt-0.5 truncate text-[13px]">
-                {fields[key] ? (
-                  <span key={fields[key]} className="field-in text-white">
-                    {fields[key]}
-                  </span>
-                ) : (
-                  <span className="text-slate-600">Listening</span>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
 
       {/* Page + replay */}
@@ -278,7 +248,7 @@ export function ChatPlayback({
         <button
           type="button"
           onClick={play}
-          className={`font-mono text-[10px] uppercase tracking-[0.12em] text-brand-300 transition-colors duration-150 hover:text-white motion-reduce:hidden ${
+          className={`text-[12px] font-medium text-brand-300 transition-colors duration-150 hover:text-white motion-reduce:hidden ${
             done && !scrubbed ? "" : "pointer-events-none invisible"
           }`}
         >

@@ -147,6 +147,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   clinic number points; Re-point sets all of them to the current `NEXT_PUBLIC_APP_URL` in one
   click (refuses non-https/localhost, audit-logged). After any domain change: update the env var,
   redeploy, then re-point.
+- **Landing page (2026-12-01):** a teammate built scroll-driven full-screen scenes, 3D reveals, a
+  sliding card carousel and a console-style hero demo. **Keep these; the owner wants them.** Owner-
+  approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
+  per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
+  "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and

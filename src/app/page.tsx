@@ -63,7 +63,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if a patient wants to talk to a person?",
-    a: "Your staff can take over any conversation from the inbox at any time. The moment someone replies by hand, the automated replies stop and the patient is talking to your team on the same thread.",
+    a: "If a patient asks for a person, the automated replies stop and your front desk is paged. Your staff can also take over any conversation from the inbox at any time, and the patient keeps talking on the same thread.",
   },
   {
     q: "Can we change what the text says?",
@@ -143,12 +143,12 @@ const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
     text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
-    meta: "12:41:06 PM · Instant text-back · Delivered",
+    meta: "Instant text-back",
   },
   {
     from: "patient",
     text: "Hi, it's Maria Alvarez. I cracked a molar at lunch and it really hurts. Can I be seen today?",
-    meta: "12:41:48 PM",
+    meta: "",
     fields: {
       name: "Maria Alvarez",
       reason: "Cracked molar, in pain",
@@ -158,18 +158,18 @@ const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
     text: "Thanks, Maria. I've marked this urgent and paged the front desk. If they can fit you in today, what time works?",
-    meta: "12:41:51 PM · Text assistant · Desk paged",
+    meta: "Text assistant, desk paged",
   },
   {
     from: "patient",
     text: "Anytime after 1, please.",
-    meta: "12:42:10 PM",
+    meta: "",
     fields: { booking: "Yes, today after 1" },
   },
   {
     from: "staff",
     text: "Hi Maria, it's Sana at the front desk. We can take you at 2:30 today. Want it?",
-    meta: "12:44:32 PM · Sana, front desk",
+    meta: "Sana, front desk",
   },
 ];
 
@@ -304,7 +304,7 @@ export default function LandingPage() {
           <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Reveal>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                <p className="text-[12px] font-medium text-slate-500">
                   Text message assistant for dental clinics
                 </p>
               </Reveal>
@@ -356,20 +356,6 @@ export default function LandingPage() {
                   </a>
                 </div>
               </Reveal>
-              <Reveal className="mt-8" delay={300}>
-                <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-slate-400">
-                  {[
-                    "Keep your number",
-                    "Setup included",
-                    "Database in Canada",
-                    "No contract",
-                  ].map((fact) => (
-                    <span key={fact} className="whitespace-nowrap">
-                      {fact}
-                    </span>
-                  ))}
-                </p>
-              </Reveal>
             </div>
 
             {/* Live recovery card: the conversation plays itself out on arrival.
@@ -412,7 +398,7 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
               <div>
                 <Reveal variant="swing-right">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                  <p className="text-[12px] font-medium text-slate-500">
                     Try this tomorrow
                   </p>
                 </Reveal>
@@ -452,7 +438,7 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
               <div>
                 <Reveal>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                  <p className="text-[12px] font-medium text-slate-500">
                     How it works
                   </p>
                 </Reveal>
@@ -478,7 +464,7 @@ export default function LandingPage() {
                     delay={Math.min(i * 80, 240)}
                     className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
                   >
-                    <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                    <p className="text-[12px] font-medium pt-1 text-brand-600">
                       {row.label}
                     </p>
                     <div>
@@ -528,7 +514,7 @@ export default function LandingPage() {
                         <span className="text-sm font-semibold text-brand-900">
                           Priya Shah
                         </span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brand-600">
+                        <span className="text-[12px] font-medium text-brand-600">
                           Just now
                         </span>
                       </div>
@@ -593,7 +579,7 @@ export default function LandingPage() {
                       </div>
                     </div>
                   </div>
-                  <div className="border-t border-slate-100 bg-slate-50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
+                  <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500">
                     Example data · This is the live dashboard your clinic signs
                     into
                   </div>
@@ -610,7 +596,7 @@ export default function LandingPage() {
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
                   <Reveal>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    <p className="text-[12px] font-medium text-slate-500">
                       Get to know {BRAND.name}
                     </p>
                   </Reveal>
@@ -692,7 +678,7 @@ export default function LandingPage() {
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal>
-                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                <p className="text-[12px] font-medium text-slate-500">
                   See it on your own line first
                 </p>
               </Reveal>
@@ -701,7 +687,7 @@ export default function LandingPage() {
                   <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
                     $150
                   </span>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                  <span className="text-[12px] font-medium text-slate-500">
                     CAD per month · After the free 14-day pilot
                   </span>
                 </div>
@@ -834,7 +820,7 @@ export default function LandingPage() {
                 </p>
               </div>
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                <p className="text-[12px] font-medium text-slate-500">
                   Product
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -851,7 +837,7 @@ export default function LandingPage() {
                 </ul>
               </div>
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                <p className="text-[12px] font-medium text-slate-500">
                   Legal
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -882,7 +868,7 @@ export default function LandingPage() {
                 </ul>
               </div>
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                <p className="text-[12px] font-medium text-slate-500">
                   Contact
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -926,7 +912,7 @@ function FitDetail() {
   return (
     <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
       <div className="border-t-2 border-brand-600 pt-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+        <p className="text-[12px] font-medium text-brand-600">
           A strong fit
         </p>
         <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
@@ -938,7 +924,7 @@ function FitDetail() {
         </p>
       </div>
       <div className="border-t-2 border-slate-200 pt-5">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+        <p className="text-[12px] font-medium text-slate-500">
           Probably not a fit yet
         </p>
         <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
@@ -964,7 +950,7 @@ function CompareDetail() {
                 <th
                   key={col}
                   scope="col"
-                  className={`px-3 pb-4 pt-4 align-bottom font-mono text-[10.5px] font-normal uppercase tracking-[0.12em] ${
+                  className={`px-3 pb-4 pt-4 align-bottom text-[12px] font-medium font-normal ${
                     i === 0
                       ? "rounded-t-md border-t-2 border-brand-600 bg-brand-50 text-brand-700"
                       : "text-slate-400"
@@ -1035,7 +1021,7 @@ function PrivacyDetail() {
             key={row.label}
             className="grid gap-1.5 border-b border-slate-200 py-4 sm:grid-cols-[9rem_1fr] sm:gap-6"
           >
-            <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+            <dt className="text-[12px] font-medium pt-0.5 text-slate-500">
               {row.label}
             </dt>
             <dd className="text-[15px] leading-relaxed text-slate-700">
@@ -1063,7 +1049,7 @@ function PilotDetail() {
             key={row.when}
             className="grid gap-2 border-b border-slate-200 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6"
           >
-            <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+            <p className="text-[12px] font-medium pt-1 text-brand-600">
               {row.when}
             </p>
             <p className="text-[15px] leading-relaxed text-slate-600">
