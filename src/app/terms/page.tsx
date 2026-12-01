@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "The terms that govern use of Catchline's missed-call recovery service by dental clinics.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 30, 2026";
 
 const sections: LegalSection[] = [
   {
@@ -25,11 +25,11 @@ const sections: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: "When a call to your clinic goes unanswered, Catchline texts the caller back from the dedicated Catchline number set up for your clinic, runs a short automated intake to capture their name, reason, urgency, and booking intent, logs the conversation, and alerts your front desk. Your staff can take over any conversation at any time.",
+        text: "When a call to your clinic goes unanswered, Catchline texts the caller back from the dedicated Catchline number set up for your clinic, runs a short automated intake to capture their name, reason, urgency, and booking intent, and, if your clinic turns on appointment requests, reserves the time the caller picks for your staff to approve. It logs the conversation and alerts your front desk. Catchline is a text message assistant, not an AI receptionist: no AI answers or speaks on calls with your callers. An unanswered call hears a short pre-set greeting and can leave a voicemail, and any automated conversation happens by text. Your staff can take over any conversation at any time.",
       },
       {
         type: "note",
-        text: "Catchline is not a medical or clinical service. It does not provide medical advice, diagnosis, triage, or treatment, and it does not book appointments or quote prices on your behalf. Catchline uses AI only for administrative intake and communication. It does not use AI to give medical or dental advice, to diagnose, to recommend or decide on treatment, or to make clinical judgments. When the assistant notes that a caller seems urgent, that is only to help your front desk prioritise and to prompt the caller to call 911 in an emergency; it is not a clinical assessment. Callers with an emergency are directed to call 911 or go to an emergency room.",
+        text: "Catchline is not a medical or clinical service. It does not provide medical advice, diagnosis, triage, or treatment, and it does not book appointments on its own or quote prices on your behalf. If your clinic turns on appointment requests, the text assistant can offer open times and reserve the time a caller picks, but nothing is booked until your staff approve it, and your clinic remains responsible for its schedule. Catchline uses AI only for administrative intake and communication. It does not use AI to give medical or dental advice, to diagnose, to recommend or decide on treatment, or to make clinical judgments. When the text assistant notes that a caller seems urgent, that is only to help your front desk prioritise and to prompt the caller to call 911 in an emergency; it is not a clinical assessment. Callers with an emergency are directed to call 911 or go to an emergency room.",
       },
     ],
   },

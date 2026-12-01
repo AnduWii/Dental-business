@@ -4,12 +4,13 @@
 // Fires when a clinic's UNANSWERED call is forwarded to its Twilio number
 // (the clinic sets carrier "forward on no-answer/busy" → this number).
 // We log the missed call, text the caller back instantly, open a
-// conversation, then hang up the voice leg.
+// conversation, then play a short greeting and take a voicemail. The
+// recording's transcript arrives later at /api/twilio/recording.
 // =====================================================================
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendSms, validateTwilioSignature, missedCallTwiml } from "@/lib/twilio";
-import { withDisclosure } from "@/lib/disclosure";
+import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } from "@/lib/twilio";
+import { isValidE164 } from "@/lib/validation";
 import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
@@ -109,13 +110,12 @@ export async function POST(req: NextRequest) {
     textback_sent: false,
   });
 
-  // --- text the caller back instantly (unless they've opted out) ---
+  // --- text the caller back instantly (unless they've opted out or the
+  //     caller ID is hidden, which leaves nothing valid to text) ---
   let textbackSent = false;
-  if (!patient!.opted_out) {
-    const body = withDisclosure(
-      clinic.textback_message.replaceAll("{{clinic}}", clinic.name),
-      clinic.ai_enabled,
-    );
+  const textable = isValidE164(caller);
+  if (!patient!.opted_out && textable) {
+    const body = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
     try {
       const msg = await sendSms({
         to: caller,
@@ -151,9 +151,16 @@ export async function POST(req: NextRequest) {
     title: "Missed call",
     body: textbackSent
       ? `Missed call from ${caller}. Text-back sent.`
-      : `Missed call from ${caller}. No text-back sent${patient!.opted_out ? " (patient opted out)" : ""}.`,
+      : `Missed call from ${caller}. No text-back sent${
+          patient!.opted_out ? " (patient opted out)" : !textable ? " (caller ID hidden)" : ""
+        }.`,
     status: "sent",
   });
 
-  return xml(missedCallTwiml(clinic.name));
+  return xml(
+    voicemailTwiml(clinic.name, {
+      textbackSent,
+      callbackUrl: `${env.appUrl()}/api/twilio/recording`,
+    }),
+  );
 }

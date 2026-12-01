@@ -60,6 +60,39 @@ export function missedCallTwiml(clinicName: string): string {
   );
 }
 
+// Spoken message + voicemail for a forwarded (missed) caller. The text-back
+// has already been sent by the time this plays, so the caller can either
+// reply to the text or leave a message. If the text could not be sent
+// (opted out, hidden caller ID, send error) the greeting only offers voicemail.
+// The recording is transcribed by Twilio and posted to `callbackUrl`, which is
+// also the <Record> action, so the call hangs up cleanly after the message.
+export function voicemailTwiml(
+  clinicName: string,
+  opts: { textbackSent: boolean; callbackUrl: string },
+): string {
+  const safe = clinicName.replace(/[<>&"]/g, "");
+  const url = opts.callbackUrl.replace(/&/g, "&amp;").replace(/"/g, "");
+  const greeting = opts.textbackSent
+    ? `Thanks for calling ${safe}. Sorry we couldn't take your call. ` +
+      "We've just sent you a text message, so you can reply there and we'll help you right away. " +
+      "Or, leave a short message after the tone."
+    : `Thanks for calling ${safe}. Sorry we couldn't take your call. ` +
+      "Please leave your name and the reason for your call after the tone, and we'll get back to you.";
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>' +
+    "<Response>" +
+    `<Say voice="Polly.Joanna">${greeting}</Say>` +
+    `<Record maxLength="120" timeout="5" playBeep="true" finishOnKey="#" trim="trim-silence" ` +
+    `action="${url}" transcribe="true" transcribeCallback="${url}"/>` +
+    "<Hangup/>" +
+    "</Response>"
+  );
+}
+
+// TwiML that just ends the call (the <Record> action response).
+export const HANGUP_TWIML =
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Hangup/></Response>';
+
 // Empty TwiML, used when we reply to an SMS asynchronously via the REST API
 // instead of inline, so Twilio doesn't also send a response.
 export const EMPTY_TWIML =

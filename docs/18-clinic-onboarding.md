@@ -97,9 +97,14 @@ in the portal turn on "pass through original caller ID", or ask the carrier to.
 
 ## Step 7 · Live end-to-end test on their real line (5 min)
 1. Call the clinic's REAL number from your phone. Ask the front desk to let it ring out.
-2. Verify: your phone gets the text-back, the conversation runs, the front desk gets paged,
-   and the lead shows in their inbox with the "forwarded from" call logged under Missed calls.
-3. Have the front-desk person open the conversation and press Take over, send one reply, and
+2. Verify: you hear the greeting and the beep, your phone gets the text-back, the conversation
+   runs, the front desk gets paged, and the lead shows in their inbox with the "forwarded from"
+   call logged under Missed calls.
+3. Call again, let it ring out, and leave a short voicemail after the beep. Within a minute or
+   two the transcript appears in that conversation as "Voicemail: ..." and the front desk gets a
+   "New voicemail" page. No extra Twilio setup is needed: the voicemail callback URL is sent in
+   the call instructions themselves (`/api/twilio/recording`).
+4. Have the front-desk person open the conversation and press Take over, send one reply, and
    see it arrive on your phone. That moment sells the product better than any pitch.
 
 ## Step 8 · The 15-minute front-desk walkthrough

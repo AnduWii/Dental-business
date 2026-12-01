@@ -35,6 +35,12 @@ export interface Clinic {
   stripe_customer_id: string | null;
   stripe_subscription_id: string | null;
   current_period_end: string | null;
+  // Appointment requests (migration 0005; undefined until it is applied).
+  booking_enabled?: boolean;
+  booking_hours?: unknown;
+  slot_minutes?: number;
+  calendar_ics_url?: string | null;
+  notify_schedule?: unknown;
   created_at: string;
   updated_at: string;
 }
@@ -53,6 +59,7 @@ export interface Patient {
   phone: string;
   name: string | null;
   opted_out: boolean;
+  email?: string | null; // migration 0005
   first_seen_at: string;
   last_contact_at: string;
 }
@@ -115,3 +122,27 @@ export interface Notification {
 
 // Conversation joined with its patient, the shape the inbox renders.
 export type ConversationWithPatient = Conversation & { patient: Patient | null };
+
+export type AppointmentStatus =
+  | "pending"
+  | "confirmed"
+  | "declined"
+  | "canceled"
+  | "waitlisted"
+  | "offered"
+  | "expired";
+
+export interface Appointment {
+  id: string;
+  clinic_id: string;
+  patient_id: string;
+  conversation_id: string | null;
+  requested_start: string;
+  start_at: string;
+  duration_minutes: number;
+  status: AppointmentStatus;
+  confirmed_at: string | null;
+  offer_expires_at?: string | null;
+  created_at: string;
+  updated_at: string;
+}

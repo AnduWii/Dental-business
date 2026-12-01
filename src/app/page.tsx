@@ -43,11 +43,11 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "Does an AI answer our phone calls?",
-    a: "No. Catchline is a text message assistant, not an AI receptionist. A forwarded call hears a short pre-set greeting saying a text is on the way, and every automated conversation happens by text. Your team can take over any thread at any time.",
+    a: "No. Catchline is a text message assistant, not an AI receptionist. A forwarded call hears a short pre-set greeting saying a text is on the way, and the caller can leave a voicemail. Every automated conversation happens by text, and your team can take over any thread at any time.",
   },
   {
     q: "Will the text assistant give dental advice or book appointments?",
-    a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
+    a: "It never gives clinical advice or quotes prices. By default it handles administrative intake only: name, reason for calling, urgency, and whether they want to book. If your clinic turns on appointment requests, it can also offer open times from your calendar and hold the one the patient picks, but nothing is booked until your staff approve it. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
   },
   {
     q: "Where is patient data stored?",
@@ -67,7 +67,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "Can we change what the text says?",
-    a: "Yes. Your clinic sets its own text-back message in settings. The automated-assistant notice is added for you so patients always know who they are talking to.",
+    a: "Yes. Your clinic sets its own text-back message in settings.",
   },
   {
     q: "What if the caller is on a landline?",
@@ -86,7 +86,7 @@ const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
   {
     label: "The text",
     title: "The caller gets a text from your clinic",
-    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant.",
+    body: "Within seconds the caller receives a text that opens with your clinic's name.",
   },
   {
     label: "The intake",
@@ -124,8 +124,8 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
     body: "STOP and START replies are honoured automatically, and a patient who opts out is not texted again unless they reply START.",
   },
   {
-    label: "Disclosure",
-    body: "The first text always says it is an automated assistant, and your staff can take over any conversation at any time.",
+    label: "Handoff",
+    body: "If a patient asks for a person, the automated replies stop and your front desk is paged. Your staff can take over any conversation at any time.",
   },
   {
     label: "Model training",
@@ -142,7 +142,7 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
 const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
-    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
+    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help?",
     meta: "Instant text-back",
   },
   {
@@ -195,7 +195,7 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
   {
     label: "Who speaks for your clinic",
     cells: [
-      "An assistant that says it is automated, by text only",
+      "A text assistant that hands off to staff on request",
       "Nobody",
       "An outside agent",
       "AI, by voice",

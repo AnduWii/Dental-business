@@ -14,6 +14,10 @@ import { wantsHuman, humanHandoffReply } from "@/lib/disclosure";
 import { autoReplyLimitReached } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
+import { loadBookingContext } from "@/lib/availability";
+import { formatSlot, waitlistedText } from "@/lib/booking";
+import { clearOwnWaitlist, joinWaitlist, releaseSlot } from "@/lib/waitlist";
+import { leadSummary } from "@/lib/summary";
 import type { Clinic, Conversation, Message } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -150,14 +154,14 @@ export async function POST(req: NextRequest) {
         status: msg.status,
       });
     } catch (err) {
-      console.error("[sms] HUMAN handoff reply failed:", err);
+      console.error("[sms] handoff reply failed:", err);
     }
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
       type: "new_message",
       title: "Patient asked for a person",
-      body: `${conversation.caller_name || patient!.name || from} replied HUMAN. Please text or call them back.`,
+      body: `${conversation.caller_name || patient!.name || from} asked to talk to a person. Please text or call them back.`,
     });
     return xml(EMPTY_TWIML);
   }
@@ -184,17 +188,29 @@ export async function POST(req: NextRequest) {
     .from("messages")
     .select("direction, body")
     .eq("conversation_id", conversation.id)
-    .order("created_at", { ascending: true })
-    .limit(24);
+    .order("created_at", { ascending: false })
+    .limit(40);
 
-  const turns: IntakeTurn[] = (history || []).map((m: Pick<Message, "direction" | "body">) => ({
+  const turns: IntakeTurn[] = [...(history || [])].reverse().map((m: Pick<Message, "direction" | "body">) => ({
     role: m.direction === "inbound" ? "patient" : "assistant",
     body: m.body,
   }));
 
+  // Appointment requests (only when the clinic turned them on).
+  const booking = await loadBookingContext(admin, clinic, conversation.id);
+
   const result = await runIntake({
     clinicName: clinic.name,
     history: turns,
+    booking: booking
+      ? {
+          slots: booking.slots,
+          pendingLabel: booking.pendingLabel,
+          hasEmail: Boolean(patient!.email),
+          requestedByOthers: booking.requestedByOthers,
+          offeredLabel: booking.offeredLabel,
+        }
+      : undefined,
     current: {
       caller_name: conversation.caller_name,
       reason: conversation.reason,
@@ -203,20 +219,92 @@ export async function POST(req: NextRequest) {
     },
   });
 
+  // --- reserve the requested time as PENDING (staff approve it). First come,
+  //     first served: a time someone else already reserved puts this patient
+  //     on its waitlist, and they're told it's likely unavailable. ---
+  let reply = result.reply;
+  let requestedLabel: string | null = null;
+  const slot = booking ? result.fields.requested_slot : null;
+  const samePending =
+    slot && booking?.pending && new Date(booking.pending.start_at).getTime() === new Date(slot).getTime();
+  if (booking && slot && !samePending) {
+    const label = formatSlot(slot, clinic.timezone);
+    let waitlist = booking.requestedByOthers.some((s) => s.iso === slot);
+    if (!waitlist) {
+      const oldStart = booking.pending?.start_at ?? null;
+      const { error: holdErr } = booking.pending
+        ? await admin
+            .from("appointments")
+            .update({ start_at: slot, requested_start: slot })
+            .eq("id", booking.pending.id)
+        : await admin.from("appointments").insert({
+            clinic_id: clinic.id,
+            patient_id: patient!.id,
+            conversation_id: conversation.id,
+            requested_start: slot,
+            start_at: slot,
+            duration_minutes: booking.slotMinutes,
+            status: "pending",
+          });
+      if (!holdErr) {
+        requestedLabel = label;
+        await clearOwnWaitlist(admin, conversation.id, slot);
+        // Their old time is free again: offer it to whoever was waiting.
+        if (oldStart) await releaseSlot(admin, clinic, oldStart);
+      } else if (holdErr.code === "23505") {
+        waitlist = true; // someone reserved it a moment earlier
+      } else {
+        console.error("[sms] appointment hold failed:", holdErr.message);
+        reply = "Thanks! A team member will text you shortly to lock in a time.";
+      }
+    }
+    if (waitlist) {
+      await joinWaitlist(admin, {
+        clinicId: clinic.id,
+        patientId: patient!.id,
+        conversationId: conversation.id,
+        startAt: slot,
+        durationMinutes: booking.slotMinutes,
+      });
+      reply = waitlistedText(label);
+    }
+  }
+
+  // --- they turned down a freed time we offered (or picked another time):
+  //     release it now, to the next person waiting or back to open ---
+  if (booking?.offer) {
+    const offerStart = new Date(booking.offer.start_at).getTime();
+    const tookIt = Boolean(requestedLabel && slot && new Date(slot).getTime() === offerStart);
+    if (!tookIt && (result.fields.decline_offer || requestedLabel)) {
+      const { data: released } = await admin
+        .from("appointments")
+        .update({ status: "canceled" })
+        .eq("id", booking.offer.id)
+        .eq("status", "offered")
+        .select("id");
+      if (released && released.length) await releaseSlot(admin, clinic, booking.offer.start_at);
+    }
+  }
+
+  // --- save an email the patient gave for confirmations ---
+  if (booking && result.fields.email && result.fields.email !== patient!.email) {
+    await admin.from("patients").update({ email: result.fields.email }).eq("id", patient!.id);
+  }
+
   // --- send the AI reply ---
   try {
     const msg = await sendSms({
       to: from,
       from: clinic.twilio_number!,
       messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
-      body: result.reply,
+      body: reply,
     });
     await admin.from("messages").insert({
       clinic_id: clinic.id,
       conversation_id: conversation.id,
       direction: "outbound",
       sender: "ai",
-      body: result.reply,
+      body: reply,
       twilio_sid: msg.sid,
       status: msg.status,
     });
@@ -227,7 +315,9 @@ export async function POST(req: NextRequest) {
   // --- persist captured lead fields ---
   const wasComplete = conversation.intake_complete;
   const newStatus =
-    result.emergency || result.fields.intake_complete ? "needs_attention" : "active";
+    result.emergency || result.fields.intake_complete || requestedLabel
+      ? "needs_attention"
+      : "active";
 
   await admin
     .from("conversations")
@@ -254,14 +344,23 @@ export async function POST(req: NextRequest) {
       title: "Possible emergency",
       body: `${result.fields.caller_name || from}: ${result.fields.reason || body.slice(0, 140)}`,
     });
-  } else if (result.fields.intake_complete && !wasComplete) {
-    const intent = result.fields.booking_intent.replace("_", " ");
+  } else if (requestedLabel || (result.fields.intake_complete && !wasComplete)) {
+    // The AI is done (or a time was requested): page whoever is on the front
+    // desk now with the full summary.
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
       type: "new_lead",
-      title: "New patient lead",
-      body: `${result.fields.caller_name || from}, ${result.fields.reason || "wants to talk"} (${intent})`,
+      title: requestedLabel ? "Appointment request" : "New patient lead",
+      body: leadSummary({
+        name: result.fields.caller_name,
+        phone: from,
+        reason: result.fields.reason,
+        urgency: result.fields.urgency_level,
+        intent: result.fields.booking_intent,
+        requestedLabel,
+        email: result.fields.email || patient!.email || null,
+      }),
     });
   }
 

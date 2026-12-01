@@ -47,8 +47,8 @@ That's out of date; always say $150.)
 
 ## Known gaps (don't pitch around these, fix them)
 - **AI disclosure:** Ontario's dental regulator (RCDSO) says patients should be told when
-  they're texting with an automated assistant. Done: the first text says it's automated, and
-  a patient who asks for a person is handed to staff.
+  they're texting with an automated assistant. Open: the first text no longer says it's automated (removed at the
+  owner's request, 2026-12-01). A patient who asks for a person is handed to staff.
 - **Database plan:** we're on a free plan that pauses when idle and has taken the whole
   product down once. We need to upgrade before the pilot runs unattended.
 - **No traction yet:** the pilot's numbers will be our strongest proof.
