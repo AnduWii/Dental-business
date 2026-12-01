@@ -244,9 +244,35 @@ const PILOT: Array<{ when: string; body: string }> = [
   },
 ];
 
+// About us. Names, roles and one-line bios only (as written in the team
+// report); no photos or other personal details without the team's OK.
+const TEAM: Array<{ name: string; role: string; bio: string }> = [
+  {
+    name: "Andrew Li",
+    role: "CEO and CTO",
+    bio: "Built the product: the text assistant, the clinic dashboard and the phone setup behind it.",
+  },
+  {
+    name: "Pierce Mercer",
+    role: "CMO",
+    bio: "Runs outreach to clinics, including the lunch-hour calls that show whether a front desk is missing them.",
+  },
+  {
+    name: "Michael Huang",
+    role: "CPO",
+    bio: "Owns the pilot experience, from setting up a clinic's line to the review on day 14.",
+  },
+  {
+    name: "Jack Deudney",
+    role: "CFO",
+    bio: "Owns our costs and the budget, so the price a clinic pays stays simple.",
+  },
+];
+
 const NAV: Array<{ href: string; label: string }> = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#explore", label: "Explore" },
+  { href: "#about", label: "About" },
   { href: "#pricing", label: "Pricing" },
   { href: "#questions", label: "Questions" },
 ];
@@ -744,6 +770,73 @@ export default function LandingPage() {
                   Questions first? Email us
                 </a>
               </Reveal>
+            </div>
+          </section>
+        </Scene>
+
+        {/* About us */}
+        <Scene effect="slide" className="bg-white">
+          <section id="about" className="scroll-mt-20 py-24">
+            <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px]">
+              <div>
+                <Reveal>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    About us
+                  </p>
+                </Reveal>
+                <Reveal variant="drop" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                    The people behind {BRAND.name}
+                  </h2>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={160}>
+                  <p className="text-[16px] leading-relaxed text-slate-600">
+                    {BRAND.name} started with a simple test: call a dental
+                    office at lunch and see if anyone picks up. If nobody does,
+                    that caller may already be dialing the next clinic. We
+                    built {BRAND.name} so that call still gets an answer, by
+                    text, while your staff stay in charge of booking.
+                  </p>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-4" delay={220}>
+                  <p className="text-[16px] leading-relaxed text-slate-600">
+                    We are a four-person team building for owner-run dental
+                    clinics in Ontario. We set up every clinic ourselves, and
+                    you deal with us directly, not a call centre.
+                  </p>
+                </Reveal>
+              </div>
+              <div className="border-t border-slate-200">
+                {TEAM.map((person, i) => (
+                  <Reveal
+                    variant="swing-right"
+                    key={person.name}
+                    delay={Math.min(i * 80, 240)}
+                    className="draw-row flex gap-5 py-6"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-900 font-mono text-[13px] tracking-[0.08em] text-white"
+                    >
+                      {person.name
+                        .split(" ")
+                        .map((p) => p[0])
+                        .join("")}
+                    </span>
+                    <div>
+                      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                        {person.role}
+                      </p>
+                      <h3 className="mt-1 text-[17px] font-semibold text-brand-900">
+                        {person.name}
+                      </h3>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-slate-600">
+                        {person.bio}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </section>
         </Scene>
