@@ -36,6 +36,13 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Inside a landing-page scene the scroll timeline drives this block
+    // directly (src/components/landing/Scenes.tsx).
+    if (
+      document.documentElement.classList.contains("scenes") &&
+      el.closest("[data-scene]")
+    )
+      return;
     // Plays every time the block scrolls into view, from above or below.
     // It shows once 15% is on screen and only resets after it is fully off
     // screen with a 200px margin, so the entrance offset (up to ~100px) can

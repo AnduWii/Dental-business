@@ -34,10 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Marks JS as available before first paint so scroll-reveal styles
             (which hide content until it enters the viewport) never apply for
-            no-JS visitors. See globals.css. */}
+            no-JS visitors. See globals.css. On the landing page it also turns
+            on the scroll-driven scenes, unless the visitor prefers reduced
+            motion (src/components/landing/Scenes.tsx). */}
         <script
           dangerouslySetInnerHTML={{ __html:
-              "var d=document.documentElement;d.classList.add('js')" }}
+              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('scenes')" }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
