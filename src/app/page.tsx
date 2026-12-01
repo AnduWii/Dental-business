@@ -52,12 +52,16 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: "A text from your dedicated Catchline number that opens with your clinic's name. The whole conversation continues on that number.",
   },
   {
-    q: "Will the AI give dental advice or book appointments?",
+    q: "Does an AI answer our phone calls?",
+    a: "No. Catchline is a text message assistant, not an AI receptionist. A forwarded call hears a short pre-set greeting saying a text is on the way, and every automated conversation happens by text. Your team can take over any thread at any time.",
+  },
+  {
+    q: "Will the text assistant give dental advice or book appointments?",
     a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
   },
   {
     q: "Where is patient data stored?",
-    a: "In Canada, in Montreal. The details are in our Privacy Policy and Data Processing Agreement, linked at the bottom of this page.",
+    a: "Our database is hosted in Canada, in Montreal. The providers that send texts and generate replies (Twilio and OpenAI) may process phone numbers and message text in the United States. The details are in our Privacy Policy and Data Processing Agreement, linked at the bottom of this page.",
   },
   {
     q: "What happens after hours?",
@@ -100,7 +104,7 @@ export default function LandingPage() {
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-              Missed-call recovery for dental clinics
+              Text message assistant for dental clinics
             </p>
           </Reveal>
           <Reveal className="mt-6" delay={80}>
@@ -111,8 +115,8 @@ export default function LandingPage() {
           </Reveal>
           <Reveal className="mt-6" delay={160}>
             <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
-              When a call to your clinic goes unanswered, {BRAND.name} texts the caller back, asks
-              what they need, and pages your front desk, so they book with you instead of the
+              When a call to your clinic goes unanswered, {BRAND.name}&apos;s text message assistant
+              texts the caller back, asks what they need, and pages your front desk, so they book with you instead of the
               dentist down the road.
             </p>
           </Reveal>
@@ -172,7 +176,7 @@ export default function LandingPage() {
                 Thanks, Maria. I&apos;ve marked this urgent and paged the front desk. If they can fit
                 you in today, what time works?
                 <div className="mt-1 text-[11px] font-medium text-white/75">
-                  Autopilot, intake only
+                  Text assistant, intake only
                 </div>
               </Reveal>
               <Reveal
@@ -250,7 +254,7 @@ export default function LandingPage() {
                 <span className="text-sm font-semibold text-brand-900">Inbox</span>
                 <span className="font-mono text-[11px] text-slate-500">
                   <span className="text-red-600">1</span> needs attention ·{" "}
-                  <span className="text-brand-600">4</span> active
+                  <span className="text-brand-600">2</span> active
                 </span>
               </div>
               <div className="divide-y divide-slate-100">
@@ -336,13 +340,19 @@ export default function LandingPage() {
               existing line.
             </p>
           </Reveal>
-          <Reveal className="mt-10" delay={200}>
+          <Reveal className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3" delay={200}>
             <Link
               href="/signup"
               className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-brand-900 transition-colors duration-150 hover:bg-slate-100"
             >
               Start a pilot
             </Link>
+            <a
+              href={`mailto:${BRAND.supportEmail}`}
+              className="text-[15px] font-medium text-slate-300 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
+            >
+              Questions first? Email us
+            </a>
           </Reveal>
         </div>
       </section>
@@ -374,7 +384,7 @@ export default function LandingPage() {
       <footer className="border-t border-slate-200 py-8">
         <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-8 text-[13px] text-slate-400">
           <span>
-            © {new Date().getFullYear()} {BRAND.name}. {BRAND.tagline}.
+            © {new Date().getFullYear()} {BRAND.name}. {BRAND.tagline}
           </span>
           <span className="h-[3px] w-[3px] rounded-full bg-slate-300" />
           <Link href="/terms" className="transition-colors duration-150 hover:text-slate-600">
@@ -386,6 +396,12 @@ export default function LandingPage() {
           <Link href="/dpa" className="transition-colors duration-150 hover:text-slate-600">
             Data Processing Agreement
           </Link>
+          <a
+            href={`mailto:${BRAND.supportEmail}`}
+            className="transition-colors duration-150 hover:text-slate-600"
+          >
+            Contact
+          </a>
         </div>
       </footer>
     </main>
