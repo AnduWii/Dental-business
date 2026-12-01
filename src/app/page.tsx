@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
+import { Scene, SceneStage } from "@/components/landing/Scenes";
 import {
   ChatPlayback,
   type ChatMessage,
@@ -254,7 +255,10 @@ export default function LandingPage() {
   return (
     <main className="min-h-screen overflow-x-clip bg-white">
       {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
+      <header
+        data-site-header
+        className="sticky top-0 z-20 border-b border-slate-200 bg-white"
+      >
         <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] items-center justify-between px-8 py-4">
           <Link href="/" className="flex items-center gap-2.5">
             <LogoMark />
@@ -294,594 +298,622 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero */}
-      <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
-        <div>
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-              Text message assistant for dental clinics
-            </p>
-          </Reveal>
-          <Reveal variant="drop" className="mt-6" delay={80}>
-            <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
-              Get more patients from the calls you already{" "}
-              <em className="relative inline-block not-italic text-brand-500">
-                miss
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 100 14"
-                  preserveAspectRatio="none"
-                  className="absolute -bottom-1.5 left-0 h-3 w-full overflow-visible text-brand-300"
-                >
-                  <path
-                    d="M3 3 Q 50 15 97 3"
-                    pathLength={1}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    className="draw-stroke"
-                  />
-                </svg>
-              </em>
-            </h1>
-          </Reveal>
-          <Reveal variant="tilt-up" className="mt-6" delay={160}>
-            <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
-              When a call to your clinic goes unanswered, {BRAND.name}&apos;s
-              text message assistant texts the caller back, asks what they need,
-              and pages your front desk, so they book with you instead of the
-              dentist down the road.
-            </p>
-          </Reveal>
-          <Reveal className="mt-8" delay={240}>
-            <div className="flex flex-wrap gap-3">
-              <Link
-                href="/signup"
-                className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
-              >
-                Start your 14-day pilot
-              </Link>
-              <a
-                href="#how-it-works"
-                className="rounded-md border border-slate-300 px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
-              >
-                How it works
-              </a>
-            </div>
-          </Reveal>
-          <Reveal className="mt-8" delay={300}>
-            <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-slate-400">
-              {[
-                "Keep your number",
-                "Setup included",
-                "Database in Canada",
-                "No contract",
-              ].map((fact) => (
-                <span key={fact} className="whitespace-nowrap">
-                  {fact}
-                </span>
-              ))}
-            </p>
-          </Reveal>
-        </div>
-
-        {/* Live recovery card: the conversation plays itself out on arrival.
-            The AI flags and pages; a person offers the time (it never books). */}
-        <Reveal variant="swing-right" className="relative" delay={160}>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
-          />
-          <div className="relative">
-            <ChatPlayback
-              caller="Maria Alvarez"
-              phone="(416) 555-0142"
-              missedAt="12:41 PM"
-              messages={DEMO_CHAT}
-              pagedLine="Front desk paged with the summary · 12:41 PM"
-            />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* The slogan statement */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[860px] px-8">
-          <Reveal variant="zoom-far">
-            <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
-              &ldquo;A catch line for patients that slip through the
-              cracks&rdquo;
-            </h2>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* The lunch-hour test: the problem, proven by the reader */}
-      <section className="border-t border-slate-200 py-24">
-        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
-          <div>
-            <Reveal variant="swing-right">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                Try this tomorrow
-              </p>
-            </Reveal>
-            <Reveal variant="swing-right" className="mt-5" delay={80}>
-              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                Call your own front desk at 12:40
-              </h2>
-            </Reveal>
-          </div>
-          <div className="md:pt-10">
-            <Reveal variant="swing-right" delay={140}>
-              <p className="text-[17px] leading-relaxed text-slate-600">
-                If it rings out, that caller just met your voicemail. Some will
-                leave a message. Some will dial the next clinic on the list, and
-                you will never know they called. It is the same test we run
-                before we talk to any clinic.
-              </p>
-            </Reveal>
-            <Reveal variant="swing-right" className="mt-4" delay={200}>
-              <p className="text-[17px] leading-relaxed text-slate-600">
-                With {BRAND.name}, that call would have been forwarded, the
-                caller texted back within seconds, and your desk paged with who
-                it was and what they need.
-              </p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works: one unanswered call, annotated */}
-      <section
-        id="how-it-works"
-        className="scroll-mt-20 border-t border-slate-200 py-24"
-      >
-        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Reveal>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                How it works
-              </p>
-            </Reveal>
-            <Reveal variant="swing-left" className="mt-5" delay={80}>
-              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                What happens to a call nobody could answer
-              </h2>
-            </Reveal>
-            <Reveal variant="swing-left" className="mt-5" delay={160}>
-              <p className="text-[16px] leading-relaxed text-slate-600">
-                {BRAND.name} sits behind your existing line. It only sees the
-                calls your team could not pick up, and everything automated
-                happens by text. Your staff stay in charge of the schedule.
-              </p>
-            </Reveal>
-          </div>
-          <div className="border-t border-slate-200">
-            {CALL_PATH.map((row, i) => (
-              <Reveal
-                variant="tilt-up"
-                key={row.label}
-                delay={Math.min(i * 80, 240)}
-                className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-              >
-                <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
-                  {row.label}
-                </p>
-                <div>
-                  <h3 className="text-[17px] font-semibold text-brand-900">
-                    {row.title}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                    {row.body}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* The part your team sees */}
-      <section className="border-y border-slate-200 bg-slate-50 py-24">
-        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <Reveal variant="zoom-far">
-              <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                The part your team sees
-              </h2>
-            </Reveal>
-            <Reveal variant="tilt-up" className="mt-5" delay={120}>
-              <p className="text-lg leading-relaxed text-slate-600">
-                Every recovered call lands in a shared inbox with the story
-                already written: who called, why, how urgent, and whether they
-                want to book.
-              </p>
-            </Reveal>
-            <Reveal variant="tilt-up" className="mt-4" delay={200}>
-              <p className="text-[15px] leading-relaxed text-slate-500">
-                Emergencies page the desk by text the moment they are flagged.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal variant="swing-right" delay={180}>
-            <InboxArrival
-              arrival={
-                <div className="bg-brand-50/40 px-5 py-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-brand-900">
-                      Priya Shah
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brand-600">
-                      Just now
-                    </span>
-                  </div>
-                  <p className="mt-1 truncate text-[13px] text-slate-600">
-                    New patient, asking about a cleaning this month
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                      New patient
-                    </span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      Ready to book
-                    </span>
-                  </div>
-                </div>
-              }
-            >
-              <div className="divide-y divide-slate-100">
-                <div className="px-5 py-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-brand-900">
-                      Maria Alvarez
-                    </span>
-                    <span className="text-[11px] text-slate-400">2m ago</span>
-                  </div>
-                  <p className="mt-1 truncate text-[13px] text-slate-600">
-                    Cracked molar at lunch, in pain, wants today after 1
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">
-                      Emergency
-                    </span>
-                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
-                      Needs attention
-                    </span>
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
-                      Ready to book
-                    </span>
-                  </div>
-                </div>
-                <div className="px-5 py-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-sm font-semibold text-brand-900">
-                      James Okonkwo
-                    </span>
-                    <span className="text-[11px] text-slate-400">1h ago</span>
-                  </div>
-                  <p className="mt-1 truncate text-[13px] text-slate-600">
-                    Wants to move Thursday&apos;s cleaning to next week
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                      Reschedule
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
-                      Handled
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div className="border-t border-slate-100 bg-slate-50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
-                Example data · This is the live dashboard your clinic signs into
-              </div>
-            </InboxArrival>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Get to know Catchline: sliding cards, each opens its detail */}
-      <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
-        <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+      <SceneStage>
+        {/* Hero */}
+        <Scene effect="rise" className="bg-white" dwell={1.2} dwellAtEnd>
+          <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Reveal>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-                  Get to know {BRAND.name}
+                  Text message assistant for dental clinics
                 </p>
               </Reveal>
-              <Reveal variant="drop" className="mt-5" delay={80}>
-                <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                  Everything a clinic owner asks before saying yes
+              <Reveal variant="drop" className="mt-6" delay={80}>
+                <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
+                  Get more patients from the calls you already{" "}
+                  <em className="relative inline-block not-italic text-brand-500">
+                    miss
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 100 14"
+                      preserveAspectRatio="none"
+                      className="absolute -bottom-1.5 left-0 h-3 w-full overflow-visible text-brand-300"
+                    >
+                      <path
+                        d="M3 3 Q 50 15 97 3"
+                        pathLength={1}
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        className="draw-stroke"
+                      />
+                    </svg>
+                  </em>
+                </h1>
+              </Reveal>
+              <Reveal variant="tilt-up" className="mt-6" delay={160}>
+                <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
+                  When a call to your clinic goes unanswered, {BRAND.name}
+                  &apos;s text message assistant texts the caller back, asks
+                  what they need, and pages your front desk, so they book with
+                  you instead of the dentist down the road.
+                </p>
+              </Reveal>
+              <Reveal className="mt-8" delay={240}>
+                <div className="flex flex-wrap gap-3">
+                  <Link
+                    href="/signup"
+                    className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
+                  >
+                    Start your 14-day pilot
+                  </Link>
+                  <a
+                    href="#how-it-works"
+                    className="rounded-md border border-slate-300 px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
+                  >
+                    How it works
+                  </a>
+                </div>
+              </Reveal>
+              <Reveal className="mt-8" delay={300}>
+                <p className="flex flex-wrap gap-x-5 gap-y-1.5 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-slate-400">
+                  {[
+                    "Keep your number",
+                    "Setup included",
+                    "Database in Canada",
+                    "No contract",
+                  ].map((fact) => (
+                    <span key={fact} className="whitespace-nowrap">
+                      {fact}
+                    </span>
+                  ))}
+                </p>
+              </Reveal>
+            </div>
+
+            {/* Live recovery card: the conversation plays itself out on arrival.
+            The AI flags and pages; a person offers the time (it never books). */}
+            <Reveal variant="swing-right" className="relative" delay={160}>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
+              />
+              <div className="relative">
+                <ChatPlayback
+                  caller="Maria Alvarez"
+                  phone="(416) 555-0142"
+                  missedAt="12:41 PM"
+                  messages={DEMO_CHAT}
+                  pagedLine="Front desk paged with the summary · 12:41 PM"
+                />
+              </div>
+            </Reveal>
+          </section>
+        </Scene>
+
+        {/* The slogan statement */}
+        <Scene effect="zoom" className="bg-white">
+          <section className="py-24">
+            <div className="mx-auto max-w-[860px] px-8">
+              <Reveal variant="zoom-far">
+                <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
+                  &ldquo;A catch line for patients that slip through the
+                  cracks&rdquo;
                 </h2>
               </Reveal>
             </div>
-            <Reveal variant="zoom-far" delay={140}>
-              <p className="max-w-[22em] text-[15px] leading-relaxed text-slate-500">
-                Slide through, and open any card for the full detail.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal className="mt-12" delay={120}>
-            <ExploreCarousel
-              cards={[
-                {
-                  id: "fit",
-                  eyebrow: "Who it is for",
-                  title: "Owner-run clinics that still live on the phone",
-                  big: "Single location",
-                  teaser:
-                    "Takes new patients, books by phone, and has a small front desk doing three jobs at once.",
-                  tone: "ink",
-                  detail: <FitDetail />,
-                },
-                {
-                  id: "compare",
-                  eyebrow: "How it compares",
-                  title:
-                    "What happens to a missed call, depending on what answers it",
-                  big: "No bot on the phone",
-                  teaser:
-                    "Voicemail, answering services, AI voice receptionists and phone-system texts, side by side.",
-                  tone: "light",
-                  detail: <CompareDetail />,
-                },
-                {
-                  id: "privacy",
-                  eyebrow: "Privacy and safeguards",
-                  title: "Built for patient information from the start",
-                  big: "Hosted in Montreal",
-                  teaser:
-                    "Clinic-level separation, an append-only audit log, a 365-day purge and no model training.",
-                  tone: "accent",
-                  detail: <PrivacyDetail />,
-                },
-                {
-                  id: "pilot",
-                  eyebrow: "The 14-day pilot",
-                  title: "Judge it on your own calls, not on our word",
-                  big: "14 days, free",
-                  teaser:
-                    "Set up with you, tested on your real line, reviewed call by call at the end.",
-                  tone: "ink",
-                  detail: <PilotDetail />,
-                },
-                {
-                  id: "line",
-                  eyebrow: "Your phone line",
-                  title: "A forwarding setting, not a new phone system",
-                  big: "Keep your number",
-                  teaser:
-                    "Your carrier forwards only the calls nobody picks up. Turn it off and everything is as it was.",
-                  tone: "light",
-                  detail: <LineDetail />,
-                },
-              ]}
-            />
-          </Reveal>
-        </div>
-      </section>
+          </section>
+        </Scene>
 
-      {/* The deal: dark pricing band */}
-      <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
-        <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
-          <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
-              See it on your own line first
-            </p>
-          </Reveal>
-          <Reveal variant="zoom-far" className="mt-6" delay={100}>
-            <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-              <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
-                $150
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">
-                CAD per month · After the free 14-day pilot
-              </span>
+        {/* The lunch-hour test: the problem, proven by the reader */}
+        <Scene effect="slide" className="bg-white">
+          <section className="border-t border-slate-200 py-24">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
+              <div>
+                <Reveal variant="swing-right">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    Try this tomorrow
+                  </p>
+                </Reveal>
+                <Reveal variant="swing-right" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
+                    Call your own front desk at 12:40
+                  </h2>
+                </Reveal>
+              </div>
+              <div className="md:pt-10">
+                <Reveal variant="swing-right" delay={140}>
+                  <p className="text-[17px] leading-relaxed text-slate-600">
+                    If it rings out, that caller just met your voicemail. Some
+                    will leave a message. Some will dial the next clinic on the
+                    list, and you will never know they called. It is the same
+                    test we run before we talk to any clinic.
+                  </p>
+                </Reveal>
+                <Reveal variant="swing-right" className="mt-4" delay={200}>
+                  <p className="text-[17px] leading-relaxed text-slate-600">
+                    With {BRAND.name}, that call would have been forwarded, the
+                    caller texted back within seconds, and your desk paged with
+                    who it was and what they need.
+                  </p>
+                </Reveal>
+              </div>
             </div>
-          </Reveal>
-          <Reveal variant="tilt-up" className="mt-6" delay={180}>
-            <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
-              We start with a 14-day pilot on your real phone number. If it
-              recovers patients, you continue.{" "}
-              <strong className="font-semibold text-white">
-                If it doesn&apos;t, we take it off your line and you owe
-                nothing.
-              </strong>{" "}
-              No contract, cancel anytime.
-            </p>
-          </Reveal>
-          <Reveal variant="tilt-up" className="mt-4" delay={240}>
-            <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
-              The price covers everything: your dedicated Catchline number (you
-              keep your current one), the instant text-back and intake, front
-              desk paging with the shared inbox and missed-call log, and setup
-              done with you, including the call forwarding on your existing
-              line.
-            </p>
-          </Reveal>
-          <Reveal
-            variant="tilt-up"
-            className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
-            delay={200}
-          >
-            <Link
-              href="/signup"
-              className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-brand-900 transition-colors duration-150 hover:bg-slate-100"
-            >
-              Start a pilot
-            </Link>
-            <a
-              href={`mailto:${BRAND.supportEmail}`}
-              className="text-[15px] font-medium text-slate-300 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
-            >
-              Questions first? Email us
-            </a>
-          </Reveal>
-        </div>
-      </section>
+          </section>
+        </Scene>
 
-      {/* FAQ */}
-      <section id="questions" className="scroll-mt-20 py-24">
-        <div className="mx-auto max-w-[860px] px-8">
-          <Reveal variant="drop">
-            <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-              Questions
-            </h2>
-          </Reveal>
-          <div className="mt-10">
-            {FAQ.map((item, i) => (
+        {/* How it works: one unanswered call, annotated */}
+        <Scene effect="rise" className="bg-white">
+          <section
+            id="how-it-works"
+            className="scroll-mt-20 border-t border-slate-200 py-24"
+          >
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
+              <div>
+                <Reveal>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                    How it works
+                  </p>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                    What happens to a call nobody could answer
+                  </h2>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={160}>
+                  <p className="text-[16px] leading-relaxed text-slate-600">
+                    {BRAND.name} sits behind your existing line. It only sees
+                    the calls your team could not pick up, and everything
+                    automated happens by text. Your staff stay in charge of the
+                    schedule.
+                  </p>
+                </Reveal>
+              </div>
+              <div className="border-t border-slate-200">
+                {CALL_PATH.map((row, i) => (
+                  <Reveal
+                    variant="tilt-up"
+                    key={row.label}
+                    delay={Math.min(i * 80, 240)}
+                    className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+                  >
+                    <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                      {row.label}
+                    </p>
+                    <div>
+                      <h3 className="text-[17px] font-semibold text-brand-900">
+                        {row.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                        {row.body}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        </Scene>
+
+        {/* The part your team sees */}
+        <Scene effect="drop" className="bg-slate-50" dwell={0.8} dwellAtEnd>
+          <section className="border-y border-slate-200 bg-slate-50 py-24">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
+              <div>
+                <Reveal variant="zoom-far">
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                    The part your team sees
+                  </h2>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-5" delay={120}>
+                  <p className="text-lg leading-relaxed text-slate-600">
+                    Every recovered call lands in a shared inbox with the story
+                    already written: who called, why, how urgent, and whether
+                    they want to book.
+                  </p>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-4" delay={200}>
+                  <p className="text-[15px] leading-relaxed text-slate-500">
+                    Emergencies page the desk by text the moment they are
+                    flagged.
+                  </p>
+                </Reveal>
+              </div>
+              <Reveal variant="swing-right" delay={180}>
+                <InboxArrival
+                  arrival={
+                    <div className="bg-brand-50/40 px-5 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-brand-900">
+                          Priya Shah
+                        </span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brand-600">
+                          Just now
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                        New patient, asking about a cleaning this month
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                          New patient
+                        </span>
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          Ready to book
+                        </span>
+                      </div>
+                    </div>
+                  }
+                >
+                  <div className="divide-y divide-slate-100">
+                    <div className="px-5 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-brand-900">
+                          Maria Alvarez
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          2m ago
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                        Cracked molar at lunch, in pain, wants today after 1
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">
+                          Emergency
+                        </span>
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                          Needs attention
+                        </span>
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          Ready to book
+                        </span>
+                      </div>
+                    </div>
+                    <div className="px-5 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-brand-900">
+                          James Okonkwo
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          1h ago
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                        Wants to move Thursday&apos;s cleaning to next week
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                          Reschedule
+                        </span>
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                          Handled
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="border-t border-slate-100 bg-slate-50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
+                    Example data · This is the live dashboard your clinic signs
+                    into
+                  </div>
+                </InboxArrival>
+              </Reveal>
+            </div>
+          </section>
+        </Scene>
+
+        {/* Get to know Catchline: sliding cards, each opens its detail */}
+        <Scene effect="slide" className="bg-white">
+          <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
+            <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
+              <div className="flex flex-wrap items-end justify-between gap-6">
+                <div>
+                  <Reveal>
+                    <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                      Get to know {BRAND.name}
+                    </p>
+                  </Reveal>
+                  <Reveal variant="drop" className="mt-5" delay={80}>
+                    <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                      Everything a clinic owner asks before saying yes
+                    </h2>
+                  </Reveal>
+                </div>
+                <Reveal variant="zoom-far" delay={140}>
+                  <p className="max-w-[22em] text-[15px] leading-relaxed text-slate-500">
+                    Slide through, and open any card for the full detail.
+                  </p>
+                </Reveal>
+              </div>
+              <Reveal className="mt-12" delay={120}>
+                <ExploreCarousel
+                  cards={[
+                    {
+                      id: "fit",
+                      eyebrow: "Who it is for",
+                      title: "Owner-run clinics that still live on the phone",
+                      big: "Single location",
+                      teaser:
+                        "Takes new patients, books by phone, and has a small front desk doing three jobs at once.",
+                      tone: "ink",
+                      detail: <FitDetail />,
+                    },
+                    {
+                      id: "compare",
+                      eyebrow: "How it compares",
+                      title:
+                        "What happens to a missed call, depending on what answers it",
+                      big: "No bot on the phone",
+                      teaser:
+                        "Voicemail, answering services, AI voice receptionists and phone-system texts, side by side.",
+                      tone: "light",
+                      detail: <CompareDetail />,
+                    },
+                    {
+                      id: "privacy",
+                      eyebrow: "Privacy and safeguards",
+                      title: "Built for patient information from the start",
+                      big: "Hosted in Montreal",
+                      teaser:
+                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training.",
+                      tone: "accent",
+                      detail: <PrivacyDetail />,
+                    },
+                    {
+                      id: "pilot",
+                      eyebrow: "The 14-day pilot",
+                      title: "Judge it on your own calls, not on our word",
+                      big: "14 days, free",
+                      teaser:
+                        "Set up with you, tested on your real line, reviewed call by call at the end.",
+                      tone: "ink",
+                      detail: <PilotDetail />,
+                    },
+                    {
+                      id: "line",
+                      eyebrow: "Your phone line",
+                      title: "A forwarding setting, not a new phone system",
+                      big: "Keep your number",
+                      teaser:
+                        "Your carrier forwards only the calls nobody picks up. Turn it off and everything is as it was.",
+                      tone: "light",
+                      detail: <LineDetail />,
+                    },
+                  ]}
+                />
+              </Reveal>
+            </div>
+          </section>
+        </Scene>
+
+        {/* The deal: dark pricing band */}
+        <Scene effect="zoom" className="bg-brand-900">
+          <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
+            <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
+              <Reveal>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                  See it on your own line first
+                </p>
+              </Reveal>
+              <Reveal variant="zoom-far" className="mt-6" delay={100}>
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
+                  <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
+                    $150
+                  </span>
+                  <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-slate-400">
+                    CAD per month · After the free 14-day pilot
+                  </span>
+                </div>
+              </Reveal>
+              <Reveal variant="tilt-up" className="mt-6" delay={180}>
+                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
+                  We start with a 14-day pilot on your real phone number. If it
+                  recovers patients, you continue.{" "}
+                  <strong className="font-semibold text-white">
+                    If it doesn&apos;t, we take it off your line and you owe
+                    nothing.
+                  </strong>{" "}
+                  No contract, cancel anytime.
+                </p>
+              </Reveal>
+              <Reveal variant="tilt-up" className="mt-4" delay={240}>
+                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
+                  The price covers everything: your dedicated Catchline number
+                  (you keep your current one), the instant text-back and intake,
+                  front desk paging with the shared inbox and missed-call log,
+                  and setup done with you, including the call forwarding on your
+                  existing line.
+                </p>
+              </Reveal>
               <Reveal
                 variant="tilt-up"
-                key={item.q}
-                delay={Math.min(i * 60, 240)}
+                className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
+                delay={200}
               >
-                <details className="group border-b border-slate-200">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
-                    <span className="text-[17px] font-semibold text-brand-900">
-                      {item.q}
-                    </span>
-                    <Plus className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-open:rotate-45" />
-                  </summary>
-                  <p className="pb-6 pr-8 text-[15px] leading-relaxed text-slate-600">
-                    {item.a}
-                  </p>
-                </details>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Closing: talk to a person */}
-      <section className="border-t border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
-          <div className="max-w-[34em]">
-            <Reveal variant="zoom-far">
-              <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-brand-900 sm:text-[34px]">
-                Talk to the people who set it up
-              </h2>
-            </Reveal>
-            <Reveal variant="tilt-up" className="mt-4" delay={100}>
-              <p className="text-[16px] leading-relaxed text-slate-600">
-                We configure your number, test it on your real line with you,
-                and stay on call through the pilot. Email us with any question,
-                including the awkward ones about privacy and your phone carrier.
-              </p>
-            </Reveal>
-          </div>
-          <Reveal variant="swing-right" delay={160}>
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/signup"
-                className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
-              >
-                Start a pilot
-              </Link>
-              <a
-                href={`mailto:${BRAND.supportEmail}`}
-                className="rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400"
-              >
-                Email us
-              </a>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <footer className="border-t border-slate-200 py-14">
-        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <LogoMark className="h-7 w-auto" />
-              <span className="text-base font-bold tracking-tight text-brand-900">
-                {BRAND.name}
-              </span>
-            </div>
-            <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
-              The text message assistant for dental clinics. {BRAND.tagline}
-            </p>
-          </div>
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
-              Product
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              {NAV.map((item) => (
-                <li key={item.href}>
-                  <a
-                    href={item.href}
-                    className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
-              Legal
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
                 <Link
-                  href="/terms"
-                  className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                  href="/signup"
+                  className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-brand-900 transition-colors duration-150 hover:bg-slate-100"
                 >
-                  Terms
+                  Start a pilot
                 </Link>
-              </li>
-              <li>
-                <Link
-                  href="/privacy"
-                  className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
-                >
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/dpa"
-                  className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
-                >
-                  Data Processing Agreement
-                </Link>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
-              Contact
-            </p>
-            <ul className="mt-4 space-y-2.5">
-              <li>
                 <a
                   href={`mailto:${BRAND.supportEmail}`}
-                  className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                  className="text-[15px] font-medium text-slate-300 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
                 >
-                  Email the team
+                  Questions first? Email us
                 </a>
-              </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
-                >
-                  Clinic sign in
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="mx-auto mt-12 max-w-[1080px] xl:max-w-[1240px] px-8">
-          <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-400">
-            © {new Date().getFullYear()} {BRAND.name}. Database hosted in
-            Canada.
-          </div>
-        </div>
-      </footer>
+              </Reveal>
+            </div>
+          </section>
+        </Scene>
+
+        {/* FAQ */}
+        <Scene effect="rise" className="bg-white">
+          <section id="questions" className="scroll-mt-20 py-24">
+            <div className="mx-auto max-w-[860px] px-8">
+              <Reveal variant="drop">
+                <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                  Questions
+                </h2>
+              </Reveal>
+              <div className="mt-10">
+                {FAQ.map((item, i) => (
+                  <Reveal
+                    variant="tilt-up"
+                    key={item.q}
+                    delay={Math.min(i * 60, 240)}
+                  >
+                    <details className="group border-b border-slate-200">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
+                        <span className="text-[17px] font-semibold text-brand-900">
+                          {item.q}
+                        </span>
+                        <Plus className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-open:rotate-45" />
+                      </summary>
+                      <p className="pb-6 pr-8 text-[15px] leading-relaxed text-slate-600">
+                        {item.a}
+                      </p>
+                    </details>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </section>
+        </Scene>
+
+        {/* Closing: talk to a person */}
+        <Scene effect="fade" className="bg-white" dwell={0}>
+          <section className="border-t border-slate-200 bg-slate-50 py-20">
+            <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
+              <div className="max-w-[34em]">
+                <Reveal variant="zoom-far">
+                  <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-brand-900 sm:text-[34px]">
+                    Talk to the people who set it up
+                  </h2>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-4" delay={100}>
+                  <p className="text-[16px] leading-relaxed text-slate-600">
+                    We configure your number, test it on your real line with
+                    you, and stay on call through the pilot. Email us with any
+                    question, including the awkward ones about privacy and your
+                    phone carrier.
+                  </p>
+                </Reveal>
+              </div>
+              <Reveal variant="swing-right" delay={160}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/signup"
+                    className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
+                  >
+                    Start a pilot
+                  </Link>
+                  <a
+                    href={`mailto:${BRAND.supportEmail}`}
+                    className="rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400"
+                  >
+                    Email us
+                  </a>
+                </div>
+              </Reveal>
+            </div>
+          </section>
+
+          <footer className="border-t border-slate-200 py-14">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <LogoMark className="h-7 w-auto" />
+                  <span className="text-base font-bold tracking-tight text-brand-900">
+                    {BRAND.name}
+                  </span>
+                </div>
+                <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
+                  The text message assistant for dental clinics. {BRAND.tagline}
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                  Product
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {NAV.map((item) => (
+                    <li key={item.href}>
+                      <a
+                        href={item.href}
+                        className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                      >
+                        {item.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                  Legal
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  <li>
+                    <Link
+                      href="/terms"
+                      className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                    >
+                      Terms
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy"
+                      className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/dpa"
+                      className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                    >
+                      Data Processing Agreement
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-slate-400">
+                  Contact
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  <li>
+                    <a
+                      href={`mailto:${BRAND.supportEmail}`}
+                      className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                    >
+                      Email the team
+                    </a>
+                  </li>
+                  <li>
+                    <Link
+                      href="/login"
+                      className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
+                    >
+                      Clinic sign in
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div className="mx-auto mt-12 max-w-[1080px] xl:max-w-[1240px] px-8">
+              <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-400">
+                © {new Date().getFullYear()} {BRAND.name}. Database hosted in
+                Canada.
+              </div>
+            </div>
+          </footer>
+        </Scene>
+      </SceneStage>
     </main>
   );
 }

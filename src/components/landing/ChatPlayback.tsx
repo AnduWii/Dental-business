@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { onSceneProgress } from "./Scenes";
 
 // The hero demo, drawn as a live console: the conversation plays each time it
 // scrolls into view (typing dots, then each text with its timestamp and
@@ -73,6 +74,8 @@ export function ChatPlayback({
   // False until playback starts: the server render, no-JS and reduced motion
   // all show the finished lead fields.
   const [started, setStarted] = useState(false);
+  // True when the page's scroll timeline drives the conversation.
+  const [scrubbed, setScrubbed] = useState(false);
   const count = messages.length;
   const fromList = messages.map((m) => m.from).join(",");
 
@@ -103,6 +106,20 @@ export function ChatPlayback({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // Scene mode: each bit of scroll plays the next part of the conversation,
+    // and scrolling back up takes it back.
+    const off = onSceneProgress(el, (progress) => {
+      const steps = progress * count;
+      const whole = Math.floor(steps);
+      setStarted(true);
+      setShown(Math.min(count - 1, whole - 1));
+      setTyping(whole < count && steps - whole > 0.35 ? whole : null);
+      setDone(progress >= 1);
+    });
+    if (off) {
+      setScrubbed(true);
+      return off;
+    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(count - 1);
       setDone(true);
@@ -179,7 +196,12 @@ export function ChatPlayback({
       </div>
 
       {/* Thread */}
-      <div className="flex flex-col gap-3 bg-[#18242f] p-4">
+      <div className="relative flex flex-col gap-3 bg-[#18242f] p-4">
+        {scrubbed && shown < 0 && typing === null && (
+          <p className="absolute inset-x-0 top-1/2 -translate-y-1/2 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-slate-500">
+            Scroll to play the conversation
+          </p>
+        )}
         {messages.map((m, i) => (
           <div
             key={i}
@@ -257,7 +279,7 @@ export function ChatPlayback({
           type="button"
           onClick={play}
           className={`font-mono text-[10px] uppercase tracking-[0.12em] text-brand-300 transition-colors duration-150 hover:text-white motion-reduce:hidden ${
-            done ? "" : "pointer-events-none invisible"
+            done && !scrubbed ? "" : "pointer-events-none invisible"
           }`}
         >
           Replay
