@@ -41,12 +41,54 @@ body {
   transform: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] {
+  .js [data-reveal],
+  .js [data-reveal][data-variant] {
     opacity: 1;
     transform: none;
     transition: none;
   }
 }
+/* 3D scroll entrances (Reveal variant). One-time, eased, and fully off
+   under prefers-reduced-motion. */
+.js [data-reveal][data-variant] {
+  transition:
+    opacity 0.8s ease-out,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+.js [data-reveal][data-variant="swing-right"] {
+  transform: perspective(1200px) translateX(90px) rotateY(-32deg);
+  transform-origin: right center;
+}
+.js [data-reveal][data-variant="swing-left"] {
+  transform: perspective(1200px) translateX(-90px) rotateY(32deg);
+  transform-origin: left center;
+}
+.js [data-reveal][data-variant="tilt-up"] {
+  transform: perspective(1000px) translateY(70px) rotateX(28deg);
+  transform-origin: center bottom;
+}
+.js [data-reveal][data-variant="zoom-far"] {
+  transform: perspective(1200px) translateZ(-420px) translateY(30px);
+}
+.js [data-reveal][data-variant="drop"] {
+  transform: perspective(1200px) translateY(-80px) translateZ(160px)
+    rotateX(-18deg);
+  transform-origin: center top;
+}
+.js [data-reveal][data-variant].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal][data-variant] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 /* Landing page motion (docs/15): fades, short rises, line draws. No bounce,
    no scale-ups, no parallax. Every hidden state is keyed on html.js and is
    switched off under prefers-reduced-motion. */
@@ -199,10 +241,11 @@ body {
    revealed, and a short fade for the detail panel. */
 .js [data-reveal] [data-explore-card] {
   opacity: 0;
-  transform: translateX(16px);
+  transform: perspective(1400px) translateX(140px) rotateY(-38deg);
+  transform-origin: left center;
   transition:
-    opacity 0.6s ease-out,
-    transform 0.6s ease-out,
+    opacity 0.7s ease-out,
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
     background-color 0.15s;
 }
 .js [data-reveal].is-visible [data-explore-card] {

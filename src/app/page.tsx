@@ -252,7 +252,7 @@ const NAV: Array<{ href: string; label: string }> = [
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen overflow-x-clip bg-white">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-[1080px] items-center justify-between px-8 py-4">
@@ -302,7 +302,7 @@ export default function LandingPage() {
               Text message assistant for dental clinics
             </p>
           </Reveal>
-          <Reveal className="mt-6" delay={80}>
+          <Reveal variant="drop" className="mt-6" delay={80}>
             <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
               Get more patients from the calls you already{" "}
               <em className="relative inline-block not-italic text-brand-500">
@@ -326,7 +326,7 @@ export default function LandingPage() {
               </em>
             </h1>
           </Reveal>
-          <Reveal className="mt-6" delay={160}>
+          <Reveal variant="tilt-up" className="mt-6" delay={160}>
             <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
               When a call to your clinic goes unanswered, {BRAND.name}&apos;s
               text message assistant texts the caller back, asks what they need,
@@ -368,7 +368,7 @@ export default function LandingPage() {
 
         {/* Live recovery card: the conversation plays itself out on arrival.
             The AI flags and pages; a person offers the time (it never books). */}
-        <Reveal className="relative" delay={160}>
+        <Reveal variant="swing-right" className="relative" delay={160}>
           <div
             aria-hidden="true"
             className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
@@ -388,7 +388,7 @@ export default function LandingPage() {
       {/* The slogan statement */}
       <section className="py-24">
         <div className="mx-auto max-w-[860px] px-8">
-          <Reveal>
+          <Reveal variant="zoom-far">
             <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
               &ldquo;A catch line for patients that slip through the
               cracks&rdquo;
@@ -401,19 +401,19 @@ export default function LandingPage() {
       <section className="border-t border-slate-200 py-24">
         <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <Reveal>
+            <Reveal variant="swing-right">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
                 Try this tomorrow
               </p>
             </Reveal>
-            <Reveal className="mt-5" delay={80}>
+            <Reveal variant="swing-right" className="mt-5" delay={80}>
               <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
                 Call your own front desk at 12:40
               </h2>
             </Reveal>
           </div>
           <div className="md:pt-10">
-            <Reveal delay={140}>
+            <Reveal variant="swing-right" delay={140}>
               <p className="text-[17px] leading-relaxed text-slate-600">
                 If it rings out, that caller just met your voicemail. Some will
                 leave a message. Some will dial the next clinic on the list, and
@@ -421,7 +421,7 @@ export default function LandingPage() {
                 before we talk to any clinic.
               </p>
             </Reveal>
-            <Reveal className="mt-4" delay={200}>
+            <Reveal variant="swing-right" className="mt-4" delay={200}>
               <p className="text-[17px] leading-relaxed text-slate-600">
                 With {BRAND.name}, that call would have been forwarded, the
                 caller texted back within seconds, and your desk paged with who
@@ -444,12 +444,12 @@ export default function LandingPage() {
                 How it works
               </p>
             </Reveal>
-            <Reveal className="mt-5" delay={80}>
+            <Reveal variant="swing-left" className="mt-5" delay={80}>
               <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
                 What happens to a call nobody could answer
               </h2>
             </Reveal>
-            <Reveal className="mt-5" delay={160}>
+            <Reveal variant="swing-left" className="mt-5" delay={160}>
               <p className="text-[16px] leading-relaxed text-slate-600">
                 {BRAND.name} sits behind your existing line. It only sees the
                 calls your team could not pick up, and everything automated
@@ -460,6 +460,7 @@ export default function LandingPage() {
           <div className="border-t border-slate-200">
             {CALL_PATH.map((row, i) => (
               <Reveal
+                variant="tilt-up"
                 key={row.label}
                 delay={Math.min(i * 80, 240)}
                 className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
@@ -485,25 +486,25 @@ export default function LandingPage() {
       <section className="border-y border-slate-200 bg-slate-50 py-24">
         <div className="mx-auto grid max-w-[1080px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
           <div>
-            <Reveal>
+            <Reveal variant="zoom-far">
               <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
                 The part your team sees
               </h2>
             </Reveal>
-            <Reveal className="mt-5" delay={120}>
+            <Reveal variant="tilt-up" className="mt-5" delay={120}>
               <p className="text-lg leading-relaxed text-slate-600">
                 Every recovered call lands in a shared inbox with the story
                 already written: who called, why, how urgent, and whether they
                 want to book.
               </p>
             </Reveal>
-            <Reveal className="mt-4" delay={200}>
+            <Reveal variant="tilt-up" className="mt-4" delay={200}>
               <p className="text-[15px] leading-relaxed text-slate-500">
                 Emergencies page the desk by text the moment they are flagged.
               </p>
             </Reveal>
           </div>
-          <Reveal delay={180}>
+          <Reveal variant="swing-right" delay={180}>
             <InboxArrival
               arrival={
                 <div className="bg-brand-50/40 px-5 py-4">
@@ -590,13 +591,13 @@ export default function LandingPage() {
                   Get to know {BRAND.name}
                 </p>
               </Reveal>
-              <Reveal className="mt-5" delay={80}>
+              <Reveal variant="drop" className="mt-5" delay={80}>
                 <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
                   Everything a clinic owner asks before saying yes
                 </h2>
               </Reveal>
             </div>
-            <Reveal delay={140}>
+            <Reveal variant="zoom-far" delay={140}>
               <p className="max-w-[22em] text-[15px] leading-relaxed text-slate-500">
                 Slide through, and open any card for the full detail.
               </p>
@@ -670,7 +671,7 @@ export default function LandingPage() {
               See it on your own line first
             </p>
           </Reveal>
-          <Reveal className="mt-6" delay={100}>
+          <Reveal variant="zoom-far" className="mt-6" delay={100}>
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
                 $150
@@ -680,7 +681,7 @@ export default function LandingPage() {
               </span>
             </div>
           </Reveal>
-          <Reveal className="mt-6" delay={180}>
+          <Reveal variant="tilt-up" className="mt-6" delay={180}>
             <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
               We start with a 14-day pilot on your real phone number. If it
               recovers patients, you continue.{" "}
@@ -691,7 +692,7 @@ export default function LandingPage() {
               No contract, cancel anytime.
             </p>
           </Reveal>
-          <Reveal className="mt-4" delay={240}>
+          <Reveal variant="tilt-up" className="mt-4" delay={240}>
             <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
               The price covers everything: your dedicated Catchline number (you
               keep your current one), the instant text-back and intake, front
@@ -701,6 +702,7 @@ export default function LandingPage() {
             </p>
           </Reveal>
           <Reveal
+            variant="tilt-up"
             className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
             delay={200}
           >
@@ -723,14 +725,18 @@ export default function LandingPage() {
       {/* FAQ */}
       <section id="questions" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-[860px] px-8">
-          <Reveal>
+          <Reveal variant="drop">
             <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
               Questions
             </h2>
           </Reveal>
           <div className="mt-10">
             {FAQ.map((item, i) => (
-              <Reveal key={item.q} delay={Math.min(i * 60, 240)}>
+              <Reveal
+                variant="tilt-up"
+                key={item.q}
+                delay={Math.min(i * 60, 240)}
+              >
                 <details className="group border-b border-slate-200">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                     <span className="text-[17px] font-semibold text-brand-900">
@@ -752,12 +758,12 @@ export default function LandingPage() {
       <section className="border-t border-slate-200 bg-slate-50 py-20">
         <div className="mx-auto flex max-w-[1080px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
           <div className="max-w-[34em]">
-            <Reveal>
+            <Reveal variant="zoom-far">
               <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-brand-900 sm:text-[34px]">
                 Talk to the people who set it up
               </h2>
             </Reveal>
-            <Reveal className="mt-4" delay={100}>
+            <Reveal variant="tilt-up" className="mt-4" delay={100}>
               <p className="text-[16px] leading-relaxed text-slate-600">
                 We configure your number, test it on your real line with you,
                 and stay on call through the pilot. Email us with any question,
@@ -765,7 +771,7 @@ export default function LandingPage() {
               </p>
             </Reveal>
           </div>
-          <Reveal delay={160}>
+          <Reveal variant="swing-right" delay={160}>
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/signup"
