@@ -22,7 +22,9 @@ function need(value: string | undefined, name: string): string {
 }
 
 export const env = {
-  appUrl: () => process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000",
+  // Trailing slashes are stripped so "https://x.com/" cannot produce "//api" and
+  // break Twilio signature checks.
+  appUrl: () => (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").trim().replace(/\/+$/, ""),
 
   // Supabase (anon URL/key are public and used in the browser → static refs).
   supabaseUrl: () => need(process.env.NEXT_PUBLIC_SUPABASE_URL, "NEXT_PUBLIC_SUPABASE_URL"),

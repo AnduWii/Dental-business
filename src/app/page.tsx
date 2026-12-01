@@ -154,7 +154,7 @@ export default function LandingPage() {
                 delay={1000}
               >
                 Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call. How can we help? This
-                is an automated assistant. Reply HUMAN anytime to reach our team.
+                is an automated assistant.
                 <div className="mt-1 text-[11px] font-medium text-white/75">
                   Instant text-back
                 </div>
@@ -217,7 +217,7 @@ export default function LandingPage() {
         <div className="mx-auto max-w-[860px] px-8">
           <Reveal>
             <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
-              A catch line for patients that slip through the cracks
+              &ldquo;A catch line for patients that slip through the cracks&rdquo;
             </h2>
           </Reveal>
         </div>

@@ -6,6 +6,7 @@ import { isAdminEmail } from "@/lib/auth";
 import { formatDateTime } from "@/lib/format";
 import { BRAND } from "@/lib/constants";
 import { ClinicRowMenu } from "@/components/ClinicRowMenu";
+import { WebhookPanel } from "@/components/WebhookPanel";
 import type { Clinic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -148,6 +149,8 @@ export default async function AdminPage() {
             </tbody>
           </table>
         </div>
+
+        <WebhookPanel />
       </div>
     </main>
   );

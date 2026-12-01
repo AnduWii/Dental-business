@@ -1,5 +1,7 @@
 # 18 · Clinic onboarding playbook (run this when you land a client)
 
+> Field version for the whole team (visits, setup, common responses): [`docs/19`](19-clinic-field-playbook.md).
+
 The exact sequence from "a dentist said yes" to "their missed calls are being recovered." Steps
 are in order; do not skip the internal test (step 5) before touching their real line. Time
 budget: about 30 minutes of your work, plus a 15-minute call with their front desk.
@@ -27,8 +29,8 @@ budget: about 30 minutes of your work, plus a 15-minute call with their front de
 On the new number's configuration page, set the same two webhooks every clinic uses:
 - Voice, "A call comes in": Webhook, **HTTP POST**, `<app-url>/api/twilio/voice`
 - Messaging, "A message comes in": Webhook, **HTTP POST**, `<app-url>/api/twilio/sms`
-`<app-url>` is the production URL (today `https://dental-business-dusky.vercel.app`, later the
-real domain). All numbers share the same URLs; the app routes by which number was contacted.
+`<app-url>` is the production URL, `https://www.catchlineservices.com` (the old dusky Vercel URL
+is dead). Or use `/admin`, Phone number webhooks, Re-point to set every number at once. All numbers share the same URLs; the app routes by which number was contacted.
 
 ## Step 3 · Create their clinic in the app (~3 min)
 Two ways, pick one:
@@ -60,18 +62,38 @@ Do not proceed until both pass. Nothing so far has touched their real phone line
 This is the only step on the clinic's side, and it is fully reversible. "Conditional" means
 answered calls never leave their office; only unanswered/busy calls forward.
 
-By provider type:
-- **Mobile line (Bell/Rogers/Telus and most Canadian carriers):** dial these on the clinic phone:
-  - Forward when unanswered: `*61*` + Catchline number + `#`, then call.
-  - Forward when busy: `*67*` + Catchline number + `#`, then call.
-  - (To undo later: `##61#` and `##67#`.)
-- **Traditional landline:** usually `*92` (busy) and `*71` or carrier-specific codes for
-  no-answer forwarding; if the codes don't take, one call to their carrier's support line sets
-  "busy/no-answer call forwarding" to the Catchline number.
-- **VoIP system (RingCentral, Ooma, 8x8, etc.):** log into the admin portal → call handling →
-  set the "when unanswered" / overflow destination to the Catchline number (often under
-  "missed call" or "forwarding" rules).
-Set the no-answer delay to about 4 rings (20 seconds) if the system asks.
+**Before you touch anything, ask:** "Is your office phone a regular phone line from Rogers,
+Bell or another carrier, a cell phone, or an internet phone system like RingCentral, Ooma or 8x8?"
+and "When nobody answers, where does the call go now: the phone company's voicemail, an
+answering machine, or a menu?" The answers decide which method below you use.
+
+**What this does to their voicemail:** carrier voicemail is itself a "forward when unanswered"
+to the voicemail box. Setting no-answer forwarding to Catchline *replaces* it, so unanswered
+calls stop reaching voicemail. Tell the owner this plainly before you start. If they keep an
+answering machine or a menu on their own phone system, set it to pick up later than the
+forwarding (6+ rings) or switch it off, or it will answer first and Catchline never sees the call.
+
+By provider type (dial from the clinic's own line, using the Catchline number with no spaces,
+e.g. `4374769802`):
+- **Landline from Rogers, Bell or most Canadian carriers:** [likely; codes vary by plan]
+  - Forward when unanswered: dial `*92`, wait for the tone, dial the Catchline number, hang up
+    when you hear the confirmation. Undo: `*93`.
+  - Forward when busy: dial `*90`, the Catchline number. Undo: `*91`.
+  - If a code is rejected or the feature isn't on their plan, call the carrier's business
+    support from the office (Rogers: 611 from the line) and ask: "Please turn on call
+    forwarding on no answer and on busy to [Catchline number], at 4 rings."
+- **Cell phone used as the clinic line (GSM codes):**
+  - Unanswered, 20 seconds: `**61*` + `1` + Catchline number + `**20#`, then call. Undo: `##61#`.
+  - Busy: `**67*` + `1` + Catchline number + `#`, then call. Undo: `##67#`.
+- **Internet phone system (RingCentral, Ooma, 8x8, etc.):** admin portal, then call handling,
+  set the "when unanswered" or overflow destination to the Catchline number as an external
+  number. Make sure voicemail is NOT set to answer first.
+Set the no-answer delay to about 4 rings (20 seconds) when asked.
+
+**Caller ID check (do not skip):** Catchline texts whoever called. Some office systems replace
+the caller's number with the clinic's own when they forward. In step 7, confirm the text arrives
+on YOUR phone. If it goes to the clinic's number instead, their system is rewriting caller ID:
+in the portal turn on "pass through original caller ID", or ask the carrier to.
 
 ## Step 7 · Live end-to-end test on their real line (5 min)
 1. Call the clinic's REAL number from your phone. Ask the front desk to let it ring out.

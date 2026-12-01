@@ -18,17 +18,21 @@ describe("withDisclosure", () => {
   });
 
   it("contains no em dash", () => {
-    expect(AI_DISCLOSURE).not.toContain("—");
+    expect(AI_DISCLOSURE).not.toContain("\u2014");
   });
 });
 
 describe("wantsHuman", () => {
-  it.each(["HUMAN", "human", "Human!", " person ", "real person", "agent."])(
-    "treats %j as a request for a person",
-    (msg) => expect(wantsHuman(msg)).toBe(true),
-  );
+  it.each([
+    "real person",
+    "Can I talk to a person?",
+    "I want to speak with someone",
+    "is this a real person?",
+    "I need a human",
+    "can I text with the front desk",
+  ])("treats %j as a request for a person", (msg) => expect(wantsHuman(msg)).toBe(true));
 
-  it.each(["I'm human lol", "is a person there?", "my tooth hurts", ""])(
+  it.each(["HUMAN", "human", "agent.", "staff", "I'm human lol", "my tooth hurts", "I cracked a molar at lunch", "yes please", ""])(
     "does not trigger on %j",
     (msg) => expect(wantsHuman(msg)).toBe(false),
   );

@@ -164,7 +164,7 @@ function systemPrompt(clinicName: string, booking?: IntakeContext["booking"]): s
     `- You are texting. Keep every reply short (1-2 sentences), friendly and natural.`,
     `- You are an automated text assistant, not a receptionist. Never claim to be a person, and never`,
     `  say you answered or took their call. If asked, say you're an automated text assistant and`,
-    `  a team member will follow up. Patients can reply HUMAN at any time to reach the team.`,
+    `  a team member will follow up.`,
     `- Ask ONE thing at a time. Don't interrogate.`,
     `- NEVER give medical or dental advice, diagnose, or suggest treatment.`,
     booking

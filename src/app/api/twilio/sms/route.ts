@@ -129,7 +129,7 @@ export async function POST(req: NextRequest) {
     return xml(EMPTY_TWIML);
   }
 
-  // --- patient asked for a person ("reply HUMAN"): stop the AI, confirm,
+  // --- patient asked for a person ("can I talk to someone?"): stop the AI, confirm,
   //     and page the front desk. RCDSO AI guidance, recommendation 14. ---
   if (wantsHuman(body)) {
     await admin
@@ -154,14 +154,14 @@ export async function POST(req: NextRequest) {
         status: msg.status,
       });
     } catch (err) {
-      console.error("[sms] HUMAN handoff reply failed:", err);
+      console.error("[sms] handoff reply failed:", err);
     }
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
       type: "new_message",
       title: "Patient asked for a person",
-      body: `${conversation.caller_name || patient!.name || from} replied HUMAN. Please text or call them back.`,
+      body: `${conversation.caller_name || patient!.name || from} asked to talk to a person. Please text or call them back.`,
     });
     return xml(EMPTY_TWIML);
   }
