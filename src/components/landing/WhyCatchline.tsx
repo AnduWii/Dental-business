@@ -143,10 +143,10 @@ function CheckTable() {
           <th scope="col" className="py-4 pr-4 font-medium text-slate-400">
             <span className="sr-only">Feature</span>
           </th>
-          <th scope="col" className="w-[6.5rem] py-4 pr-3 font-medium text-slate-400 sm:w-[13rem] sm:pr-4">
+          <th scope="col" className="w-[6.5rem] py-4 pr-3 font-medium text-slate-400 sm:w-[13rem] sm:pr-4 lg:w-[18rem]">
             Typical AI voice receptionist
           </th>
-          <th scope="col" className="w-[5rem] py-4 font-medium text-white sm:w-[10rem]">
+          <th scope="col" className="w-[5rem] py-4 font-medium text-white sm:w-[10rem] lg:w-[14rem]">
             {BRAND.name}
           </th>
         </tr>
@@ -154,7 +154,7 @@ function CheckTable() {
       <tbody>
         {CHECKS.map((row) => (
           <tr key={row.label} className="border-b border-white/15">
-            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white">
+            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white md:text-[16px]">
               {row.label}
             </th>
             <td className="py-4 pr-4">
@@ -261,11 +261,29 @@ export function WhyCatchlineScenes() {
               </Reveal>
             </div>
             <Reveal variant="tilt-up" className="mt-12" delay={120}>
-              <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr]">
-                <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" className="max-w-[24rem]" />
-                <p className="max-w-[26em] font-display text-[24px] leading-snug text-brand-900 sm:text-[28px]">
-                  The caller gets a text from your clinic, and answers when it suits them
-                </p>
+              <div className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+                <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" />
+                <div>
+                  <p className="max-w-[22em] font-display text-[26px] leading-snug text-brand-900 sm:text-[32px]">
+                    The caller gets a text from your clinic, and answers when it suits them
+                  </p>
+                  <p className="mt-6 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    Most people who hang up on a ringing line have not given up on you yet. They are
+                    in the car, at work, or about to try the next number. A text reaches them wherever
+                    they are, and replying takes a few seconds.
+                  </p>
+                  <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    The text comes from your dedicated {BRAND.name} number and opens in your clinic&apos;s
+                    own words. The assistant then asks the few questions your desk would ask, one at a
+                    time: who they are, what they need, how urgent it is, and whether they want to come
+                    in. It never gives clinical advice or quotes prices, and your staff stay in charge of
+                    the schedule.
+                  </p>
+                  <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
+                    The moment the answers are in, your front desk gets a short summary by text, and the
+                    full conversation waits in the shared inbox for whoever picks it up.
+                  </p>
+                </div>
               </div>
             </Reveal>
             <div className="mt-14 grid gap-x-12 border-t border-slate-200 md:grid-cols-2">
@@ -292,7 +310,8 @@ export function WhyCatchlineScenes() {
       <Scene effect="zoom-out" className="bg-brand-900">
         <section id="different" className="scroll-mt-20 bg-brand-900 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
-            <div className="max-w-[44em]">
+            <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
+              <div>
               <Reveal>
                 <Eyebrow dark>Why it is different</Eyebrow>
               </Reveal>
@@ -301,7 +320,8 @@ export function WhyCatchlineScenes() {
                   A text message assistant, not another AI receptionist
                 </h2>
               </Reveal>
-              <Reveal variant="tilt-up" className="mt-5" delay={140}>
+              </div>
+              <Reveal variant="tilt-up" delay={140}>
                 <p className="text-[17px] leading-relaxed text-slate-300">
                   An AI receptionist puts a voice bot on your phone line. {BRAND.name} leaves the phone to your team. It only steps in once a call
                   has gone unanswered, and it does its work by text, where a patient can reply when
@@ -310,7 +330,7 @@ export function WhyCatchlineScenes() {
               </Reveal>
             </div>
 
-            <Reveal variant="tilt-up" className="mt-12 max-w-[52rem]" delay={180}>
+            <Reveal variant="tilt-up" className="mt-12" delay={180}>
               <CheckTable />
             </Reveal>
 
