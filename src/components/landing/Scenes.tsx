@@ -5,8 +5,10 @@ import { useEffect, useRef } from "react";
 // Scroll-driven "scenes" for the landing page (requested by the team on
 // 2026-11-30). Each section is a full-screen scene. The page keeps native
 // scrolling, but the scroll position no longer moves the page: it drives a
-// timeline. Between two scenes the next one comes in (slide, rise, zoom or
-// fade) while the old one recedes, and the text inside comes in piece by
+// timeline. Between two scenes the next one comes in with a 3D move (from
+// either side, from the bottom or top, a half flip, a zoom from the centre,
+// or a zoom down from larger than the screen; mixed across the page since
+// 2026-12-01 at Sir's request) while the old one recedes, and the text inside comes in piece by
 // piece, all tied to how far you have scrolled. Scrolling up plays it all
 // backwards. A scene taller than the screen scrolls its own content before
 // the next scene starts.
@@ -16,7 +18,18 @@ import { useEffect, useRef } from "react";
 // without prefers-reduced-motion, and on screens at least 768px wide.
 // Everyone else (including phones) gets the normal page with scroll reveals.
 
-export type SceneEffect = "rise" | "slide" | "zoom" | "drop" | "fade";
+export type SceneEffect =
+  | "rise"
+  | "slide"
+  | "slide-left"
+  | "from-bottom"
+  | "from-top"
+  | "flip"
+  | "zoom-in"
+  | "zoom-out"
+  | "zoom"
+  | "drop"
+  | "fade";
 
 /** One full-screen scene. `dwell` adds scroll room (in screen heights) where
  *  the scene stays put, used to play the chat demo or the inbox arrival.
@@ -103,7 +116,14 @@ const ORIGIN: Record<string, string> = {
   card: "left center",
 };
 
-function enterStyle(effect: SceneEffect, p: number, vh: number) {
+// Hairline on the leading edge while a scene comes in, so a white scene
+// moving over a white scene still reads as a panel. Kept to a 1px slate line
+// (docs/15: no blur or glow).
+const EDGE = "rgb(203 213 225)";
+
+type Look = { transform: string; opacity: number; edge?: string; flip?: boolean };
+
+function enterStyle(effect: SceneEffect, p: number, vh: number): Look {
   const e = ease(p);
   const r = 1 - e;
   switch (effect) {
@@ -111,7 +131,45 @@ function enterStyle(effect: SceneEffect, p: number, vh: number) {
       return {
         transform: `perspective(1600px) translateX(${r * 100}vw) rotateY(${r * -20}deg)`,
         opacity: 1,
+        edge: `-1px 0 0 ${EDGE}`,
       };
+    case "slide-left":
+      return {
+        transform: `perspective(1600px) translateX(${r * -100}vw) rotateY(${r * 20}deg)`,
+        opacity: 1,
+        edge: `1px 0 0 ${EDGE}`,
+      };
+    case "from-bottom":
+      return {
+        transform: `perspective(1600px) translateY(${r * vh}px) rotateX(${r * 24}deg)`,
+        opacity: 1,
+        edge: `0 -1px 0 ${EDGE}`,
+      };
+    case "from-top":
+      return {
+        transform: `perspective(1600px) translateY(${r * -vh}px) rotateX(${r * -24}deg)`,
+        opacity: 1,
+        edge: `0 1px 0 ${EDGE}`,
+      };
+    case "flip":
+      // A half turn around the vertical axis. The back face is hidden, so
+      // the scene appears once it passes edge-on and turns to face you.
+      return {
+        transform: `perspective(1800px) rotateY(${r * -180}deg) scale(${0.85 + 0.15 * e})`,
+        opacity: 1,
+        edge: `0 0 0 1px ${EDGE}`,
+        flip: true,
+      };
+    case "zoom-in":
+      // Grows out of the centre of the screen.
+      return {
+        transform: `scale(${0.08 + 0.92 * e})`,
+        opacity: Math.min(1, e * 3),
+        edge: `0 0 0 1px ${EDGE}`,
+      };
+    case "zoom-out":
+      // Starts far larger than the screen and settles back into view.
+      return { transform: `scale(${1 + 2.5 * r})`, opacity: e };
     case "zoom":
       return { transform: `scale(${0.72 + 0.28 * e})`, opacity: e };
     case "drop":
@@ -156,7 +214,10 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       const hdr = header ? header.offsetHeight : 0;
       root.style.setProperty("--hdr", `${hdr}px`);
       view = vh - hdr;
-      const T = 0.9 * vh;
+      // Scroll distance for one scene-to-scene transition. Doubled from 0.9
+      // to 1.8 screen heights on 2026-12-01 (Sir: slower transitions that
+      // take more scroll).
+      const T = 1.8 * vh;
       let y = 0;
       const els = Array.from(
         stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
@@ -244,6 +305,8 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           const look = enterStyle(s.effect, p, vh);
           style.visibility = "visible";
           style.transform = p >= 1 ? "none" : look.transform;
+          style.boxShadow = p < 1 && look.edge ? look.edge : "";
+          style.backfaceVisibility = look.flip && p < 1 ? "hidden" : "";
           style.opacity = String(look.opacity);
           s.inner.style.transform = `translateY(${-offset}px)`;
           setItems(s, p, offset);
@@ -256,6 +319,7 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
               const e = ease(p);
               const fades =
                 s.effect === "zoom" ||
+                s.effect === "zoom-out" ||
                 s.effect === "fade" ||
                 s.effect === "drop";
               prev.el.style.visibility = "visible";

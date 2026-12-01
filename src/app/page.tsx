@@ -380,7 +380,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The slogan statement */}
-        <Scene effect="zoom" className="bg-white">
+        <Scene effect="zoom-in" className="bg-white">
           <section className="py-24">
             <div className="mx-auto max-w-[860px] px-8">
               <Reveal variant="zoom-far">
@@ -431,7 +431,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* How it works: one unanswered call, annotated */}
-        <Scene effect="rise" className="bg-white">
+        <Scene effect="from-bottom" className="bg-white">
           <section
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
@@ -484,7 +484,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The part your team sees */}
-        <Scene effect="drop" className="bg-slate-50" dwell={0.8} dwellAtEnd>
+        <Scene effect="flip" className="bg-slate-50" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-slate-50 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
               <div>
@@ -678,7 +678,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The deal: dark pricing band */}
-        <Scene effect="zoom" className="bg-brand-900">
+        <Scene effect="zoom-in" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal>
@@ -739,7 +739,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* FAQ */}
-        <Scene effect="rise" className="bg-white">
+        <Scene effect="from-bottom" className="bg-white">
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto max-w-[860px] px-8">
               <Reveal variant="drop">
@@ -773,7 +773,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Closing: talk to a person */}
-        <Scene effect="fade" className="bg-white" dwell={0}>
+        <Scene effect="slide-left" className="bg-white" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
               <div className="max-w-[34em]">

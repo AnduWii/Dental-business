@@ -156,7 +156,7 @@ export function WhyCatchlineScenes() {
   return (
     <>
       {/* What the product does */}
-      <Scene effect="rise" className="bg-white">
+      <Scene effect="slide-left" className="bg-white">
         <section id="product" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
@@ -199,7 +199,7 @@ export function WhyCatchlineScenes() {
       </Scene>
 
       {/* Not an AI receptionist: the second ink band (docs/15 allows two) */}
-      <Scene effect="slide" className="bg-brand-900">
+      <Scene effect="zoom-out" className="bg-brand-900">
         <section id="different" className="scroll-mt-20 bg-brand-900 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="max-w-[44em]">
@@ -257,7 +257,7 @@ export function WhyCatchlineScenes() {
       </Scene>
 
       {/* Why choose us: more patients, easier days */}
-      <Scene effect="rise" className="bg-white">
+      <Scene effect="from-top" className="bg-white">
         <section id="why" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="max-w-[44em]">
