@@ -12,8 +12,9 @@ import { useEffect, useRef } from "react";
 // the next scene starts.
 //
 // Fallbacks: the scene mode only turns on when <html> has the `scenes` class,
-// which the inline script in the layout adds only on "/" with JavaScript and
-// without prefers-reduced-motion. Everyone else gets the normal page.
+// which the inline script in the layout adds only on "/" with JavaScript,
+// without prefers-reduced-motion, and on screens at least 768px wide.
+// Everyone else (including phones) gets the normal page with scroll reveals.
 
 export type SceneEffect = "rise" | "slide" | "zoom" | "drop" | "fade";
 

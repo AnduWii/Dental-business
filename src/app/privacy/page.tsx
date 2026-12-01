@@ -212,7 +212,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated={UPDATED}
-      intro="Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep it in Canada, and we never sell it. Here is exactly what we handle and the choices you have."
+      intro="Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep our database in Canada, and we never sell it. Here is exactly what we handle and the choices you have."
       sections={sections}
     />
   );

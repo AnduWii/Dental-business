@@ -95,13 +95,14 @@ export function AuthForm({
 
   return (
     <div className="w-full max-w-[400px]">
-      <div className="flex flex-col items-center gap-3">
-        <Link href="/" aria-label="Catchline home">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Catchline" className="h-16 w-auto" />
-        </Link>
-        <p className="text-sm text-slate-500">
-          {mode === "signin" ? "Sign in to your clinic dashboard" : "Create your clinic account"}
+      <div>
+        <h1 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900">
+          {mode === "signin" ? "Sign in to your clinic" : "Create your clinic account"}
+        </h1>
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+          {mode === "signin"
+            ? "Your missed-call log, shared inbox and settings."
+            : "Start with the free 14-day pilot. We set up your number and test it on your real line with you."}
         </p>
       </div>
 

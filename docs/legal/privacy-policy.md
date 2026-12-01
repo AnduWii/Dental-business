@@ -4,7 +4,7 @@
 > Operated by Catchline Services Inc. Last updated June 21, 2026.
 > This document describes the product's actual data practices. Counsel review is still pending.
 
-Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep it in Canada, and we never sell it. Here is exactly what we handle and the choices you have.
+Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep our database in Canada, and we never sell it. Here is exactly what we handle and the choices you have.
 
 ## Who we are and what this covers
 Catchline provides missed-call recovery for dental clinics. When a call to a clinic goes unanswered, we text the caller back from the clinic's dedicated Catchline number, run a short automated intake to learn who they are and what they need, log the conversation, and alert the clinic's front desk.

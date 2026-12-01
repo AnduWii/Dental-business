@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
+import { WhyCatchlineScenes } from "@/components/landing/WhyCatchline";
 import {
   ChatPlayback,
   type ChatMessage,
@@ -589,6 +590,9 @@ export default function LandingPage() {
           </section>
         </Scene>
 
+        {/* Landing v2: the product, why it differs, why clinics choose it */}
+        <WhyCatchlineScenes />
+
         {/* Get to know Catchline: sliding cards, each opens its detail */}
         <Scene effect="slide" className="bg-white">
           <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
@@ -640,9 +644,9 @@ export default function LandingPage() {
                       id: "privacy",
                       eyebrow: "Privacy and safeguards",
                       title: "Built for patient information from the start",
-                      big: "Hosted in Montreal",
+                      big: "Database in Montreal",
                       teaser:
-                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training.",
+                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training. Texts and replies run through Twilio and OpenAI.",
                       tone: "accent",
                       detail: <PrivacyDetail />,
                     },
