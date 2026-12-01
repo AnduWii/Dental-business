@@ -392,12 +392,30 @@ export default function LandingPage() {
                   aspect="aspect-[3/2]"
                 />
               </Reveal>
-              <Reveal variant="zoom-far" delay={120}>
-                <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
-                  &ldquo;A catch line for patients that slip through the
-                  cracks&rdquo;
-                </h2>
-              </Reveal>
+              <div>
+                <Reveal variant="zoom-far" delay={120}>
+                  <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
+                    &ldquo;A catch line for patients that slip through the
+                    cracks&rdquo;
+                  </h2>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-6" delay={200}>
+                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
+                    Every clinic has patients who never make it in. They
+                    called once, at lunch or just after closing, reached
+                    voicemail, and booked somewhere else. Nobody at the desk
+                    ever knew they tried.
+                  </p>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-4" delay={260}>
+                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
+                    {BRAND.name} is the line that catches them. When a call
+                    goes unanswered, the caller gets a text from your clinic
+                    within seconds, and your front desk gets their name and
+                    what they need while they are still deciding where to go.
+                  </p>
+                </Reveal>
+              </div>
             </div>
           </section>
         </Scene>

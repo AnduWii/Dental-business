@@ -90,6 +90,86 @@ const CONTRAST: Array<{ topic: string; them: string; us: string }> = [
   },
 ];
 
+// Checkmark version of the comparison (Sir, 2026-12-01: "make it easy for
+// people to tell it's not the same"). "varies" is used wherever the category
+// is mixed, so we never claim every AI receptionist lacks something.
+type Mark = "yes" | "no" | "varies";
+const CHECKS: Array<{ label: string; them: Mark; us: Mark }> = [
+  { label: "No AI voice on your phone line", them: "no", us: "yes" },
+  { label: "Only steps in on calls your team could not take", them: "no", us: "yes" },
+  { label: "Patients reply by text, in their own time", them: "varies", us: "yes" },
+  { label: "A person takes over as soon as the patient asks", them: "varies", us: "yes" },
+  { label: "Your staff book every appointment", them: "no", us: "yes" },
+  { label: "Keeps your number and your phone system", them: "varies", us: "yes" },
+  { label: "No scripts or call flows to build and maintain", them: "no", us: "yes" },
+];
+
+function MarkIcon({ mark }: { mark: Mark }) {
+  if (mark === "yes") {
+    return (
+      <span className="inline-flex items-center gap-2 text-emerald-300">
+        <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+          <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <span className="sr-only">Yes</span>
+      </span>
+    );
+  }
+  if (mark === "no") {
+    return (
+      <span className="inline-flex items-center gap-2 text-slate-500">
+        <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+          <path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+        <span className="sr-only">No</span>
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-2 text-[12px] font-medium text-amber-300">
+      <svg viewBox="0 0 20 20" className="h-5 w-5" aria-hidden="true">
+        <path d="M5.5 10h9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      </svg>
+      Varies
+    </span>
+  );
+}
+
+function CheckTable() {
+  return (
+    <table className="w-full border-collapse text-left">
+      <thead>
+        <tr className="border-b border-white/15 text-[12px] font-medium">
+          <th scope="col" className="py-4 pr-4 font-medium text-slate-400">
+            <span className="sr-only">Feature</span>
+          </th>
+          <th scope="col" className="w-[6.5rem] py-4 pr-3 font-medium text-slate-400 sm:w-[13rem] sm:pr-4">
+            Typical AI voice receptionist
+          </th>
+          <th scope="col" className="w-[5rem] py-4 font-medium text-white sm:w-[10rem]">
+            {BRAND.name}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {CHECKS.map((row) => (
+          <tr key={row.label} className="border-b border-white/15">
+            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white">
+              {row.label}
+            </th>
+            <td className="py-4 pr-4">
+              <MarkIcon mark={row.them} />
+            </td>
+            <td className="py-4">
+              <MarkIcon mark={row.us} />
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 const MORE_PATIENTS: Array<{ title: string; body: string }> = [
   {
     title: "Reach callers before they move on",
@@ -230,7 +310,12 @@ export function WhyCatchlineScenes() {
               </Reveal>
             </div>
 
-            <div className="mt-14">
+            <Reveal variant="tilt-up" className="mt-12 max-w-[52rem]" delay={180}>
+              <CheckTable />
+            </Reveal>
+
+            <div className="mt-16">
+              <p className="mb-2 text-[12px] font-medium text-slate-400">In more detail</p>
               <div className="hidden grid-cols-[10rem_1fr_1fr] gap-8 border-b border-white/15 pb-4 text-[12px] font-medium md:grid">
                 <span />
                 <span className="text-slate-400">A typical AI voice receptionist</span>
@@ -259,7 +344,7 @@ export function WhyCatchlineScenes() {
                 </Reveal>
               ))}
               <p className="mt-6 text-[13px] text-slate-500">
-                Describes the category in general, not any one product. Features vary by vendor.
+                Describes the category in general, not any one product. Features vary by vendor, which is what &ldquo;Varies&rdquo; means above.
               </p>
             </div>
           </div>
