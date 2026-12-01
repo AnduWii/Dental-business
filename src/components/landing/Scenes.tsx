@@ -5,8 +5,10 @@ import { useEffect, useRef } from "react";
 // Scroll-driven "scenes" for the landing page (requested by the team on
 // 2026-11-30). Each section is a full-screen scene. The page keeps native
 // scrolling, but the scroll position no longer moves the page: it drives a
-// timeline. Between two scenes the next one comes in (slide, rise, zoom or
-// fade) while the old one recedes, and the text inside comes in piece by
+// timeline. Between two scenes the next one swings in from the side in 3D
+// ("slide" from the right, "slide-left" from the left; the page alternates
+// them since 2026-12-01, and rise, zoom, drop and fade remain available)
+// while the old one recedes, and the text inside comes in piece by
 // piece, all tied to how far you have scrolled. Scrolling up plays it all
 // backwards. A scene taller than the screen scrolls its own content before
 // the next scene starts.
@@ -16,7 +18,7 @@ import { useEffect, useRef } from "react";
 // without prefers-reduced-motion, and on screens at least 768px wide.
 // Everyone else (including phones) gets the normal page with scroll reveals.
 
-export type SceneEffect = "rise" | "slide" | "zoom" | "drop" | "fade";
+export type SceneEffect = "rise" | "slide" | "slide-left" | "zoom" | "drop" | "fade";
 
 /** One full-screen scene. `dwell` adds scroll room (in screen heights) where
  *  the scene stays put, used to play the chat demo or the inbox arrival.
@@ -110,6 +112,11 @@ function enterStyle(effect: SceneEffect, p: number, vh: number) {
     case "slide":
       return {
         transform: `perspective(1600px) translateX(${r * 100}vw) rotateY(${r * -20}deg)`,
+        opacity: 1,
+      };
+    case "slide-left":
+      return {
+        transform: `perspective(1600px) translateX(${r * -100}vw) rotateY(${r * 20}deg)`,
         opacity: 1,
       };
     case "zoom":
@@ -247,6 +254,14 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           const look = enterStyle(s.effect, p, vh);
           style.visibility = "visible";
           style.transform = p >= 1 ? "none" : look.transform;
+          // A hairline on the leading edge while a scene swings in, so a
+          // white scene sliding over a white scene still reads as a panel.
+          style.boxShadow =
+            p < 1 && s.effect === "slide"
+              ? "-1px 0 0 rgb(203 213 225)"
+              : p < 1 && s.effect === "slide-left"
+                ? "1px 0 0 rgb(203 213 225)"
+                : "";
           style.opacity = String(look.opacity);
           s.inner.style.transform = `translateY(${-offset}px)`;
           setItems(s, p, offset);
