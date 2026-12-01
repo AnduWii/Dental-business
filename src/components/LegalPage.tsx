@@ -1,12 +1,5 @@
-import Link from "next/link";
-import { BRAND } from "@/lib/constants";
-
-function LogoMark() {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img src="/icon.png" alt="" className="h-8 w-auto" />
-  );
-}
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 // ---------------------------------------------------------------------------
 // A small, data-driven renderer for legal/policy pages (privacy, DPA).
@@ -42,13 +35,13 @@ function Block({ block }: { block: LegalBlock }) {
       );
     case "note":
       return (
-        <p className="mt-4 rounded-xl border border-brand-100 bg-brand-50 px-4 py-3 text-[14px] leading-relaxed text-brand-900">
+        <p className="mt-4 rounded-md border border-brand-100 bg-brand-50 px-4 py-3 text-[14px] leading-relaxed text-brand-900">
           {block.text}
         </p>
       );
     case "table":
       return (
-        <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+        <div className="mt-4 overflow-x-auto rounded-md border border-slate-200">
           <table className="w-full border-collapse text-left text-[14px]">
             <thead>
               <tr className="bg-slate-50 text-brand-900">
@@ -102,33 +95,20 @@ export function LegalPage({
 }) {
   return (
     <main className="min-h-screen bg-white">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1080px] items-center justify-between px-8 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
-            <LogoMark />
-            <span className="text-lg font-bold tracking-tight text-brand-900">
-              {BRAND.name}
-              <span className="align-top text-[0.6em] font-normal text-slate-400">™</span>
-            </span>
-          </Link>
-          <Link href="/" className="text-sm font-medium text-slate-600 hover:text-slate-900">
-            ← Back to home
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
-      <article className="mx-auto max-w-[760px] px-8 py-14">
-        <h1 className="font-display text-[34px] font-semibold leading-tight tracking-tight text-brand-900">
+      <article className="mx-auto max-w-[760px] px-6 py-16 sm:px-8">
+        <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
           {title}
         </h1>
-        <p className="mt-2 text-[13px] text-slate-400">Last updated {updated}</p>
+        <p className="mt-3 font-mono text-[12px] text-slate-400">Last updated {updated}</p>
         {intro ? (
           <p className="mt-6 text-[16px] leading-relaxed text-slate-700">{intro}</p>
         ) : null}
 
         {sections.map((section, i) => (
           <section key={i} className="mt-10">
-            <h2 className="text-xl font-bold tracking-tight text-brand-900">{section.heading}</h2>
+            <h2 className="font-display text-[22px] leading-snug tracking-[-0.005em] text-brand-900">{section.heading}</h2>
             {section.blocks.map((block, j) => (
               <Block key={j} block={block} />
             ))}
@@ -136,23 +116,7 @@ export function LegalPage({
         ))}
       </article>
 
-      <footer className="border-t border-slate-200 py-7">
-        <div className="mx-auto flex max-w-[1080px] flex-wrap items-center justify-center gap-x-4 gap-y-2 px-8 text-[13px] text-slate-400">
-          <span>
-            © {new Date().getFullYear()} {BRAND.name}
-          </span>
-          <span className="h-[3px] w-[3px] rounded-full bg-slate-300" />
-          <Link href="/terms" className="hover:text-slate-600">
-            Terms
-          </Link>
-          <Link href="/privacy" className="hover:text-slate-600">
-            Privacy
-          </Link>
-          <Link href="/dpa" className="hover:text-slate-600">
-            Data Processing Agreement
-          </Link>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

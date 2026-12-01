@@ -640,9 +640,9 @@ export default function LandingPage() {
                       id: "privacy",
                       eyebrow: "Privacy and safeguards",
                       title: "Built for patient information from the start",
-                      big: "Hosted in Montreal",
+                      big: "Database in Montreal",
                       teaser:
-                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training.",
+                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training. Texts and replies run through Twilio and OpenAI.",
                       tone: "accent",
                       detail: <PrivacyDetail />,
                     },
