@@ -315,6 +315,18 @@ html.scenes [data-site-header] {
 html.scenes [data-stage] {
   position: relative;
 }
+/* Dark backdrop behind the scenes: as one scene recedes it dims toward ink
+   and shrinks, so the next one coming in reads clearly as a separate card. */
+html.scenes [data-stage][data-moving]::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--hdr);
+  bottom: 0;
+  background: #1f2d3d;
+  z-index: 0;
+}
 html.scenes [data-scene] {
   position: fixed;
   left: 0;
