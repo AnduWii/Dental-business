@@ -1,6 +1,6 @@
 # Catchline, missed-call recovery for dental clinics
 
-> Every missed call, recovered.
+> Every missed call, followed up.
 
 When a dental clinic misses a call, **Catchline** instantly texts the caller back, holds a short SMS
 conversation to capture their **name, reason, urgency, and booking intent**, logs everything, and

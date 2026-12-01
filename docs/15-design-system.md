@@ -80,3 +80,23 @@ Every UI change must obey these. When a quick fix conflicts with the system, the
 - Fonts load in `src/app/layout.tsx`; `font-display` is mapped in `tailwind.config.ts`.
 - Brand palette lives in `tailwind.config.ts` (`colors.brand`).
 - Reference implementation: the landing page, `src/app/page.tsx`.
+
+## Exceptions requested by the team (2026-11-30, PR #29, pending owner review)
+- **3D scroll entrances** on the landing page only: `Reveal` takes a `variant` (`swing-right`,
+  `swing-left`, `tilt-up`, `zoom-far`, `drop`). One-time, eased, and fully disabled under
+  `prefers-reduced-motion`; hidden states stay keyed on `html.js`.
+- **"Get to know Catchline" card row** (`src/components/landing/ExploreCarousel.tsx`): sliding
+  cards that open into detail panels, in place of the long detail sections.
+- If the owner rejects either, revert those commits rather than weakening the rest of this file.
+
+### Scroll-driven scenes (2026-11-30, PR #29, pending owner review)
+
+The team asked for the landing page to stop scrolling like a normal page.
+`src/components/landing/Scenes.tsx` turns each section into a full-screen
+scene: scroll position drives a timeline where the next scene slides, rises,
+zooms or fades in over the last one, and the text inside comes in piece by
+piece. Scrolling up runs it backwards. The hero chat demo and the inbox
+arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
+in-page links and keyboard focus are mapped onto the timeline, and the mode
+is off without JavaScript or with prefers-reduced-motion. This goes past the
+"no scroll-jacking / no parallax" spirit of this document on purpose.

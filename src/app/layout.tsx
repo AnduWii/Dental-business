@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/constants";
 import { env } from "@/lib/env";
 
 const description =
-  "Catchline texts back dental patients the instant a call is missed, captures the lead, and pages your front desk.";
+  "Catchline is a text message assistant for dental clinics: it texts back patients the instant a call is missed, captures the lead, and pages your front desk.";
 
 // A malformed NEXT_PUBLIC_APP_URL (e.g. missing https://) must never break the
 // build; without a base, Next just skips absolute OG URLs.
@@ -34,9 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* Marks JS as available before first paint so scroll-reveal styles
             (which hide content until it enters the viewport) never apply for
-            no-JS visitors. See globals.css. */}
+            no-JS visitors. See globals.css. On the landing page it also turns
+            on the scroll-driven scenes, unless the visitor prefers reduced
+            motion (src/components/landing/Scenes.tsx). */}
         <script
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          dangerouslySetInnerHTML={{ __html:
+              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('scenes')" }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
