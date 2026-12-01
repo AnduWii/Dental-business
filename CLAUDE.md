@@ -131,10 +131,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
 - **First pilot in progress: Emerald Park Dental** (owner's relative, free 14-day pilot). Clinic
   configured, internal tests passed; blocked only on conditional forwarding on their Rogers
   business landline (see "Immediate next steps").
-- **AI disclosure + reply HUMAN (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
-  `ai_enabled`, the first text-back gets "This is an automated assistant. Reply HUMAN anytime to
-  reach our team." appended in code (`src/lib/disclosure.ts`, skipped if the clinic's own message
-  already says "automated"). A patient replying HUMAN flips the thread to human mode, gets a
+- **AI disclosure + ask for a person (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
+  `ai_enabled`, the first text-back gets "This is an automated assistant." appended in code (the
+  "Reply HUMAN" line was removed from the text at the owner's request on 2026-12-01; the handoff
+  still works when a patient writes HUMAN or asks in plain words, e.g. "can I talk to a person") (`src/lib/disclosure.ts`, skipped if the clinic's own message
+  already says "automated"). A patient asking for a person flips the thread to human mode, gets a
   confirmation, and the front desk is paged. The intake prompt no longer tells the AI to sound
   "human" and forbids claiming to be a person.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
@@ -162,7 +163,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 54 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 60 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -232,7 +233,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 54 unit tests (Vitest)
+npm run test       # 60 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

@@ -73,7 +73,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if a patient wants to talk to a person?",
-    a: "Every first text tells them they can reply HUMAN at any time. When they do, the automated replies stop, the patient is told your team will follow up, and your front desk is paged. Staff can also take over any conversation from the inbox.",
+    a: "They just say so. A patient who writes HUMAN, or asks in plain words to talk to someone, is handed to your team: the automated replies stop, the patient is told your team will follow up, and your front desk is paged. Staff can also take over any conversation from the inbox.",
   },
   {
     q: "Can we change what the text says?",
@@ -96,7 +96,7 @@ const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
   {
     label: "The text",
     title: "The caller gets a text from your clinic",
-    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant. They can reply HUMAN at any point to reach your team.",
+    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant. If they ask for a person at any point, your team is paged.",
   },
   {
     label: "The intake",
@@ -135,7 +135,7 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
   },
   {
     label: "Disclosure",
-    body: "The first text always says it is an automated assistant, and patients can reach a person by replying HUMAN.",
+    body: "The first text always says it is an automated assistant, and a patient who asks for a person is handed to your team.",
   },
   {
     label: "Model training",
@@ -280,8 +280,7 @@ export default function LandingPage() {
                 delay={1000}
               >
                 Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call.
-                How can we help? This is an automated assistant. Reply HUMAN
-                anytime to reach our team.
+                How can we help? This is an automated assistant.
                 <div className="mt-1 text-[11px] font-medium text-white/75">
                   Instant text-back
                 </div>
