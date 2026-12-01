@@ -156,7 +156,10 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       const hdr = header ? header.offsetHeight : 0;
       root.style.setProperty("--hdr", `${hdr}px`);
       view = vh - hdr;
-      const T = 0.9 * vh;
+      // Scroll distance for one scene-to-scene transition. Doubled from 0.9
+      // to 1.8 screen heights on 2026-12-01 (Sir: slower transitions that
+      // take more scroll).
+      const T = 1.8 * vh;
       let y = 0;
       const els = Array.from(
         stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
