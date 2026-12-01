@@ -1,5 +1,7 @@
 # 18 · Clinic onboarding playbook (run this when you land a client)
 
+> Field version for the whole team (visits, setup, common responses): [`docs/19`](19-clinic-field-playbook.md).
+
 The exact sequence from "a dentist said yes" to "their missed calls are being recovered." Steps
 are in order; do not skip the internal test (step 5) before touching their real line. Time
 budget: about 30 minutes of your work, plus a 15-minute call with their front desk.
@@ -27,8 +29,8 @@ budget: about 30 minutes of your work, plus a 15-minute call with their front de
 On the new number's configuration page, set the same two webhooks every clinic uses:
 - Voice, "A call comes in": Webhook, **HTTP POST**, `<app-url>/api/twilio/voice`
 - Messaging, "A message comes in": Webhook, **HTTP POST**, `<app-url>/api/twilio/sms`
-`<app-url>` is the production URL (today `https://dental-business-dusky.vercel.app`, later the
-real domain). All numbers share the same URLs; the app routes by which number was contacted.
+`<app-url>` is the production URL, `https://www.catchlineservices.com` (the old dusky Vercel URL
+is dead). Or use `/admin`, Phone number webhooks, Re-point to set every number at once. All numbers share the same URLs; the app routes by which number was contacted.
 
 ## Step 3 · Create their clinic in the app (~3 min)
 Two ways, pick one:
