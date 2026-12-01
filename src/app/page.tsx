@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
+import { WhyCatchlineScenes } from "@/components/landing/WhyCatchline";
 import {
   ChatPlayback,
   type ChatMessage,
@@ -588,6 +589,9 @@ export default function LandingPage() {
             </div>
           </section>
         </Scene>
+
+        {/* Landing v2: the product, why it differs, why clinics choose it */}
+        <WhyCatchlineScenes />
 
         {/* Get to know Catchline: sliding cards, each opens its detail */}
         <Scene effect="slide" className="bg-white">
