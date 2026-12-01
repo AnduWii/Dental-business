@@ -152,6 +152,13 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
   per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
   "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
+- **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
+  `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
+  submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
+  `/admin`) and emailed to `BRAND.supportEmail` via Resend when `RESEND_API_KEY` is set (sender
+  `CONTACT_FROM_EMAIL`, default `onboarding@resend.dev`, which only delivers to the Resend
+  account's own email, so register Resend with team.catchlineservices@gmail.com or verify the
+  domain). The homepage's three mailto links now point to `/contact`.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -168,7 +175,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 60 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 68 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -238,7 +245,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 60 unit tests (Vitest)
+npm run test       # 68 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

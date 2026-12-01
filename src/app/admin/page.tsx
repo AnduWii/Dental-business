@@ -49,6 +49,14 @@ export default async function AdminPage() {
     })),
   );
 
+  // Website contact-form messages (saved to the audit log by /api/contact).
+  const { data: contactRows } = await admin
+    .from("audit_log")
+    .select("created_at, metadata")
+    .eq("action", "contact.submit")
+    .order("created_at", { ascending: false })
+    .limit(25);
+
   const totals = rows.reduce(
     (a, r) => ({
       clinics: a.clinics + 1,
@@ -151,6 +159,38 @@ export default async function AdminPage() {
         </div>
 
         <WebhookPanel />
+
+        <section className="mt-8 rounded-lg border border-slate-200 bg-white p-5">
+          <h2 className="text-base font-semibold text-slate-900">Website messages</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            From the contact form, newest first. Each one is also emailed to the team inbox when
+            email is set up.
+          </p>
+          {(contactRows ?? []).length === 0 ? (
+            <p className="mt-4 text-sm text-slate-400">No messages yet.</p>
+          ) : (
+            <ul className="mt-4 divide-y divide-slate-100">
+              {(contactRows ?? []).map((r, i) => {
+                const m = (r.metadata || {}) as Record<string, string | null>;
+                return (
+                  <li key={i} className="py-3 text-sm">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-medium text-slate-900">
+                        {m.name} {m.clinic ? <span className="text-slate-500">· {m.clinic}</span> : null}
+                      </span>
+                      <span className="text-xs text-slate-500">{formatDateTime(r.created_at)}</span>
+                    </div>
+                    <div className="text-xs text-slate-500">
+                      <a href={`mailto:${m.email}`} className="underline">{m.email}</a>
+                      {m.phone ? ` · ${m.phone}` : ""} · {m.topic}
+                    </div>
+                    <p className="mt-1 whitespace-pre-wrap text-slate-700">{m.message}</p>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </section>
       </div>
     </main>
   );

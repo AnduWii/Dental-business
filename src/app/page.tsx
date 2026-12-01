@@ -724,10 +724,10 @@ export default function LandingPage() {
                   Start a pilot
                 </Link>
                 <a
-                  href={`mailto:${BRAND.supportEmail}`}
+                  href="/contact"
                   className="text-[15px] font-medium text-slate-300 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
                 >
-                  Questions first? Email us
+                  Questions first? Ask us
                 </a>
               </Reveal>
             </div>
@@ -796,10 +796,10 @@ export default function LandingPage() {
                     Start a pilot
                   </Link>
                   <a
-                    href={`mailto:${BRAND.supportEmail}`}
+                    href="/contact"
                     className="rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400"
                   >
-                    Email us
+                    Ask a question
                   </a>
                 </div>
               </Reveal>
@@ -874,10 +874,10 @@ export default function LandingPage() {
                 <ul className="mt-4 space-y-2.5">
                   <li>
                     <a
-                      href={`mailto:${BRAND.supportEmail}`}
+                      href="/contact"
                       className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
                     >
-                      Email the team
+                      Contact us
                     </a>
                   </li>
                   <li>
