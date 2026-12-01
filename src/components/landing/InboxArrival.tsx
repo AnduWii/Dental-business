@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { onSceneProgress } from "./Scenes";
 
 // The inbox peek on the landing page. Each time it scrolls into view, a
 // moment later a new lead slides in at the top and the active count ticks up, the way the
@@ -20,9 +19,6 @@ export function InboxArrival({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // Scene mode: the lead arrives halfway through the scene's scroll room.
-    const off = onSceneProgress(el, (progress) => setArrived(progress >= 0.5));
-    if (off) return off;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setArrived(true);
       return;

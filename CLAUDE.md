@@ -147,6 +147,14 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   clinic number points; Re-point sets all of them to the current `NEXT_PUBLIC_APP_URL` in one
   click (refuses non-https/localhost, audit-logged). After any domain change: update the env var,
   redeploy, then re-point.
+- **Landing page de-AI pass (2026-12-01, owner request):** a teammate's session added scroll-driven
+  full-screen scenes, 3D reveal variants, a sliding card carousel, a console-style hero with
+  second-precision timestamps and a "captured for your front desk" ledger, and a mono trust strip.
+  All removed: plain sections with the standard Reveal fade, the owner-approved static demo card,
+  the carousel content shown as plain sections (comparison table, patient-information list, pilot
+  timeline; the "who it's for" and "your phone line" panels were cut as repeats of the hero and
+  FAQ), and **every uppercase letter-spaced mono label converted to sentence-case Public Sans**
+  (the owner calls those labels AI-looking). Do not reintroduce any of these.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and

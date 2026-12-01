@@ -100,3 +100,12 @@ arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
 in-page links and keyboard focus are mapped onto the timeline, and the mode
 is off without JavaScript or with prefers-reduced-motion. This goes past the
 "no scroll-jacking / no parallax" spirit of this document on purpose.
+
+## 2026-12-01 update (owner decision, overrides anything above)
+- **No uppercase letter-spaced mono labels anywhere.** Eyebrows, captions, table headers and
+  footer headings are sentence-case Public Sans (13px, medium). Fragment Mono is allowed only for
+  genuinely tabular data (counts, phone numbers in tables).
+- **No scroll-driven scenes, 3D entrances, carousels or card rows.** Scroll motion is the plain
+  Reveal fade and rise only.
+- **The hero demo is the static chat card** (no console header, no per-second timestamps, no lead
+  ledger under it).
