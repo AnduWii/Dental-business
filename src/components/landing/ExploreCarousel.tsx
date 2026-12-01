@@ -166,25 +166,25 @@ export function ExploreCarousel({ cards }: { cards: ExploreCard[] }) {
               key={card.id}
               data-explore-card
               style={{ transitionDelay: `${Math.min(i * 90, 360)}ms` }}
-              className={`explore-card relative flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col rounded-lg border p-7 sm:h-[480px] ${t.card}`}
+              className={`explore-card relative flex h-[440px] w-[82vw] max-w-[340px] shrink-0 snap-start flex-col rounded-lg border p-7 sm:h-[480px] lg:h-[540px] lg:w-[420px] lg:max-w-none lg:p-10 xl:h-[580px] xl:w-[460px] ${t.card}`}
             >
               <p
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] ${t.eyebrow}`}
+                className={`font-mono text-[11px] uppercase tracking-[0.16em] lg:text-[12px] ${t.eyebrow}`}
               >
                 {card.eyebrow}
               </p>
               <h3
-                className={`mt-4 font-display text-[26px] leading-[1.12] tracking-[-0.01em] ${t.big}`}
+                className={`mt-4 font-display text-[26px] leading-[1.12] lg:text-[32px] tracking-[-0.01em] ${t.big}`}
               >
                 {card.title}
               </h3>
               <p
-                className={`mt-auto font-display text-[44px] leading-[1.02] tracking-[-0.015em] ${t.big}`}
+                className={`mt-auto font-display text-[44px] leading-[1.02] lg:text-[60px] tracking-[-0.015em] ${t.big}`}
               >
                 {card.big}
               </p>
               <p
-                className={`mt-4 pr-10 text-[14.5px] leading-relaxed ${t.text}`}
+                className={`mt-4 pr-10 text-[14.5px] leading-relaxed lg:pr-12 lg:text-[16.5px] ${t.text}`}
               >
                 {card.teaser}
               </p>
@@ -193,7 +193,7 @@ export function ExploreCarousel({ cards }: { cards: ExploreCard[] }) {
                 onClick={() => open(card.id)}
                 aria-haspopup="dialog"
                 aria-label={`More about ${card.eyebrow.toLowerCase()}`}
-                className={`absolute bottom-6 right-6 flex h-9 w-9 items-center justify-center rounded-full border transition-colors duration-150 ${t.btn}`}
+                className={`absolute bottom-6 right-6 flex h-9 w-9 lg:bottom-8 lg:right-8 lg:h-11 lg:w-11 items-center justify-center rounded-full border transition-colors duration-150 ${t.btn}`}
               >
                 <PlusIcon />
               </button>
@@ -257,7 +257,7 @@ export function ExploreCarousel({ cards }: { cards: ExploreCard[] }) {
             dialogs.current[card.id] = el;
           }}
           aria-labelledby={`explore-${card.id}-title`}
-          className="explore-dialog m-auto w-[min(920px,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-lg border border-slate-200 bg-white p-0 text-left shadow-sm backdrop:bg-slate-950/60"
+          className="explore-dialog m-auto w-[min(1080px,calc(100vw-2rem))] max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-lg border border-slate-200 bg-white p-0 text-left shadow-sm backdrop:bg-slate-950/60"
           onClick={(e) => {
             // A click on the backdrop (the dialog element itself) closes it.
             if (e.target === e.currentTarget) close(card.id);

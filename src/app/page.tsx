@@ -255,7 +255,7 @@ export default function LandingPage() {
     <main className="min-h-screen overflow-x-clip bg-white">
       {/* Header */}
       <header className="sticky top-0 z-20 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1080px] items-center justify-between px-8 py-4">
+        <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] items-center justify-between px-8 py-4">
           <Link href="/" className="flex items-center gap-2.5">
             <LogoMark />
             <span className="text-lg font-bold tracking-tight text-brand-900">
@@ -295,7 +295,7 @@ export default function LandingPage() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto grid max-w-[1080px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
+      <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
         <div>
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
@@ -399,7 +399,7 @@ export default function LandingPage() {
 
       {/* The lunch-hour test: the problem, proven by the reader */}
       <section className="border-t border-slate-200 py-24">
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
+        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
           <div>
             <Reveal variant="swing-right">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
@@ -437,7 +437,7 @@ export default function LandingPage() {
         id="how-it-works"
         className="scroll-mt-20 border-t border-slate-200 py-24"
       >
-        <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
+        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Reveal>
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
@@ -484,7 +484,7 @@ export default function LandingPage() {
 
       {/* The part your team sees */}
       <section className="border-y border-slate-200 bg-slate-50 py-24">
-        <div className="mx-auto grid max-w-[1080px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
           <div>
             <Reveal variant="zoom-far">
               <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
@@ -583,7 +583,7 @@ export default function LandingPage() {
 
       {/* Get to know Catchline: sliding cards, each opens its detail */}
       <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
-        <div className="mx-auto max-w-[1080px] px-8">
+        <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Reveal>
@@ -665,7 +665,7 @@ export default function LandingPage() {
 
       {/* The deal: dark pricing band */}
       <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
-        <div className="mx-auto max-w-[1080px] px-8">
+        <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
           <Reveal>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-slate-400">
               See it on your own line first
@@ -756,7 +756,7 @@ export default function LandingPage() {
 
       {/* Closing: talk to a person */}
       <section className="border-t border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto flex max-w-[1080px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
+        <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
           <div className="max-w-[34em]">
             <Reveal variant="zoom-far">
               <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-brand-900 sm:text-[34px]">
@@ -791,7 +791,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="border-t border-slate-200 py-14">
-        <div className="mx-auto grid max-w-[1080px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2.5">
               <LogoMark className="h-7 w-auto" />
@@ -875,7 +875,7 @@ export default function LandingPage() {
             </ul>
           </div>
         </div>
-        <div className="mx-auto mt-12 max-w-[1080px] px-8">
+        <div className="mx-auto mt-12 max-w-[1080px] xl:max-w-[1240px] px-8">
           <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-400">
             © {new Date().getFullYear()} {BRAND.name}. Database hosted in
             Canada.

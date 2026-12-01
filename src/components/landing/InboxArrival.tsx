@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The inbox peek on the landing page. A moment after it scrolls into view, a
-// new lead slides in at the top and the active count ticks up, the way the
+// The inbox peek on the landing page. Each time it scrolls into view, a
+// moment later a new lead slides in at the top and the active count ticks up, the way the
 // real dashboard updates live. Without JavaScript, or under
 // prefers-reduced-motion, the finished state is shown from the start.
 export function InboxArrival({
@@ -23,19 +23,34 @@ export function InboxArrival({
       setArrived(true);
       return;
     }
+    // Replays each time the inbox scrolls back into view, either direction;
+    // it resets only once fully off screen (200px margin).
     let timer: number | undefined;
-    const io = new IntersectionObserver(
+    let armed = true;
+    const show = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
+        if (armed && entries.some((e) => e.isIntersecting)) {
+          armed = false;
           timer = window.setTimeout(() => setArrived(true), 1400);
         }
       },
       { threshold: 0.4 },
     );
-    io.observe(el);
+    const hide = new IntersectionObserver(
+      (entries) => {
+        if (!armed && entries.every((e) => !e.isIntersecting)) {
+          armed = true;
+          if (timer) window.clearTimeout(timer);
+          setArrived(false);
+        }
+      },
+      { threshold: 0, rootMargin: "200px 0px" },
+    );
+    show.observe(el);
+    hide.observe(el);
     return () => {
-      io.disconnect();
+      show.disconnect();
+      hide.disconnect();
       if (timer) window.clearTimeout(timer);
     };
   }, []);

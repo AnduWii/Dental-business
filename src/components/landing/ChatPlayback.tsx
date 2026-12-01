@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-// The hero demo, drawn as a live console: the conversation plays once when it
+// The hero demo, drawn as a live console: the conversation plays each time it
 // scrolls into view (typing dots, then each text with its timestamp and
 // delivery state), and the lead fields the front desk receives fill in as the
 // caller answers. Every bubble keeps its space from the start, so nothing
@@ -108,20 +108,37 @@ export function ChatPlayback({
       setDone(true);
       return;
     }
-    const io = new IntersectionObserver(
+    // Replays every time the console scrolls back into view, either
+    // direction. It resets only once fully off screen (200px margin).
+    let armed = true;
+    const show = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          io.disconnect();
+        if (armed && entries.some((e) => e.isIntersecting)) {
+          armed = false;
           play();
         }
       },
       { threshold: 0.35 },
     );
-    io.observe(el);
-    const pending = timers.current;
+    const hide = new IntersectionObserver(
+      (entries) => {
+        if (!armed && entries.every((e) => !e.isIntersecting)) {
+          armed = true;
+          timers.current.forEach(window.clearTimeout);
+          timers.current = [];
+          setShown(-1);
+          setTyping(null);
+          setDone(false);
+        }
+      },
+      { threshold: 0, rootMargin: "200px 0px" },
+    );
+    show.observe(el);
+    hide.observe(el);
     return () => {
-      io.disconnect();
-      pending.forEach(window.clearTimeout);
+      show.disconnect();
+      hide.disconnect();
+      timers.current.forEach(window.clearTimeout);
     };
   }, [count, play]);
 

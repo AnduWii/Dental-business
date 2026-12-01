@@ -260,6 +260,11 @@ body {
   padding-right: var(--bleed);
   scroll-padding-inline: 0;
 }
+@media (min-width: 1280px) {
+  .explore-bleed {
+    --bleed: max(2rem, calc((100vw - 1240px) / 2 + 2rem));
+  }
+}
 @keyframes dialog-in {
   from {
     opacity: 0;
