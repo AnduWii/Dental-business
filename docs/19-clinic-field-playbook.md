@@ -109,8 +109,8 @@ They sign up at `https://www.catchlineservices.com/signup`, or we do it for them
 In their settings:
 - **Catchline phone number** = the new number as `+1XXXXXXXXXX` (exact; one clinic per number).
 - **Front-desk mobile** and **notification email** from Step 1.
-- **First text-back message**: check the clinic name reads right. The "automated assistant,
-  reply HUMAN" line is added automatically.
+- **First text-back message**: check the clinic name reads right. The "This is an automated
+  assistant." line is added automatically.
 - **Autopilot on.** Save.
 
 ### Step 5 · Check the wiring (30 seconds)
@@ -121,7 +121,7 @@ From your own phone:
 1. **Text** the new number with a fake problem. Expect: automated replies, the alert on their
    front-desk mobile (warn them first), the conversation in their dashboard.
 2. **Call** the new number. Expect: the greeting, then the text-back.
-3. **Reply HUMAN.** Expect: "Got it. Someone from [clinic] will text or call you back," and
+3. **Reply "can I talk to a person?"** Expect: "Got it. Someone from [clinic] will text or call you back," and
    an alert to the front desk.
 Do not go on until all three work.
 
@@ -170,7 +170,7 @@ Ring time: about **4 rings (20 seconds)** wherever the system asks.
 Show: the Inbox, what an alert text looks like, Take over and hand back, Missed calls, and
 Settings. Say plainly: the assistant only asks name, reason, urgency and whether they want to
 book. It never gives advice, quotes prices or books. Emergencies are told to call 911 and the
-desk is alerted at once. Patients can reply HUMAN anytime.
+desk is alerted at once. Patients can ask for a person anytime.
 
 ### Step 10 · Run the pilot
 - Day 2: is everything landing? Day 7: show them how many callers were caught.
@@ -199,7 +199,7 @@ desk is alerted at once. Patients can reply HUMAN anytime.
 | "I already have a receptionist." | "This isn't replacing her. It only catches the calls nobody can physically answer, at lunch, when she's on another line, after hours." |
 | "I've never heard of you." | "That's fair. You keep your number, your staff and your workflow. If it doesn't help, we turn it off and you owe nothing." |
 | "I don't want another contract." | "There isn't one. It's month to month, and the first 14 days are free." |
-| "Is AI talking to my patients?" | "Only to ask four questions: name, reason, urgency and whether they want to book. It says it's automated, it never gives advice or books, and patients can reply HUMAN anytime." |
+| "Is AI talking to my patients?" | "Only to ask four questions: name, reason, urgency and whether they want to book. It says it's automated, it never gives advice or books, and patients can ask for a person anytime." |
 | "What about privacy?" | "Patient data is stored in Canada, in Montreal. Our Privacy Policy and Data Processing Agreement are on the site, and it's built to follow the RCDSO's AI guidance." |
 | "What if it says something wrong?" | "It's designed to say very little. Emergencies are told to call 911 and your desk is alerted immediately. If the AI is down, a simple script asks the same questions." |
 | "What about my voicemail?" | "Unanswered calls go to Catchline instead of voicemail, so callers get a text instead of a beep. It's one setting, and we can switch it back any time." |

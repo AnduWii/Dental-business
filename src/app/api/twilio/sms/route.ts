@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
     return xml(EMPTY_TWIML);
   }
 
-  // --- patient asked for a person ("reply HUMAN"): stop the AI, confirm,
+  // --- patient asked for a person ("can I talk to someone?"): stop the AI, confirm,
   //     and page the front desk. RCDSO AI guidance, recommendation 14. ---
   if (wantsHuman(body)) {
     await admin
