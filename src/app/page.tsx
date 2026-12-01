@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
+import {
+  ChatPlayback,
+  type ChatMessage,
+} from "@/components/landing/ChatPlayback";
+import { InboxArrival } from "@/components/landing/InboxArrival";
 
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
@@ -147,6 +152,31 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
   },
 ];
 
+// The hero demo. The assistant flags and pages; a named staff member offers
+// the time (demo honesty rule in CLAUDE.md).
+const DEMO_CHAT: ChatMessage[] = [
+  {
+    from: "clinic",
+    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
+    caption: "Instant text-back",
+  },
+  {
+    from: "patient",
+    text: "Hi, I cracked a molar at lunch and it really hurts. Can I be seen today?",
+  },
+  {
+    from: "clinic",
+    text: "Thanks, Maria. I've marked this urgent and paged the front desk. If they can fit you in today, what time works?",
+    caption: "Text assistant, intake only",
+  },
+  { from: "patient", text: "Anytime after 1, please." },
+  {
+    from: "staff",
+    text: "Hi Maria, it's Sana at the front desk. We can take you at 2:30 today. Want it?",
+    caption: "Your staff, taking over",
+  },
+];
+
 const NAV: Array<{ href: string; label: string }> = [
   { href: "#how-it-works", label: "How it works" },
   { href: "#security", label: "Privacy" },
@@ -209,7 +239,25 @@ export default function LandingPage() {
           <Reveal className="mt-6" delay={80}>
             <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
               Get more patients from the calls you already{" "}
-              <em className="not-italic text-brand-500">miss</em>
+              <em className="relative inline-block not-italic text-brand-500">
+                miss
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 100 14"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1.5 left-0 h-3 w-full overflow-visible text-brand-300"
+                >
+                  <path
+                    d="M3 3 Q 50 15 97 3"
+                    pathLength={1}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    className="draw-stroke"
+                  />
+                </svg>
+              </em>
             </h1>
           </Reveal>
           <Reveal className="mt-6" delay={160}>
@@ -274,69 +322,22 @@ export default function LandingPage() {
                 Emergency
               </span>
             </div>
-            <div className="flex flex-col gap-2.5 bg-[#fbfcfe] p-4">
-              <Reveal
-                className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-[13px] text-white"
-                delay={1000}
-              >
-                Hi, this is Dr. Okafor&apos;s office. Sorry we missed your call.
-                How can we help? This is an automated assistant.
-                <div className="mt-1 text-[11px] font-medium text-white/75">
-                  Instant text-back
+            <ChatPlayback
+              messages={DEMO_CHAT}
+              footer={
+                <div className="flex items-center gap-2.5 border-t border-slate-100 bg-white px-4 py-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                    <Check className="h-3.5 w-3.5" />
+                  </span>
+                  <div className="text-xs text-slate-600">
+                    <strong className="text-brand-900">
+                      Front desk paged.
+                    </strong>
+                  </div>
                 </div>
-              </Reveal>
-              <Reveal
-                className="max-w-[78%] self-start rounded-[14px_14px_14px_4px] border border-slate-100 bg-white px-3 py-2 text-[13px] text-brand-900"
-                delay={2100}
-              >
-                Hi, I cracked a molar at lunch and it really hurts. Can I be
-                seen today?
-              </Reveal>
-              <Reveal
-                className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-[13px] text-white"
-                delay={3300}
-              >
-                Thanks, Maria. I&apos;ve marked this urgent and paged the front
-                desk. If they can fit you in today, what time works?
-                <div className="mt-1 text-[11px] font-medium text-white/75">
-                  Text assistant, intake only
-                </div>
-              </Reveal>
-              <Reveal
-                className="max-w-[78%] self-start rounded-[14px_14px_14px_4px] border border-slate-100 bg-white px-3 py-2 text-[13px] text-brand-900"
-                delay={4400}
-              >
-                Anytime after 1, please.
-              </Reveal>
-              <Reveal
-                className="max-w-[78%] self-end rounded-[14px_14px_4px_14px] bg-slate-900 px-3 py-2 text-[13px] text-white"
-                delay={5400}
-              >
-                Hi Maria, it&apos;s Sana at the front desk. We can take you at
-                2:30 today. Want it?
-                <div className="mt-1 text-[11px] font-medium text-white/75">
-                  Your staff, taking over
-                </div>
-              </Reveal>
-            </div>
-            <Reveal
-              className="flex items-center gap-2.5 border-t border-slate-100 bg-white px-4 py-3"
-              delay={6300}
-            >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                <Check className="h-3.5 w-3.5" />
-              </span>
-              <div className="text-xs text-slate-600">
-                <strong className="text-brand-900">Front desk paged.</strong>
-              </div>
-            </Reveal>
+              }
+            />
           </div>
-          <Reveal
-            className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-slate-400"
-            delay={6900}
-          >
-            Example conversation
-          </Reveal>
         </Reveal>
       </section>
 
@@ -379,19 +380,21 @@ export default function LandingPage() {
           </div>
           <div className="border-t border-slate-200">
             {CALL_PATH.map((row, i) => (
-              <Reveal key={row.label} delay={Math.min(i * 80, 240)}>
-                <div className="grid gap-2 border-b border-slate-200 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6">
-                  <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
-                    {row.label}
+              <Reveal
+                key={row.label}
+                delay={Math.min(i * 80, 240)}
+                className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+              >
+                <p className="pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-600">
+                  {row.label}
+                </p>
+                <div>
+                  <h3 className="text-[17px] font-semibold text-brand-900">
+                    {row.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
+                    {row.body}
                   </p>
-                  <div>
-                    <h3 className="text-[17px] font-semibold text-brand-900">
-                      {row.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                      {row.body}
-                    </p>
-                  </div>
                 </div>
               </Reveal>
             ))}
@@ -422,16 +425,31 @@ export default function LandingPage() {
             </Reveal>
           </div>
           <Reveal delay={180}>
-            <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
-              <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
-                <span className="text-sm font-semibold text-brand-900">
-                  Inbox
-                </span>
-                <span className="font-mono text-[11px] text-slate-500">
-                  <span className="text-red-600">1</span> needs attention ·{" "}
-                  <span className="text-brand-600">2</span> active
-                </span>
-              </div>
+            <InboxArrival
+              arrival={
+                <div className="bg-brand-50/40 px-5 py-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm font-semibold text-brand-900">
+                      Priya Shah
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-brand-600">
+                      Just now
+                    </span>
+                  </div>
+                  <p className="mt-1 truncate text-[13px] text-slate-600">
+                    New patient, asking about a cleaning this month
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                      New patient
+                    </span>
+                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                      Ready to book
+                    </span>
+                  </div>
+                </div>
+              }
+            >
               <div className="divide-y divide-slate-100">
                 <div className="px-5 py-4">
                   <div className="flex items-center justify-between gap-3">
@@ -478,7 +496,7 @@ export default function LandingPage() {
               <div className="border-t border-slate-100 bg-slate-50 px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.1em] text-slate-400">
                 Example data · This is the live dashboard your clinic signs into
               </div>
-            </div>
+            </InboxArrival>
           </Reveal>
         </div>
       </section>
@@ -518,23 +536,22 @@ export default function LandingPage() {
               </p>
             </Reveal>
           </div>
-          <Reveal delay={120}>
-            <dl className="border-t border-slate-200">
-              {SAFEGUARDS.map((row) => (
-                <div
-                  key={row.label}
-                  className="grid gap-1.5 border-b border-slate-200 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
-                >
-                  <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
-                    {row.label}
-                  </dt>
-                  <dd className="text-[15px] leading-relaxed text-slate-700">
-                    {row.body}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+          <dl className="border-t border-slate-200">
+            {SAFEGUARDS.map((row, i) => (
+              <Reveal
+                key={row.label}
+                delay={Math.min(i * 60, 300)}
+                className="draw-row grid gap-1.5 py-5 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+              >
+                <dt className="pt-0.5 font-mono text-[11px] uppercase tracking-[0.14em] text-slate-500">
+                  {row.label}
+                </dt>
+                <dd className="text-[15px] leading-relaxed text-slate-700">
+                  {row.body}
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 
