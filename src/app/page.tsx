@@ -63,11 +63,11 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if a patient wants to talk to a person?",
-    a: "Your staff can take over any conversation from the inbox at any time. The moment someone replies by hand, the automated replies stop and the patient is talking to your team on the same thread.",
+    a: "If a patient asks for a person, the automated replies stop, the patient is told someone from your team will follow up, and your front desk is paged. Your staff can also take over any conversation from the inbox at any time, on the same thread.",
   },
   {
     q: "Can we change what the text says?",
-    a: "Yes. Your clinic sets its own text-back message in settings. The automated-assistant notice is added for you so patients always know who they are talking to.",
+    a: "Yes. Your clinic sets its own text-back message in settings, so the first text sounds like your office.",
   },
   {
     q: "What if the caller is on a landline?",
@@ -86,7 +86,7 @@ const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
   {
     label: "The text",
     title: "The caller gets a text from your clinic",
-    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant.",
+    body: "Within seconds the caller receives a text from your clinic, written in your clinic's own words.",
   },
   {
     label: "The intake",
@@ -124,8 +124,8 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
     body: "STOP and START replies are honoured automatically, and a patient who opts out is not texted again unless they reply START.",
   },
   {
-    label: "Disclosure",
-    body: "The first text always says it is an automated assistant, and your staff can take over any conversation at any time.",
+    label: "A real person",
+    body: "A patient who asks for a person is handed to your staff and the front desk is paged. Your team can also take over any conversation at any time.",
   },
   {
     label: "Model training",
@@ -142,7 +142,7 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
 const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
-    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
+    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help?",
     meta: "12:41:06 PM · Instant text-back · Delivered",
   },
   {
@@ -195,7 +195,7 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
   {
     label: "Who speaks for your clinic",
     cells: [
-      "An assistant that says it is automated, by text only",
+      "Your clinic's own words, by text only",
       "Nobody",
       "An outside agent",
       "AI, by voice",
