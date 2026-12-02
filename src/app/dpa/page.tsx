@@ -222,7 +222,12 @@ const sections: LegalSection[] = [
       },
       {
         type: "p",
-        text: `Catchline: ${BRAND.legalEntity}. Signed by Andrew Li, Founder. Date: [ ].`,
+        // legalEntity already ends in "Inc.", so no extra period here.
+        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, CEO. Date: [ ].`,
+      },
+      {
+        type: "p",
+        text: "Cofounders: Andrew Li (CEO), Jack Deudney (CFO), Michael Huang (CPO) and Pierce Mercer (CMO).",
       },
       { type: "contact", email: BRAND.supportEmail },
     ],
