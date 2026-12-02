@@ -306,6 +306,11 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           style.visibility = "visible";
           style.transform = p >= 1 ? "none" : look.transform;
           style.boxShadow = p < 1 && look.edge ? look.edge : "";
+          // While a scene is moving it reads as a card: rounded corners over
+          // the dark backdrop (Sir, 2026-12-01: the incoming scene needs
+          // contrast with the one it covers).
+          style.borderRadius = p < 1 && j > 0 ? "14px" : "";
+          stage.toggleAttribute("data-moving", p < 1 && j > 0);
           style.backfaceVisibility = look.flip && p < 1 ? "hidden" : "";
           style.opacity = String(look.opacity);
           s.inner.style.transform = `translateY(${-offset}px)`;
@@ -324,11 +329,13 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
                 s.effect === "drop";
               prev.el.style.visibility = "visible";
               prev.el.style.transform = `scale(${1 - 0.08 * e})`;
-              prev.el.style.opacity = String(fades ? 1 - e : 1 - 0.5 * e);
+              prev.el.style.opacity = String(fades ? 1 - e : 1 - 0.6 * e);
+              prev.el.style.borderRadius = `${Math.round(14 * e)}px`;
               prev.inner.style.transform = `translateY(${-prev.read}px)`;
               setItems(prev, 1, prev.read);
             } else {
               prev.el.style.visibility = "hidden";
+              prev.el.style.borderRadius = "";
             }
           }
         } else if (j !== i - 1) {
