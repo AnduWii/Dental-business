@@ -156,7 +156,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   phone (Ontario home services first, plus clinics, salons, restaurants), with a "Who it's for"
   section, a home-services hero demo, and a pine + signal-orange palette (docs/15). Product code
   is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
-  are dental, the page title says "New patient lead", and Terms/Privacy/DPA name dental clinics
+  are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
   and PHIPA. Fix those before a non-dental business goes live.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
