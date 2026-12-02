@@ -14,7 +14,7 @@ new session: read this, then `README.md` and `docs/`.
 > em dashes.
 >
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
-> Deep pine structure + one signal-orange accent on warm stone neutrals (2026-12 rebrand), Young Serif headings + Public Sans body + Fragment
+> Near-white base, near-black text, one electric-blue accent, orange for status only (2026-12-02), Young Serif headings + Public Sans body + Fragment
 > Mono micro-labels, `rounded-md`
 > for primary buttons, `shadow-sm` max (no blur or glow), zero emojis in the UI, 150ms hover fades,
 > scroll reveals only per the rules in docs/15, no trailing periods on display headings, no
@@ -154,7 +154,10 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
 - **Wider-market overhaul (2026-12-02):** the landing page now sells to any business that books by
   phone (Ontario home services first, plus clinics, salons, restaurants), with a "Who it's for"
-  section, a home-services hero demo, and a pine + signal-orange palette (docs/15). Product code
+  section, a home-services hero demo, a waiting-callers section and a "Live today" grid, and a
+  white + near-black + electric-blue palette matched to catchline.ai at Sir's request (docs/15).
+  **catchline.ai is a different company using the name "Catchline"** (AI front desk for car
+  dealers): a bigger trademark conflict than docs/16 lists; get counsel before filing or ad spend. Product code
   is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
   are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
   and PHIPA. Fix those before a non-dental business goes live.

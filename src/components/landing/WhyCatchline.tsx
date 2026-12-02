@@ -238,7 +238,7 @@ export function WhyCatchlineScenes() {
   return (
     <>
       {/* What the product does */}
-      <Scene effect="slide-left" className="bg-white">
+      <Scene effect="slide-left" className="bg-slate-50">
         <section id="product" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
@@ -371,7 +371,7 @@ export function WhyCatchlineScenes() {
       </Scene>
 
       {/* Why choose us: more bookings, easier days */}
-      <Scene effect="from-top" className="bg-white">
+      <Scene effect="from-top" className="bg-slate-50">
         <section id="why" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
@@ -412,14 +412,14 @@ export function WhyCatchlineScenes() {
               </div>
             </div>
             <Reveal variant="tilt-up" className="mt-14">
-              <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-slate-50 p-8 md:flex-row md:items-center">
+              <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-8 md:flex-row md:items-center">
                 <p className="max-w-[36em] text-[16px] leading-relaxed text-slate-600">
                   We will not quote you made-up numbers. On day 14 of the pilot we go through every
                   call {BRAND.name} caught on your line, and you decide from your own results.
                 </p>
                 <Link
                   href="/signup"
-                  className="shrink-0 rounded-md bg-signal-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-signal-700"
+                  className="shrink-0 rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
                 >
                   Start your 14-day pilot
                 </Link>

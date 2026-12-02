@@ -194,7 +194,7 @@ export function ChatPlayback({
       </div>
 
       {/* Thread */}
-      <div className="relative flex flex-col gap-3 bg-[#0b2421] p-4">
+      <div className="relative flex flex-col gap-3 bg-[#0f0f0f] p-4">
         {scrubbed && shown < 0 && typing === null && (
           <p className="text-[12px] font-medium absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-slate-500">
             Scroll to play the conversation

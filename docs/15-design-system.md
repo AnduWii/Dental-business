@@ -5,14 +5,15 @@ system we implement against, so the product reads as deliberately designed, not 
 Every UI change must obey these. When a quick fix conflicts with the system, the system wins.
 
 ## Palette
-(Rebranded 2026-12 for the wider market: home services, clinics, salons, restaurants. The old
-clinical steel-blue was retired. Revert = restore the old `brand` scale in `tailwind.config.ts`.)
-- Warm near-monochrome base: white and warm stone neutrals. The stone values are mapped onto
-  Tailwind's `slate` name in `tailwind.config.ts`, so `slate-*` classes render stone.
-- Structure colour: deep pine, the `brand` scale (`brand-900` for ink text and ink bands,
-  `brand-600` for app buttons and links).
-- One warm accent: `signal` orange, the colour of an alert you act on. Marketing primary CTAs,
-  the hero's "miss" and the missed-call chip only. White text on `signal-600` passes AA (5.1:1).
+(2026-12-02, Sir: colour scheme matched to catchline.ai, a different company that also uses the
+name "Catchline". The name overlap is a known trademark risk; see the status notes in CLAUDE.md.
+Fonts, motion and layout rules below stay our own.)
+- Base: near-white page (`slate-50` = #fafafa), white cards, neutral greys mapped onto Tailwind's
+  `slate` name in `tailwind.config.ts`.
+- Text and dark bands: near-black (`brand-900` = #171717).
+- One accent: electric blue (`brand-600` = #1e0aff, hover `brand-700`) for primary buttons, links,
+  the hero's "miss" and the text-back bubbles.
+- Orange (`signal`) is a status colour only: missed call, waiting, replying. Never a button.
 - Semantic tints are allowed in small doses (chips, badges, status): red for emergency, emerald
   for success, amber for missed/warning. Never as section colors or decoration.
 - Ink bands (`brand-900` background) are the page's dark counterpoint: at most one per marketing

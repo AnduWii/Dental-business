@@ -31,7 +31,7 @@ const TONE: Record<
     btn: "border-white/20 text-white hover:bg-white/10",
   },
   light: {
-    card: "border-slate-200 bg-slate-50",
+    card: "border-slate-200 bg-white",
     eyebrow: "text-slate-400",
     big: "text-brand-900",
     text: "text-slate-600",

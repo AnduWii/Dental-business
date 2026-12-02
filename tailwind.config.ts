@@ -28,50 +28,50 @@ const config: Config = {
         mono: ["Fragment Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        // 2026-12 rebrand (wider market: home services, clinics, anything
-        // booked by phone). Deep pine for structure and ink bands, replacing
-        // the clinical steel-blue. Kept muted on purpose, not neon.
+        // 2026-12-02 (Sir): colour scheme matched to catchline.ai. Near-white
+        // page, near-black text, one electric-blue accent. The blue runs
+        // 50-700; 800/900 are the near-black ink used for headings and the
+        // dark bands, so existing `brand-900` text and bands become black.
         brand: {
-          50: "#eef6f4",
-          100: "#d5e9e4",
-          200: "#acd3ca",
-          300: "#7cb5a9",
-          400: "#4f9687",
-          500: "#2f7a6c",
-          600: "#1f6357",
-          700: "#1a4f46",
-          800: "#163f39",
-          900: "#10302c",
+          50: "#eef0ff",
+          100: "#dfe3ff",
+          200: "#c4cbff",
+          300: "#9aa6ff",
+          400: "#6b7bff",
+          500: "#3454fe",
+          600: "#1e0aff",
+          700: "#1707cc",
+          800: "#262626",
+          900: "#171717",
         },
-        // "Signal" orange: the one warm accent. Primary marketing CTAs and the
-        // missed-call cue only (hi-vis, the colour of an alert you act on).
-        // White text passes AA on 600 and darker.
+        // Orange is now a status colour only (missed call, waiting), as in
+        // the reference site's status dots. Not for buttons.
         signal: {
-          50: "#fff4ed",
-          100: "#ffe4d1",
-          200: "#fdc49f",
-          300: "#f99a66",
-          400: "#f0703a",
-          500: "#e0561f",
-          600: "#c24314",
-          700: "#9c3412",
-          800: "#7d2c14",
-          900: "#662714",
+          50: "#fff7ed",
+          100: "#ffedd5",
+          200: "#fed7aa",
+          300: "#fdba74",
+          400: "#fb923c",
+          500: "#f97316",
+          600: "#ea580c",
+          700: "#c2410c",
+          800: "#9a3412",
+          900: "#7c2d12",
         },
-        // Neutrals are warm stone, not cool slate. Mapped onto the `slate`
-        // name so every existing class picks it up without a rename.
+        // Neutral greys (no warm or cool tint), mapped onto `slate` so every
+        // existing class picks them up.
         slate: {
-          50: "#fafaf9",
-          100: "#f5f5f4",
-          200: "#e7e5e4",
-          300: "#d6d3d1",
-          400: "#a8a29e",
-          500: "#78716c",
-          600: "#57534e",
-          700: "#44403c",
-          800: "#292524",
-          900: "#1c1917",
-          950: "#0c0a09",
+          50: "#fafafa",
+          100: "#f5f5f5",
+          200: "#e5e7eb",
+          300: "#d2d6db",
+          400: "#a3a3a3",
+          500: "#6b6b6b",
+          600: "#525252",
+          700: "#404040",
+          800: "#262626",
+          900: "#171717",
+          950: "#0a0a0a",
         },
       },
       boxShadow: {
