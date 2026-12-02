@@ -1,7 +1,7 @@
 # Catchline - Data Processing Agreement (DPA)
 
 > Plain-text copy of the live page at `/dpa`, provided for legal review.
-> Last updated June 21, 2026.
+> Last updated November 26, 2026.
 > Template: complete the bracketed fields and have it reviewed by counsel before signing.
 
 This agreement sets out how Catchline handles information on behalf of the dental clinics it serves: our roles, the security we apply, who our sub-processors are, where data lives, how we handle breaches, and how data is deleted.
@@ -91,7 +91,7 @@ Catchline maintains an internal information-security policy covering access cont
 
 ## Signatures
 - Clinic: [Clinic legal name]. Signed by [name], [title]. Date: [ ].
-- Catchline: Catchline Services Inc. Signed by Andrew Li, CEO. Date: [ ].
+- Catchline: Catchline Services Inc. Signed by Andrew Li, CEO. Date: November 26, 2026.
 - Cofounders: Andrew Li (CEO), Jack Deudney (CFO), Michael Huang (CPO) and Pierce Mercer (CMO).
 
 Contact: team.catchlineservices@gmail.com

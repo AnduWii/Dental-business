@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "The data-processing terms between Catchline and the dental clinics it serves, covering roles, security, sub-processors, residency, breach notice, and deletion.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {
@@ -223,7 +223,7 @@ const sections: LegalSection[] = [
       {
         type: "p",
         // legalEntity already ends in "Inc.", so no extra period here.
-        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, CEO. Date: [ ].`,
+        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, CEO. Date: November 26, 2026.`,
       },
       {
         type: "p",

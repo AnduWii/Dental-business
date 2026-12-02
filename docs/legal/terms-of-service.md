@@ -1,7 +1,7 @@
 # Catchline - Terms of Service
 
 > Plain-text copy of the live page at `/terms`, provided for legal review.
-> Last updated June 21, 2026.
+> Last updated November 26, 2026.
 > Drafted to reflect the product and business model; counsel review still pending.
 
 These terms govern your use of Catchline. In short: it recovers missed calls for your clinic, it is not a medical or clinical service, you stay responsible for patient care and lawful messaging, and either of us can stop the service at any time.

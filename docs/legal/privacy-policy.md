@@ -1,7 +1,7 @@
 # Catchline - Privacy Policy
 
 > Plain-text copy of the live page at `/privacy`, provided for legal review.
-> Operated by Catchline Services Inc. Last updated June 21, 2026.
+> Operated by Catchline Services Inc. Last updated November 26, 2026.
 > This document describes the product's actual data practices. Counsel review is still pending.
 
 Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep our database in Canada, and we never sell it. Here is exactly what we handle and the choices you have.

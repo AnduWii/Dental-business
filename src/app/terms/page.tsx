@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "The terms that govern use of Catchline's missed-call recovery service by dental clinics.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {
