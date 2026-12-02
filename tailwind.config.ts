@@ -28,50 +28,49 @@ const config: Config = {
         mono: ["Fragment Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
-        // 2026-12-02 (Sir): colour scheme matched to catchline.ai. Near-white
-        // page, near-black text, one electric-blue accent. The blue runs
-        // 50-700; 800/900 are the near-black ink used for headings and the
-        // dark bands, so existing `brand-900` text and bands become black.
+        // 2026-12-02 (Sir): "a normal mature colour scheme that's easy on the
+        // eyes". Deep navy ink, one muted blue accent, warm off-white page and
+        // warm greys. Nothing saturated, nothing neon.
         brand: {
-          50: "#eef0ff",
-          100: "#dfe3ff",
-          200: "#c4cbff",
-          300: "#9aa6ff",
-          400: "#6b7bff",
-          500: "#3454fe",
-          600: "#1e0aff",
-          700: "#1707cc",
-          800: "#262626",
-          900: "#171717",
+          50: "#eef3f9",
+          100: "#dbe5f1",
+          200: "#b8cbe2",
+          300: "#93acc9",
+          400: "#6487b0",
+          500: "#406c9c",
+          600: "#2c5282",
+          700: "#234268",
+          800: "#1e3450",
+          900: "#1a2b42",
         },
-        // Orange is now a status colour only (missed call, waiting), as in
-        // the reference site's status dots. Not for buttons.
+        // Muted clay: status only (missed call, waiting, replying). Not for
+        // buttons.
         signal: {
-          50: "#fff7ed",
-          100: "#ffedd5",
-          200: "#fed7aa",
-          300: "#fdba74",
-          400: "#fb923c",
-          500: "#f97316",
-          600: "#ea580c",
-          700: "#c2410c",
-          800: "#9a3412",
-          900: "#7c2d12",
+          50: "#fcf5f0",
+          100: "#f8e6da",
+          200: "#f0cbb4",
+          300: "#e3a885",
+          400: "#d3875c",
+          500: "#c2683a",
+          600: "#a6532b",
+          700: "#874223",
+          800: "#7a3a1c",
+          900: "#5e2e18",
         },
-        // Neutral greys (no warm or cool tint), mapped onto `slate` so every
-        // existing class picks them up.
+        // Warm greys, mapped onto `slate` so every existing class picks
+        // them up. 50 is the page background.
         slate: {
-          50: "#fafafa",
-          100: "#f5f5f5",
-          200: "#e5e7eb",
-          300: "#d2d6db",
-          400: "#a3a3a3",
-          500: "#6b6b6b",
-          600: "#525252",
-          700: "#404040",
-          800: "#262626",
-          900: "#171717",
-          950: "#0a0a0a",
+          50: "#f7f6f3",
+          100: "#f0eee9",
+          200: "#e4e1da",
+          300: "#d1ccc3",
+          400: "#a8a29e",
+          500: "#6f6963",
+          600: "#57524c",
+          700: "#45413c",
+          800: "#2d2a27",
+          900: "#1f1d1b",
+          950: "#0f0e0d",
         },
       },
       boxShadow: {

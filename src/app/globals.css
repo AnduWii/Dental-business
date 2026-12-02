@@ -17,13 +17,13 @@ body {
 }
 
 ::selection {
-  background-color: #dfe3ff; /* brand-100 */
+  background-color: #dbe5f1; /* brand-100 */
 }
 
 /* Thin scrollbars for the conversation panes */
 .scroll-area {
   scrollbar-width: thin;
-  scrollbar-color: #d2d6db transparent;
+  scrollbar-color: #d1ccc3 transparent;
 }
 
 /* Scroll reveals (marketing pages only, see docs/15-design-system.md).
@@ -142,7 +142,7 @@ body {
   position: absolute;
   inset: auto 0 0 0;
   height: 1px;
-  background: #e5e7eb; /* slate-200 */
+  background: #e4e1da; /* slate-200 */
 }
 .js .draw-row[data-reveal]::after {
   transform: scaleX(0);
@@ -324,7 +324,7 @@ html.scenes [data-stage][data-moving]::before {
   right: 0;
   top: var(--hdr);
   bottom: 0;
-  background: #171717;
+  background: #1a2b42;
   z-index: 0;
 }
 html.scenes [data-scene] {

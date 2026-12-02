@@ -5,15 +5,14 @@ system we implement against, so the product reads as deliberately designed, not 
 Every UI change must obey these. When a quick fix conflicts with the system, the system wins.
 
 ## Palette
-(2026-12-02, Sir: colour scheme matched to catchline.ai, a different company that also uses the
-name "Catchline". The name overlap is a known trademark risk; see the status notes in CLAUDE.md.
-Fonts, motion and layout rules below stay our own.)
-- Base: near-white page (`slate-50` = #fafafa), white cards, neutral greys mapped onto Tailwind's
+(2026-12-02, Sir: "a normal mature colour scheme that's easy on the eyes". Replaces the short-lived
+catchline.ai match and the pine/orange trial. Fonts, motion and layout rules below are unchanged.)
+- Base: warm off-white page (`slate-50` = #f7f6f3), white cards, warm greys mapped onto Tailwind's
   `slate` name in `tailwind.config.ts`.
-- Text and dark bands: near-black (`brand-900` = #171717).
-- One accent: electric blue (`brand-600` = #1e0aff, hover `brand-700`) for primary buttons, links,
-  the hero's "miss" and the text-back bubbles.
-- Orange (`signal`) is a status colour only: missed call, waiting, replying. Never a button.
+- Text and dark bands: deep navy (`brand-900` = #1a2b42).
+- One accent: muted blue (`brand-600` = #2c5282, hover `brand-700`) for primary buttons, links,
+  the hero's "miss" and the text-back bubbles. White on `brand-600` is 8:1.
+- Muted clay (`signal`) is a status colour only: missed call, waiting, replying. Never a button.
 - Semantic tints are allowed in small doses (chips, badges, status): red for emergency, emerald
   for success, amber for missed/warning. Never as section colors or decoration.
 - Ink bands (`brand-900` background) are the page's dark counterpoint: at most one per marketing
