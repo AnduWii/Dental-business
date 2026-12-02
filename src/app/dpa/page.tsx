@@ -223,7 +223,7 @@ const sections: LegalSection[] = [
       {
         type: "p",
         // legalEntity already ends in "Inc.", so no extra period here.
-        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, CEO. Date: November 26, 2026.`,
+        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, Co-founder and CEO, November 2026.`,
       },
       {
         type: "p",

@@ -17,47 +17,15 @@ import { LANDING_IMAGES } from "@/lib/landing-images";
 // Catchline as an AI receptionist: it is a text message assistant.
 
 // What the product does, as annotated rows (docs/15: no icon grids).
-const CAPABILITIES: Array<{ label: string; title: string; body: string }> = [
-  {
-    label: "Text-back",
-    title: "A text from your clinic within seconds",
-    body: "Every forwarded call that can receive a text gets one, in your clinic's own words, from your dedicated number.",
-  },
-  {
-    label: "Intake",
-    title: "The details your desk would have asked for",
-    body: "Name, reason for the call, how urgent it is, and whether they want to come in, collected by text and filled in for you.",
-  },
-  {
-    label: "Paging",
-    title: "Your front desk hears about it right away",
-    body: "A short summary goes by text to the phone you choose, and the full thread lands in the dashboard.",
-  },
-  {
-    label: "Urgent calls",
-    title: "Pain and emergencies go to the top",
-    body: "Messages that sound urgent are flagged for your desk. Anything that sounds like an emergency is told to call 911.",
-  },
-  {
-    label: "Shared inbox",
-    title: "One place for every caught call",
-    body: "Your team sees each conversation as it happens and can reply from the inbox. The patient stays on the same thread.",
-  },
-  {
-    label: "Missed-call log",
-    title: "No caller disappears",
-    body: "Every forwarded call is logged with the number and time, including landline callers who cannot get a text.",
-  },
-  {
-    label: "Handoff",
-    title: "A person whenever the patient wants one",
-    body: "If a patient asks for a person, the automated replies stop and your desk is paged to take over.",
-  },
-  {
-    label: "Opt-outs",
-    title: "STOP means stop",
-    body: "STOP and START replies are handled automatically, so a patient who opts out is not texted again.",
-  },
+const CAPABILITIES: Array<{ label: string; body: string }> = [
+  { label: "Texts back in seconds", body: "Every forwarded call gets a text from your clinic's own number." },
+  { label: "Asks what they need", body: "Name, reason, urgency and whether they want to come in, filled in for you." },
+  { label: "Tells your desk", body: "A short summary goes by text to the phone you choose." },
+  { label: "Puts pain first", body: "Urgent messages are flagged, and emergencies are told to call 911." },
+  { label: "One inbox", body: "Every conversation in one place, and your team can reply from it." },
+  { label: "Logs every call", body: "Each forwarded call is recorded, even landline callers who can't get a text." },
+  { label: "Hands off to a person", body: "If a patient asks for someone, the automated replies stop and your desk takes over." },
+  { label: "Respects STOP", body: "Anyone who texts STOP is not texted again." },
 ];
 
 // Category comparison. Left column: what AI voice receptionists commonly do.
@@ -292,13 +260,10 @@ export function WhyCatchlineScenes() {
                   key={row.label}
                   variant="tilt-up"
                   delay={Math.min((i % 4) * 80, 240)}
-                  className="draw-row grid gap-2 border-b border-slate-200 py-7 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
+                  className="draw-row grid gap-1.5 border-b border-slate-200 py-5 sm:grid-cols-[12rem_1fr] sm:gap-6"
                 >
-                  <p className="pt-1 font-mono text-[12px] text-brand-600">{row.label}</p>
-                  <div>
-                    <h3 className="text-[17px] font-semibold text-brand-900">{row.title}</h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{row.body}</p>
-                  </div>
+                  <h3 className="text-[17px] font-semibold text-brand-900">{row.label}</h3>
+                  <p className="text-[15px] leading-relaxed text-slate-600">{row.body}</p>
                 </Reveal>
               ))}
             </div>

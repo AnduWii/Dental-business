@@ -91,7 +91,7 @@ Catchline maintains an internal information-security policy covering access cont
 
 ## Signatures
 - Clinic: [Clinic legal name]. Signed by [name], [title]. Date: [ ].
-- Catchline: Catchline Services Inc. Signed by Andrew Li, CEO. Date: November 26, 2026.
+- Catchline: Catchline Services Inc. Signed by Andrew Li, Co-founder and CEO, November 2026.
 - Cofounders: Andrew Li (CEO), Jack Deudney (CFO), Michael Huang (CPO) and Pierce Mercer (CMO).
 
 Contact: team.catchlineservices@gmail.com

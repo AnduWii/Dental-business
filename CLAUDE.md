@@ -59,7 +59,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -159,6 +159,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   `CONTACT_FROM_EMAIL`, default `onboarding@resend.dev`, which only delivers to the Resend
   account's own email, so register Resend with team.catchlineservices@gmail.com or verify the
   domain). The homepage's three mailto links now point to `/contact`.
+- **Dashboard alerts (2026-12-02):** `src/components/AlertCenter.tsx` (bar at the top of every
+  dashboard page) rings on each new dashboard notification via Supabase realtime, tone by urgency
+  (`src/lib/alert-sounds.ts`: emergency alarm, phone-style ring for missed calls and leads, soft chime
+  for replies; Web Audio, no files; staff click "Turn on sound" once per browser). **Device pop-ups
+  (Web Push):** "Get alerts on this device" registers `public/sw.js` and saves the device in
+  `push_subscriptions`; `src/lib/push.ts` sends from `notifyClinic()` and the voice webhook. No app
+  needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
+  (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
+  AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -175,7 +184,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 68 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 73 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -245,7 +254,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 68 unit tests (Vitest)
+npm run test       # 73 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit
