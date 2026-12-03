@@ -218,6 +218,7 @@ const NAV: Array<{ href: string; label: string }> = [
   { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
   { href: "#questions", label: "Questions" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function LandingPage() {
@@ -884,7 +885,7 @@ export default function LandingPage() {
                   Product
                 </p>
                 <ul className="mt-4 space-y-2.5">
-                  {NAV.map((item) => (
+                  {NAV.filter((item) => item.href !== "/contact").map((item) => (
                     <li key={item.href}>
                       <a
                         href={item.href}

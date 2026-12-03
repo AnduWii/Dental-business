@@ -5,7 +5,7 @@ import { SITE_NAV, SiteLogo } from "./SiteHeader";
 const linkClass = "text-slate-600 transition-colors duration-150 hover:text-slate-900";
 
 const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string }> }> = [
-  { title: "Product", links: SITE_NAV },
+  { title: "Product", links: SITE_NAV.filter((l) => l.href !== "/contact") },
   {
     title: "Legal",
     links: [

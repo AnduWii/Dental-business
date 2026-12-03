@@ -8,6 +8,7 @@ export const SITE_NAV: Array<{ href: string; label: string }> = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#questions", label: "Questions" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteLogo({ className = "h-8 w-auto" }: { className?: string }) {
