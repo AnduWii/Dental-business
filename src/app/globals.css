@@ -412,3 +412,18 @@ html.scenes [data-scene-inner] > section {
     font-size: 11px;
   }
 }
+/* Page-name tabs alternate between the top left and top right of the frame
+   (Sir, 2026-12-03); the opening scene has no frame at all. */
+html.scenes [data-scene]:nth-child(odd)[data-label] > [data-scene-inner]::after {
+  left: auto;
+  right: 48px;
+}
+html.scenes [data-scene]:first-child > [data-scene-inner]::before {
+  display: none;
+}
+@media (max-width: 640px) {
+  html.scenes [data-scene]:nth-child(odd)[data-label] > [data-scene-inner]::after {
+    left: auto;
+    right: 26px;
+  }
+}
