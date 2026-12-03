@@ -356,3 +356,52 @@ html.scenes [data-scene] [data-explore-card] {
   transition: none !important;
   will-change: transform, opacity;
 }
+
+/* Scene frames (2026-12-03): each full-screen scene sits inside a thin
+   rounded border with its name on the top edge, so a scene reads as a page
+   with a margin rather than content floating in empty space. */
+html.scenes [data-scene]::before {
+  content: "";
+  position: absolute;
+  inset: 14px 16px 16px;
+  border: 1px solid rgb(15 23 42 / 0.12);
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 5;
+}
+html.scenes [data-scene][data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 5px;
+  left: 44px;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  color: rgb(100 116 139);
+  background: inherit;
+  pointer-events: none;
+  z-index: 6;
+}
+html.scenes [data-scene].bg-brand-900::before {
+  border-color: rgb(255 255 255 / 0.16);
+}
+html.scenes [data-scene].bg-brand-900[data-label]::after {
+  color: rgb(148 163 184);
+}
+/* Full-width section rules would cut across the frame. */
+html.scenes [data-scene-inner] > section {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+@media (max-width: 640px) {
+  html.scenes [data-scene]::before {
+    inset: 8px 8px 10px;
+    border-radius: 14px;
+  }
+  html.scenes [data-scene][data-label]::after {
+    top: -1px;
+    left: 26px;
+    font-size: 11px;
+  }
+}

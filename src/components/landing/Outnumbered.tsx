@@ -26,7 +26,7 @@ function PhoneIcon() {
 
 export function OutnumberedScene() {
   return (
-    <Scene effect="drop" className="bg-slate-50">
+    <Scene label="The missed calls" effect="drop" className="bg-slate-50">
       <section className="py-24">
         <div className="mx-auto max-w-[1080px] px-8 text-center xl:max-w-[1240px]">
           <Reveal variant="drop">
@@ -93,7 +93,7 @@ const LIVE: Array<{ title: string; body: string }> = [
 
 export function LiveTodayScene() {
   return (
-    <Scene effect="from-bottom" className="bg-slate-50">
+    <Scene label="Live today" effect="from-bottom" className="bg-slate-50">
       <section id="features" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
           <div className="text-center">
@@ -111,12 +111,12 @@ export function LiveTodayScene() {
           <Reveal variant="tilt-up" className="mt-12" delay={160}>
             <div className="grid overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 lg:grid-cols-4">
               {LIVE.map((f) => (
-                <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
+                <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:p-8 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
                   <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
                     Live
                   </span>
-                  <h3 className="mt-3 text-[16px] font-semibold text-brand-900">{f.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-slate-500">{f.body}</p>
+                  <h3 className="mt-3 text-[16px] font-semibold text-brand-900 lg:text-[18px]">{f.title}</h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-slate-500 lg:text-[15px]">{f.body}</p>
                 </div>
               ))}
             </div>

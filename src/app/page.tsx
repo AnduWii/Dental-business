@@ -378,7 +378,7 @@ export default function LandingPage() {
         <OutnumberedScene />
 
         {/* The slogan statement */}
-        <Scene effect="zoom-in" className="bg-slate-50">
+        <Scene label="Why we exist" effect="zoom-in" className="bg-slate-50">
           <section className="py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr]">
               <Reveal variant="swing-left">
@@ -389,20 +389,20 @@ export default function LandingPage() {
               </Reveal>
               <div>
                 <Reveal variant="zoom-far" delay={120}>
-                  <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
+                  <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px] lg:text-[52px]">
                     &ldquo;A catch line for the customers who slip through the
                     cracks&rdquo;
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-6" delay={200}>
-                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
+                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600 lg:text-[19px]">
                     Every business that books by phone loses callers it never
                     hears about. They ring while you are on a roof or with a
                     client, reach voicemail, and book someone else.
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-4" delay={260}>
-                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
+                  <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600 lg:text-[19px]">
                     {BRAND.name} texts them back within seconds and tells your
                     team who they are and what they need, while they are still
                     deciding who to call.
@@ -414,7 +414,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Who it is for: the wider market (2026-12) */}
-        <Scene effect="from-bottom" className="bg-slate-50">
+        <Scene label="Who it's for" effect="from-bottom" className="bg-slate-50">
           <section id="who" className="scroll-mt-20 border-t border-slate-200 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr]">
               <div>
@@ -480,7 +480,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The lunch-hour test: the problem, proven by the reader */}
-        <Scene effect="slide" className="bg-slate-50">
+        <Scene label="Try this tomorrow" effect="slide" className="bg-slate-50">
           <section className="border-t border-slate-200 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
               <div>
@@ -534,7 +534,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* How it works: one unanswered call, annotated */}
-        <Scene effect="from-bottom" className="bg-slate-50">
+        <Scene label="How it works" effect="from-bottom" className="bg-slate-50">
           <section
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
@@ -590,17 +590,17 @@ export default function LandingPage() {
         </Scene>
 
         {/* The part your team sees */}
-        <Scene effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
+        <Scene label="Your inbox" effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-white py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
               <div>
                 <Reveal variant="zoom-far">
-                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[54px]">
                     The part your team sees
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-5" delay={120}>
-                  <p className="text-lg leading-relaxed text-slate-600">
+                  <p className="text-lg leading-relaxed text-slate-600 lg:text-[20px]">
                     Every caught call lands in one inbox with the caller&apos;s name,
                   reason and urgency already filled in. Open it at the office
                   or on your phone in the truck.
@@ -685,6 +685,27 @@ export default function LandingPage() {
                         </span>
                       </div>
                     </div>
+                    <div className="px-5 py-4">
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-sm font-semibold text-brand-900">
+                          Maria Lopez
+                        </span>
+                        <span className="text-[11px] text-slate-400">
+                          3h ago
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                        Asking about a leaky kitchen tap, any day next week works
+                      </p>
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                          New customer
+                        </span>
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                          Ready to book
+                        </span>
+                      </div>
+                    </div>
                   </div>
                   <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500">
                     Example data. This is the live dashboard your team signs
@@ -703,7 +724,7 @@ export default function LandingPage() {
         <LiveTodayScene />
 
         {/* The deal: dark pricing band */}
-        <Scene effect="zoom-in" className="bg-brand-900">
+        <Scene label="Pricing" effect="zoom-in" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr]">
             <div>
@@ -788,7 +809,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* About us */}
-        <Scene effect="slide" className="bg-white">
+        <Scene label="About us" effect="slide" className="bg-white">
           <section id="about" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px]">
               <div>
@@ -796,7 +817,7 @@ export default function LandingPage() {
                   <p className="text-[12px] font-medium text-slate-500">About us</p>
                 </Reveal>
                 <Reveal variant="drop" className="mt-5" delay={80}>
-                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[52px]">
                     The people behind {BRAND.name}
                   </h2>
                 </Reveal>
@@ -823,11 +844,11 @@ export default function LandingPage() {
                     variant="swing-right"
                     key={person.name}
                     delay={Math.min(i * 80, 240)}
-                    className="draw-row flex gap-5 py-6"
+                    className="draw-row flex gap-5 py-6 lg:py-7"
                   >
                     <span
                       aria-hidden="true"
-                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-900 text-[13px] font-semibold tracking-[0.04em] text-white"
+                      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-900 text-[13px] lg:h-14 lg:w-14 lg:text-[15px] font-semibold tracking-[0.04em] text-white"
                     >
                       {person.name
                         .split(" ")
@@ -853,7 +874,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* FAQ */}
-        <Scene effect="from-bottom" className="bg-slate-50">
+        <Scene label="Questions" effect="from-bottom" className="bg-slate-50">
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr]">
               <div>
@@ -914,7 +935,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Closing: talk to a person */}
-        <Scene effect="slide-left" className="bg-slate-50" dwell={0}>
+        <Scene label="Get in touch" effect="slide-left" className="bg-slate-50" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal variant="zoom-far">
