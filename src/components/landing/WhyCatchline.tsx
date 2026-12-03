@@ -39,17 +39,17 @@ const CONTRAST: Array<{ topic: string; them: string; us: string }> = [
   {
     topic: "Which calls",
     them: "Often answers every call, including the ones your team could have taken.",
-    us: "Only the calls your team could not pick up. Everything else rings exactly as it does today.",
+    us: "Only the calls your team could not pick up. Every other call rings as usual.",
   },
   {
     topic: "When it is unsure",
     them: "Callers can end up repeating themselves to a bot that does not understand.",
-    us: "A text conversation the caller can answer in their own time, and a person the moment they ask for one.",
+    us: "A text the caller answers in their own time, and a person when they ask.",
   },
   {
     topic: "The schedule",
     them: "Many book appointments on their own, inside rules someone has to set up and maintain.",
-    us: "Your team books every job and appointment, in your own system, with the details already in hand.",
+    us: "Your team books every job in your own system, with the details in hand.",
   },
   {
     topic: "Setup",
@@ -141,38 +141,38 @@ function CheckTable() {
 const MORE_BOOKINGS: Array<{ title: string; body: string }> = [
   {
     title: "Reach callers before they move on",
-    body: "A caller who hits voicemail may try the next name on the list. A text from you, within seconds, keeps the conversation with your business.",
+    body: "A caller who reaches voicemail may try the next name on the list. A text within seconds keeps them with you.",
   },
   {
     title: "Lunch hour and after hours are covered",
-    body: "The caller during your busiest hour and the 9 PM caller both get an answer, and you start the next hour knowing who called and why.",
+    body: "Calls at your busiest hour and at 9 PM both get an answer.",
   },
   {
     title: "The urgent ones do not wait in a queue",
-    body: "A furnace out in January or a cracked tooth at lunch is flagged and paged, so you can decide to fit them in while you still can.",
+    body: "A furnace out in January is flagged right away, so you can fit them in.",
   },
   {
     title: "Landline callers still get a call back",
-    body: "The number lands in your missed-call log, so nobody who called is lost because they could not get a text.",
+    body: "Their number lands in your missed-call log, so you can call back.",
   },
 ];
 
 const EASIER_DAYS: Array<{ title: string; body: string }> = [
   {
     title: "No more callback guessing",
-    body: "Instead of a number and a hunch, your team calls back already knowing the name, the reason and how urgent it is.",
+    body: "Your team calls back knowing the name, the reason and how urgent it is.",
   },
   {
     title: "Nothing new to learn or install",
-    body: "Keep your number, your phone system and your booking software. The only new thing is a dashboard you can glance at from the office or your phone.",
+    body: "Keep your number, phone system and booking software. The only new thing is a dashboard.",
   },
   {
     title: "We do the setup with you",
-    body: "We set up your number, write the text-back message with you, turn on forwarding, and test it on your real line together.",
+    body: "We set up your number and message, turn on forwarding and test it with you.",
   },
   {
     title: "One flat price, and a way out",
-    body: "$150 a month after the free 14-day pilot. If it does not catch calls for you, we take it off your line and you owe nothing.",
+    body: "$150 a month after a free 14-day pilot. If it doesn't help, we turn it off and you owe nothing.",
   },
 ];
 
@@ -216,15 +216,13 @@ export function WhyCatchlineScenes() {
                 </Reveal>
                 <Reveal variant="swing-right" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                    Everything that happens after the phone rings out
+                    After the phone rings out
                   </h2>
                 </Reveal>
               </div>
               <Reveal variant="swing-right" delay={140}>
                 <p className="text-[17px] leading-relaxed text-slate-600">
-                  {BRAND.name} is a text message assistant for businesses that book by phone. It picks up where your
-                  phone left off: it texts the caller back, finds out what they need, and puts it in
-                  front of your team, ready to act on.
+                  {BRAND.name} texts the caller back, finds out what they need and passes it to your team.
                 </p>
               </Reveal>
             </div>
@@ -233,22 +231,16 @@ export function WhyCatchlineScenes() {
                 <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" />
                 <div>
                   <p className="max-w-[22em] font-display text-[26px] leading-snug text-brand-900 sm:text-[32px]">
-                    The caller gets a text from you, and answers when it suits them
+                    Callers answer a text when it suits them
                   </p>
                   <p className="mt-6 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    Most people who hang up on a ringing line have not given up on you yet. They are
-                    in the car, at work, or about to try the next number. A text reaches them wherever
-                    they are, and replying takes a few seconds.
+                    Most people who hang up haven&apos;t given up on you. They&apos;re in the car or at work, and a text reaches them there.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    The text comes from your dedicated {BRAND.name} number and opens in your own
-                    words. The assistant then asks the few questions you would ask, one at a time: who
-                    they are, what they need, how urgent it is, and whether they want to book. It never
-                    quotes prices or gives advice, and you stay in charge of the schedule.
+                    It comes from your {BRAND.name} number in your own words, then asks the questions you would ask, one at a time.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    The moment the answers are in, your team gets a short summary by text, and the
-                    full conversation waits in the shared inbox for whoever picks it up.
+                    When the answers are in, your team gets a summary by text and the full conversation in the inbox.
                   </p>
                 </div>
               </div>
@@ -328,7 +320,7 @@ export function WhyCatchlineScenes() {
                 </Reveal>
               ))}
               <p className="mt-6 text-[13px] text-slate-500">
-                Describes the category in general, not any one product. Features vary by vendor, which is what &ldquo;Varies&rdquo; means above.
+                A general description of the category, not a specific product. &ldquo;Varies&rdquo; means it depends on the vendor.
               </p>
             </div>
           </div>
@@ -346,7 +338,7 @@ export function WhyCatchlineScenes() {
                 </Reveal>
                 <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                    More bookings from the calls you already get, and calmer days for your team
+                    More bookings from the calls you already get
                   </h2>
                 </Reveal>
               </div>
@@ -379,8 +371,7 @@ export function WhyCatchlineScenes() {
             <Reveal variant="tilt-up" className="mt-14">
               <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-8 md:flex-row md:items-center">
                 <p className="max-w-[36em] text-[16px] leading-relaxed text-slate-600">
-                  We will not quote you made-up numbers. On day 14 of the pilot we go through every
-                  call {BRAND.name} caught on your line, and you decide from your own results.
+                  On day 14 of the pilot we go through every call {BRAND.name} caught on your line, and you decide from your own results.
                 </p>
                 <Link
                   href="/signup"

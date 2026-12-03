@@ -199,7 +199,7 @@ desk is alerted at once. Patients can ask for a person anytime.
 | "I already have a receptionist." | "This isn't replacing her. It only catches the calls nobody can physically answer, at lunch, when she's on another line, after hours." |
 | "I've never heard of you." | "That's fair. You keep your number, your staff and your workflow. If it doesn't help, we turn it off and you owe nothing." |
 | "I don't want another contract." | "There isn't one. It's month to month, and the first 14 days are free." |
-| "Is AI talking to my patients?" | "Only to ask four questions: name, reason, urgency and whether they want to book. It says it's automated, it never gives advice or books, and patients can ask for a person anytime." |
+| "Is AI talking to my patients?" | "Only to ask four questions: name, reason, urgency and whether they want to book. It never gives advice or books, and anyone who asks for a person is handed to your team right away." |
 | "What about privacy?" | "Patient data is stored in Canada, in Montreal. Our Privacy Policy and Data Processing Agreement are on the site, and it's built to follow the RCDSO's AI guidance." |
 | "What if it says something wrong?" | "It's designed to say very little. Emergencies are told to call 911 and your desk is alerted immediately. If the AI is down, a simple script asks the same questions." |
 | "What about my voicemail?" | "Unanswered calls go to Catchline instead of voicemail, so callers get a text instead of a beep. It's one setting, and we can switch it back any time." |

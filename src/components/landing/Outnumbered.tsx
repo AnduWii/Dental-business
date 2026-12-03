@@ -31,13 +31,12 @@ export function OutnumberedScene() {
         <div className="mx-auto max-w-[1080px] px-8 text-center xl:max-w-[1240px]">
           <Reveal variant="drop">
             <h2 className="mx-auto max-w-[18em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[52px]">
-              You&apos;re not ignoring them. You&apos;re busy doing the work
+              The phone rings while you&apos;re doing the work
             </h2>
           </Reveal>
           <Reveal variant="tilt-up" className="mt-6" delay={120}>
             <p className="mx-auto max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-              On a roof, with a client, in the middle of a rush. The phone keeps ringing, and every
-              caller who hears it ring out has the same choice: wait, or call someone else.
+              When nobody picks up, each caller decides whether to wait or call someone else.
             </p>
           </Reveal>
           <Reveal className="mt-8" delay={180}>
@@ -72,8 +71,7 @@ export function OutnumberedScene() {
           </div>
           <Reveal variant="tilt-up" className="mt-8" delay={300}>
             <p className="mx-auto max-w-[32em] text-[15px] leading-relaxed text-slate-500">
-              With {BRAND.name}, each of these got a text from you within seconds, and your team got
-              the name and reason without anyone stopping work. Example data.
+              Each of these got a text within seconds, and your team got the name and reason without stopping work. Example data.
             </p>
           </Reveal>
         </div>
@@ -83,14 +81,14 @@ export function OutnumberedScene() {
 }
 
 const LIVE: Array<{ title: string; body: string }> = [
-  { title: "Instant text-back", body: "Every forwarded call that can take a text gets one within seconds, in your words." },
-  { title: "Text intake", body: "Name, reason, urgency and whether they want to book, asked one question at a time." },
-  { title: "Team paging", body: "A short summary by text to the phone you choose, the moment intake is done." },
-  { title: "Urgent flags", body: "Urgent messages are flagged and paged right away. Emergencies are told to call 911." },
-  { title: "Shared inbox", body: "Every conversation in one dashboard, updating live as callers reply." },
-  { title: "Take over any thread", body: "Reply yourself at any time. A caller who asks for a person gets one." },
-  { title: "Missed-call log", body: "Every forwarded call with number and time, including landline callers." },
-  { title: "Opt-outs handled", body: "STOP and START are honoured automatically, so nobody is texted after opting out." },
+  { title: "Instant text-back", body: "A text within seconds, in your words." },
+  { title: "Text intake", body: "One question at a time, by text." },
+  { title: "Team paging", body: "A summary by text to the phone you choose." },
+  { title: "Urgent flags", body: "Flagged and sent to your team right away." },
+  { title: "Shared inbox", body: "Every conversation in one dashboard, updated live." },
+  { title: "Take over any thread", body: "Reply yourself whenever you want." },
+  { title: "Missed-call log", body: "Number and time for every forwarded call." },
+  { title: "Opt-outs handled", body: "STOP and START handled automatically." },
 ];
 
 export function LiveTodayScene() {
@@ -101,13 +99,12 @@ export function LiveTodayScene() {
           <div className="text-center">
             <Reveal variant="drop">
               <h2 className="mx-auto max-w-[20em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[48px]">
-                Live today, and growing with the businesses we set up
+                All of this works today
               </h2>
             </Reveal>
             <Reveal variant="tilt-up" className="mt-5" delay={120}>
               <p className="mx-auto max-w-[34em] text-[16px] leading-relaxed text-slate-600">
-                Everything here works on our live phone number now. What we build next comes from
-                what the businesses we set up ask for, not a feature wishlist.
+                Every feature below runs on our live phone number now. We add new ones when the businesses we set up ask for them.
               </p>
             </Reveal>
           </div>

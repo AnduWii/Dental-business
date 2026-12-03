@@ -6,7 +6,6 @@ import { BRAND } from "@/lib/constants";
 // own sticky header with in-page anchors; these links point back to them.
 export const SITE_NAV: Array<{ href: string; label: string }> = [
   { href: "/#how-it-works", label: "How it works" },
-  { href: "/#explore", label: "Explore" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#questions", label: "Questions" },
 ];
@@ -51,7 +50,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
               href="/signup"
               className="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
             >
-              Start your free pilot
+              <span className="sm:hidden">Free pilot</span><span className="hidden sm:inline">Start your free pilot</span>
             </Link>
           ) : null}
         </nav>

@@ -46,9 +46,10 @@ That's out of date; always say $150.)
 - **Data:** stored in Canada (Montreal) for Ontario health-privacy expectations.
 
 ## Known gaps (don't pitch around these, fix them)
-- **AI disclosure:** Ontario's dental regulator (RCDSO) says patients should be told when
-  they're texting with an automated assistant. Done: the first text says it's automated, and
-  a patient who asks for a person is handed to staff.
+- **AI disclosure (owner decision, 2026-12-03):** the texts no longer say they are automated.
+  The assistant never claims to be a person, and anyone who asks for a person (or asks if it's a
+  bot) is handed to staff. Ontario's dental regulator (RCDSO) recommends telling patients when
+  they text with AI, so raise this with any dental clinic before it goes live.
 - **Database plan:** we're on a free plan that pauses when idle and has taken the whole
   product down once. We need to upgrade before the pilot runs unattended.
 - **No traction yet:** the pilot's numbers will be our strongest proof.

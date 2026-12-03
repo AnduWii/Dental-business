@@ -1,31 +1,29 @@
 // =====================================================================
-// AI disclosure + "ask for a person" opt-out
+// "Ask for a person" handoff
 //
-// RCDSO's AI in Dentistry guidance (effective 2025-09-18, recommendation 11)
-// says to tell people when they are talking to AI rather than a person, and
-// recommendation 14 says to accommodate patients who want no AI. So whenever
-// the automated intake is on, the first text says so and offers a way out.
+// Owner decision (2026-12-03): the texts no longer announce that an
+// assistant is replying. Two rules stay fixed:
+//   1. The assistant never claims to be a person or uses a human name.
+//   2. Anyone who asks for a person, or asks whether they are talking to a
+//      person or a bot, is handed to the team at once (no answer either way).
 // =====================================================================
-
-export const AI_DISCLOSURE = "This is an automated assistant.";
 
 // A reply that is only a request for a person (punctuation allowed)...
 export const HUMAN_WORDS = /^\s*(human|person|a person|real person|agent|staff|someone real)[\s.!?]*$/i;
-// ...or a plain-language ask: "can I talk to a person", "speak with someone real",
-// "I want a human", "is this a real person?".
-const HUMAN_PHRASES =
-  /\b(talk|speak|chat|text)\s+(to|with)\s+(a\s+|an\s+|the\s+|someone\s+)?(real\s+)?(human|person|someone|somebody|staff|receptionist|front desk)\b|\b(want|need)\s+(a\s+)?(real\s+)?(human|person)\b|\breal\s+person\b/i;
+// ...or a plain-language ask: "can I talk to a person", "I want a human",
+// "is this a real person?", "are you a bot?", "is this automated?".
+const HUMAN_PHRASES = new RegExp(
+  [
+    String.raw`\b(talk|speak|chat|text)\s+(to|with)\s+(a\s+|an\s+|the\s+|someone\s+)?(real\s+)?(human|person|someone|somebody|staff|receptionist|front desk)\b`,
+    String.raw`\b(want|need)\s+(a\s+)?(real\s+)?(human|person)\b`,
+    String.raw`\breal\s+person\b`,
+    String.raw`\b(are\s+you|is\s+this|am\s+i\s+(talking|texting|chatting)\s+(to|with))\s+(a\s+|an\s+)?(bot|robot|ai|a\.i\.|automated|machine|computer|human|person|real)\b`,
+  ].join("|"),
+  "i",
+);
 
 export function wantsHuman(body: string): boolean {
   return HUMAN_WORDS.test(body) || HUMAN_PHRASES.test(body);
-}
-
-// Append the disclosure to the clinic's first text-back when the AI intake is
-// on. Skipped if the clinic's own message already discloses it.
-export function withDisclosure(text: string, aiEnabled: boolean): string {
-  const t = text.trim();
-  if (!aiEnabled || /automated/i.test(t)) return t;
-  return `${t} ${AI_DISCLOSURE}`;
 }
 
 export function humanHandoffReply(clinicName: string): string {
