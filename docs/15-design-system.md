@@ -73,8 +73,9 @@ catchline.ai match and the pine/orange trial. Fonts, motion and layout rules bel
 - Never use em dashes (see the writing-style rule in `CLAUDE.md`). Use commas, periods, parentheses.
 
 ## Brand mark
-- The logo is the original Catchline image mark (`public/logo.png`, `public/icon.png`, favicon at
-  `src/app/icon.png`). The "catch line" Wordmark B (two points, one sagging stroke) was tried and
+- The logo is the tooth + house mark (2026-12-03): `public/icon.png` in headers, `public/logo.png`
+  lockup, `public/logo-white.png` on dark, favicon and app icons in `src/app/`. Old tooth logo in
+  `docs/brand/`. The "catch line" Wordmark B (two points, one sagging stroke) was tried and
   reverted by the owner; it remains a candidate for the stylized trademark filing only (docs/16).
 
 ## Empty states
