@@ -110,7 +110,9 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   page, a named staff member does** (matches the Terms).
 - **Brand mark: tooth + house logo (2026-12-03, owner-picked).** A tooth outline with a house
   inside, signal arcs and a teal brush stroke, so it covers dental clinics and home services. Files:
-  `public/icon.png` (header, sidebar, onboarding), `public/logo.png` (mark + "Catchline" lockup for
+  `public/brand/catchline-mark-2026-12.png` (header, sidebar, onboarding; a NEW file name on purpose:
+  `/icon.png` is served `immutable` for a year, so browsers kept the old logo. Change the file name
+  again if the mark ever changes), `public/logo.png` (mark + "Catchline" lockup for
   decks/social), `public/logo-white.png` (one colour, for dark backgrounds), `src/app/icon.png`
   (192px, Google-compliant), `src/app/favicon.ico`, `src/app/apple-icon.png`. Cut from an AI-made
   raster image: get a designer to redraw it as a vector before print or a trademark filing. The old

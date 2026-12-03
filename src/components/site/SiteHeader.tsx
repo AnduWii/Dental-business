@@ -13,7 +13,7 @@ export const SITE_NAV: Array<{ href: string; label: string }> = [
 
 export function SiteLogo({ className = "h-8 w-auto" }: { className?: string }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/icon.png" alt="" className={className} />;
+  return <img src="/brand/catchline-mark-2026-12.png" alt="" className={className} />;
 }
 
 export function SiteHeader({ cta = true }: { cta?: boolean }) {

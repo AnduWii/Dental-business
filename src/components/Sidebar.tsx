@@ -20,7 +20,7 @@ export function Sidebar({ clinicName, isAdmin = false }: { clinicName: string; i
     <aside className="flex w-[248px] shrink-0 flex-col border-r border-slate-200 bg-white">
       <div className="flex items-center gap-2.5 px-[18px] pb-3.5 pt-[18px]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icon.png" alt="" className="h-[34px] w-auto" />
+        <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-[34px] w-auto" />
         <div className="min-w-0 leading-tight">
           <div className="text-base font-bold text-brand-900">{BRAND.name}</div>
           <div className="truncate text-xs text-slate-400">{clinicName}</div>

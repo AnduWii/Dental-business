@@ -16,7 +16,7 @@ import { OutnumberedScene, LiveTodayScene } from "@/components/landing/Outnumber
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/icon.png" alt="" className={className} />
+    <img src="/brand/catchline-mark-2026-12.png" alt="" className={className} />
   );
 }
 
