@@ -363,31 +363,36 @@ html.scenes [data-scene] [data-explore-card] {
 html.scenes [data-scene]::before {
   content: "";
   position: absolute;
-  inset: 14px 16px 16px;
-  border: 1px solid rgb(15 23 42 / 0.12);
-  border-radius: 18px;
+  inset: 16px 18px 18px;
+  border: 1.5px solid rgb(44 82 130 / 0.45);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
   pointer-events: none;
   z-index: 5;
 }
+/* The scene's name sits on the top edge as a solid navy tab. */
 html.scenes [data-scene][data-label]::after {
   content: attr(data-label);
   position: absolute;
-  top: 5px;
-  left: 44px;
-  padding: 0 10px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 18px;
-  color: rgb(100 116 139);
-  background: inherit;
+  top: 4px;
+  left: 48px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: #2c5282;
   pointer-events: none;
   z-index: 6;
 }
 html.scenes [data-scene].bg-brand-900::before {
-  border-color: rgb(255 255 255 / 0.16);
+  border-color: rgb(255 255 255 / 0.35);
 }
 html.scenes [data-scene].bg-brand-900[data-label]::after {
-  color: rgb(148 163 184);
+  color: #1a2b48;
+  background: #fff;
 }
 /* Full-width section rules would cut across the frame. */
 html.scenes [data-scene-inner] > section {
@@ -400,7 +405,7 @@ html.scenes [data-scene-inner] > section {
     border-radius: 14px;
   }
   html.scenes [data-scene][data-label]::after {
-    top: -1px;
+    top: -2px;
     left: 26px;
     font-size: 11px;
   }
