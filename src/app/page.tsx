@@ -39,51 +39,75 @@ function Plus({ className = "" }: { className?: string }) {
 const FAQ: Array<{ q: string; a: string }> = [
   {
     q: "What kinds of businesses is it for?",
-    a: "Any business that books work by phone and sometimes cannot pick up, from home services to clinics, salons and restaurants. We set each one up by hand, so we can tell you on the first call whether it fits.",
+    a: "Any business that books work by phone and sometimes cannot pick up: plumbers, HVAC and electrical crews, cleaners and movers, dental and vet clinics, salons and spas, restaurants that take reservations, and small offices where the person who answers the phone is also doing the work. The common thread is that a missed call is a missed booking. We set every business up by hand, so on the first call we will tell you honestly whether it fits. If most of your calls are people who only want your hours or address, a text-back may not be worth it for you, and we will say so.",
+  },
+  {
+    q: "How does it actually work, start to finish?",
+    a: "A caller rings your normal number and nobody picks up. Your carrier forwards the unanswered call to a Catchline number we set up for you, and the caller hears a short greeting from your business. Within seconds they get a text from you. The assistant asks, one question at a time, for their name, what they need, how urgent it is and whether they want to book. When the answers are in, your team gets a short summary by text and the full conversation shows up in your inbox. A person on your team takes it from there.",
   },
   {
     q: "Does my phone number change?",
-    a: "No. Your carrier forwards unanswered or busy calls to a Catchline number we set up for you, after about four rings. Turn forwarding off and everything goes back to how it was.",
-  },
-  {
-    q: "I am out on jobs all day. Who gets the page?",
-    a: "Whoever you choose: your cell, the office manager's or a dispatcher's. The full conversation waits in the dashboard.",
-  },
-  {
-    q: "What do callers see when we text back?",
-    a: "A text from your Catchline number that opens with your business name, in words you approve.",
+    a: "No. Your customers keep calling the number they already have. We turn on conditional call forwarding with your carrier so that only unanswered or busy calls go to your Catchline number, usually after about four rings. Calls you pick up are never touched. If you ever want to stop, turn forwarding off and your phone works exactly the way it did before, with nothing to uninstall.",
   },
   {
     q: "Does an AI answer our phone calls?",
-    a: "No. A forwarded caller hears a short recorded greeting saying a text is on the way. Everything automated happens by text, and your team can take over any time.",
+    a: "No. Catchline is a text message assistant, not a voice bot. A forwarded caller hears a short recorded greeting saying a text is on the way, and nothing on the phone line talks back to them. Everything automated happens by text, where the caller can reply when it suits them. Your team can step into any conversation at any time.",
   },
   {
-    q: "Will it quote prices, give advice or book appointments?",
-    a: "No. It only asks for their name, what they need, how urgent it is and whether they want to book. Your team handles prices, advice and booking. If a message sounds like an emergency, the caller is told to call 911 and your team is paged.",
-  },
-  {
-    q: "What happens after hours?",
-    a: "The 9 PM caller gets a text within seconds, and you start the morning knowing who called and why.",
-  },
-  {
-    q: "Which phone systems does it work with?",
-    a: "Any line with call forwarding on no answer and on busy, which most landlines, cell plans and internet phone systems have. We check yours during setup. Nothing to install.",
-  },
-  {
-    q: "Where is customer data stored?",
-    a: "Our database is in Montreal, Canada. Twilio and OpenAI, which send texts and draft replies, may process phone numbers and message text in the United States. Details are in our Privacy Policy and Data Processing Agreement.",
-  },
-  {
-    q: "What if a caller wants to talk to a person?",
-    a: "The automated replies stop and your team is paged. You can also take over any conversation from the inbox.",
+    q: "What do callers see when we text back?",
+    a: "A text from your Catchline number that opens with your business name, in words you approve before anything goes live. A typical first message thanks them for calling, says you missed them and asks what they need. Replies stay short and plain, one question at a time, so they read like a quick note from your office rather than a form.",
   },
   {
     q: "Can we change what the text says?",
-    a: "Yes. We write the first version with you, and you can change it in settings.",
+    a: "Yes. We write the first version with you during setup, using the way you already talk to customers. After that you can edit the text-back message yourself in settings at any time, and the change applies to the next missed call. If you want help rewording it, send us what you have and we will suggest a version.",
+  },
+  {
+    q: "Will it quote prices, give advice or book appointments?",
+    a: "No, on purpose. The assistant only asks for the caller's name, what they need, how urgent it is and whether they want to book. It does not quote prices, give medical, legal or technical advice, promise availability or put anything on your calendar. Your team decides all of that, which keeps you in control of your schedule and avoids the wrong promise going out under your name.",
+  },
+  {
+    q: "What happens with an emergency?",
+    a: "If a message sounds like an emergency, such as no heat in winter, a burst pipe, severe pain or someone hurt, the conversation is flagged as urgent and your team is paged right away. If it sounds like a danger to someone's health or safety, the caller is told to call 911. Urgent conversations sit at the top of your inbox so nobody has to dig for them.",
+  },
+  {
+    q: "I am out on jobs all day. Who gets the page?",
+    a: "Whoever you choose: your own cell, an office manager, a dispatcher or a shared work phone. The page is a short text with the caller's name, what they need and how urgent it is, so you can decide in a few seconds whether to call back now or after the job. The full conversation waits in the dashboard and works in a phone browser, so you can read it from the truck.",
+  },
+  {
+    q: "What if a caller wants to talk to a person?",
+    a: "If a caller asks for a person, or asks whether they are talking to a real person, the automated replies stop. The caller gets a short text saying someone from your team will follow up, and your team is paged. You can also take over any conversation yourself from the inbox at any time, and the assistant stays out of it from then on.",
+  },
+  {
+    q: "What happens after hours and on weekends?",
+    a: "Catchline works the same way at 9 PM on a Sunday as it does at noon on a Tuesday. The caller gets a text within seconds, answers a few questions while it is on their mind, and you start the next morning with a list of who called, what they need and who is ready to book.",
   },
   {
     q: "What if the caller is on a landline?",
-    a: "Landlines cannot get texts, but the call still lands in your missed-call log with the number, so your team can call back.",
+    a: "Landlines cannot receive texts, so the text-back will not reach them. The call still lands in your missed-call log with the number and time, so your team can see it and call back. In practice most people calling a business today are on a cell phone.",
+  },
+  {
+    q: "Which phone systems does it work with?",
+    a: "Any line that supports call forwarding on no answer and on busy. Most business landlines, cell plans and internet phone systems do. We check your line during setup and turn forwarding on with you, either with a short code from your phone or a quick call to your carrier. There is no app or hardware to install.",
+  },
+  {
+    q: "How long does setup take?",
+    a: "Most of the work is on our side. We get your Catchline number ready, write the first text-back with you and set who gets alerts. Then we spend a short call with you turning on forwarding and making a test call on your real line, so you see the text arrive before anything goes live. If your carrier cooperates, you can be running the same day.",
+  },
+  {
+    q: "What does it cost, and is there a contract?",
+    a: "The first 14 days on your real line are free. After that it is $150 CAD a month for one business number, which covers your Catchline number, the text-back and intake, alerts to your team, the inbox and missed-call log, and setup with you. There is no contract and no setup fee. You can cancel at any time and we turn forwarding off with you.",
+  },
+  {
+    q: "We have more than one location. How does that work?",
+    a: "Each location gets its own Catchline number and its own text-back message, so callers hear from the right place and the right team gets paged. Talk to us about pricing for several locations before you start, and we will set them up one at a time so each one is tested on its own line.",
+  },
+  {
+    q: "Where is customer data stored, and who can see it?",
+    a: "Our database is in Montreal, Canada. Twilio, which sends and receives the texts, and OpenAI, which helps draft replies, may process phone numbers and message text in the United States. Only people on your team with a login can see your conversations, and each business can only see its own. Closed conversations are deleted after about 12 months by default, and you can ask for earlier deletion. Details are in our Privacy Policy and Data Processing Agreement.",
+  },
+  {
+    q: "Can callers opt out of texts?",
+    a: "Yes. A caller can reply STOP at any time and they will not get any more texts from your Catchline number. If they change their mind, replying START turns texts back on. This is handled automatically, so you never have to manage an opt-out list.",
   },
 ];
 
@@ -909,14 +933,9 @@ export default function LandingPage() {
                   </div>
                 </Reveal>
               </div>
-              <div>
-                {FAQ.map((item, i) => (
-                  <Reveal
-                    variant="tilt-up"
-                    key={item.q}
-                    delay={Math.min(i * 60, 240)}
-                  >
-                    <details className="group border-b border-slate-200">
+              <Reveal variant="tilt-up" delay={120}>
+                {FAQ.map((item) => (
+                    <details key={item.q} className="group border-b border-slate-200">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
                         <span className="text-[17px] font-semibold text-brand-900">
                           {item.q}
@@ -927,9 +946,8 @@ export default function LandingPage() {
                         {item.a}
                       </p>
                     </details>
-                  </Reveal>
                 ))}
-              </div>
+              </Reveal>
             </div>
           </section>
         </Scene>
