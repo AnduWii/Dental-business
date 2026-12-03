@@ -359,8 +359,10 @@ html.scenes [data-scene] [data-explore-card] {
 
 /* Scene frames (2026-12-03): each full-screen scene sits inside a thin
    rounded border with its name on the top edge, so a scene reads as a page
-   with a margin rather than content floating in empty space. */
-html.scenes [data-scene]::before {
+   with a margin rather than content floating in empty space. The frame is
+   drawn on the scene's inner layer, so it moves with the content during
+   transitions and in-scene scrolling instead of staying fixed on screen. */
+html.scenes [data-scene-inner]::before {
   content: "";
   position: absolute;
   inset: 16px 18px 18px;
@@ -371,7 +373,7 @@ html.scenes [data-scene]::before {
   z-index: 5;
 }
 /* The scene's name sits on the top edge as a solid navy tab. */
-html.scenes [data-scene][data-label]::after {
+html.scenes [data-scene][data-label] > [data-scene-inner]::after {
   content: attr(data-label);
   position: absolute;
   top: 4px;
@@ -387,10 +389,10 @@ html.scenes [data-scene][data-label]::after {
   pointer-events: none;
   z-index: 6;
 }
-html.scenes [data-scene].bg-brand-900::before {
+html.scenes [data-scene].bg-brand-900 > [data-scene-inner]::before {
   border-color: rgb(255 255 255 / 0.35);
 }
-html.scenes [data-scene].bg-brand-900[data-label]::after {
+html.scenes [data-scene].bg-brand-900[data-label] > [data-scene-inner]::after {
   color: #1a2b48;
   background: #fff;
 }
@@ -400,11 +402,11 @@ html.scenes [data-scene-inner] > section {
   border-bottom-width: 0;
 }
 @media (max-width: 640px) {
-  html.scenes [data-scene]::before {
+  html.scenes [data-scene-inner]::before {
     inset: 8px 8px 10px;
     border-radius: 14px;
   }
-  html.scenes [data-scene][data-label]::after {
+  html.scenes [data-scene][data-label] > [data-scene-inner]::after {
     top: -2px;
     left: 26px;
     font-size: 11px;

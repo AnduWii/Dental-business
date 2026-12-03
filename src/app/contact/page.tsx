@@ -14,7 +14,7 @@ export default function ContactPage() {
     <main className="min-h-screen bg-white">
       <SiteHeader />
 
-      <section className="mx-auto grid max-w-[1080px] gap-12 px-6 py-20 sm:px-8 md:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-[1080px] gap-12 px-6 py-20 sm:px-8 md:grid-cols-[0.8fr_1.2fr] [&>*]:min-w-0">
         <div>
           <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
             Ask us anything

@@ -63,7 +63,7 @@ export function Scene({
       data-label={label}
       className={className}
     >
-      <div data-scene-inner>{children}</div>
+      <div data-scene-inner data-label={label}>{children}</div>
     </div>
   );
 }

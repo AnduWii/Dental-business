@@ -27,7 +27,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
 export function SiteFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white py-14">
-      <div className="mx-auto grid max-w-[1080px] gap-10 px-6 text-[14px] sm:grid-cols-2 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] xl:max-w-[1240px]">
+      <div className="mx-auto grid max-w-[1080px] gap-10 px-6 text-[14px] sm:grid-cols-2 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] xl:max-w-[1240px] [&>*]:min-w-0">
         <div>
           <div className="flex items-center gap-2.5">
             <SiteLogo className="h-7 w-auto" />

@@ -297,7 +297,7 @@ export default function LandingPage() {
       <SceneStage>
         {/* Hero */}
         <Scene effect="rise" className="bg-slate-50" dwell={4.5} dwellAtEnd>
-          <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
+          <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
             <div>
               <Reveal>
                 <p className="text-[12px] font-medium text-slate-500">
@@ -380,7 +380,7 @@ export default function LandingPage() {
         {/* The slogan statement */}
         <Scene label="Why we exist" effect="zoom-in" className="bg-slate-50">
           <section className="py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr] [&>*]:min-w-0">
               <Reveal variant="swing-left">
                 <Photo
                   image={LANDING_IMAGES.catchLine}
@@ -416,7 +416,7 @@ export default function LandingPage() {
         {/* Who it is for: the wider market (2026-12) */}
         <Scene label="Who it's for" effect="from-bottom" className="bg-slate-50">
           <section id="who" className="scroll-mt-20 border-t border-slate-200 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
               <div>
                 <Reveal>
                   <p className="text-[12px] font-medium text-slate-500">
@@ -482,7 +482,7 @@ export default function LandingPage() {
         {/* The lunch-hour test: the problem, proven by the reader */}
         <Scene label="Try this tomorrow" effect="slide" className="bg-slate-50">
           <section className="border-t border-slate-200 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr] [&>*]:min-w-0">
               <div>
                 <Reveal variant="swing-right">
                   <p className="text-[12px] font-medium text-slate-500">
@@ -539,7 +539,7 @@ export default function LandingPage() {
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
           >
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr] [&>*]:min-w-0">
               <div>
                 <Reveal>
                   <p className="text-[12px] font-medium text-slate-500">
@@ -592,7 +592,7 @@ export default function LandingPage() {
         {/* The part your team sees */}
         <Scene label="Your inbox" effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-white py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
                 <Reveal variant="zoom-far">
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[54px]">
@@ -726,7 +726,7 @@ export default function LandingPage() {
         {/* The deal: dark pricing band */}
         <Scene label="Pricing" effect="zoom-in" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20 [&>*]:min-w-0">
             <div>
               <Reveal>
                 <p className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
@@ -811,7 +811,7 @@ export default function LandingPage() {
         {/* About us */}
         <Scene label="About us" effect="slide" className="bg-white">
           <section id="about" className="scroll-mt-20 py-24">
-            <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px]">
+            <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px] [&>*]:min-w-0">
               <div>
                 <Reveal>
                   <p className="text-[12px] font-medium text-slate-500">About us</p>
@@ -876,7 +876,7 @@ export default function LandingPage() {
         {/* FAQ */}
         <Scene label="Questions" effect="from-bottom" className="bg-slate-50">
           <section id="questions" className="scroll-mt-20 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
                 <Reveal variant="drop">
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
@@ -980,7 +980,7 @@ export default function LandingPage() {
           </section>
 
           <footer className="border-t border-slate-200 py-14">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-10 px-8 text-[14px] sm:grid-cols-2 md:grid-cols-[1.4fr_1fr_1fr_1fr] [&>*]:min-w-0">
               <div>
                 <div className="flex items-center gap-2.5">
                   <LogoMark className="h-7 w-auto" />
