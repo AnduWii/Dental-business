@@ -16,7 +16,7 @@ export default async function OnboardingPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/icon.png" alt="" className="h-[30px] w-auto" />
           <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-            Step 1 of 2 · Set up clinic
+            Step 1 of 2: Set up clinic
           </span>
         </div>
         <h1 className="mt-[18px] text-[27px] font-bold tracking-tight text-brand-900">

@@ -340,7 +340,7 @@ export default function LandingPage() {
                   phone="(905) 555-0142"
                   missedAt="10:12 AM"
                   messages={DEMO_CHAT}
-                  pagedLine="Team paged with the summary · 10:12 AM"
+                  pagedLine="Team paged with the summary at 10:12 AM"
                 />
               </div>
             </Reveal>
@@ -660,7 +660,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500">
-                    Example data · This is the live dashboard your team signs
+                    Example data. This is the live dashboard your team signs
                     into
                   </div>
                 </InboxArrival>
@@ -691,7 +691,7 @@ export default function LandingPage() {
                     $150
                   </span>
                   <span className="text-[12px] font-medium text-slate-400">
-                    CAD per month · After the free 14-day pilot
+                    CAD per month, after the free 14-day pilot
                   </span>
                 </div>
               </Reveal>
@@ -746,7 +746,7 @@ export default function LandingPage() {
                     delay={Math.min(200 + i * 80, 440)}
                     className="grid gap-2 border-b border-white/15 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
                   >
-                    <p className="pt-0.5 font-mono text-[12px] text-brand-300">
+                    <p className="text-[15px] font-semibold text-brand-200">
                       {row.when}
                     </p>
                     <p className="text-[15px] leading-relaxed text-slate-300">

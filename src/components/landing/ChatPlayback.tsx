@@ -170,7 +170,7 @@ export function ChatPlayback({
     >
       {/* Line header */}
       <div className="text-[12px] font-medium flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-slate-500">
-        <span>Catchline · Text assistant</span>
+        <span>Catchline: text assistant</span>
         <span>Missed call {missedAt}</span>
       </div>
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
@@ -182,7 +182,7 @@ export function ChatPlayback({
         </span>
         <div className="leading-tight">
           <div className="text-sm font-semibold text-white">{caller}</div>
-          <div className="font-mono text-[11px] text-slate-400">{phone}</div>
+          <div className="text-[12px] text-slate-400">{phone}</div>
         </div>
         <span
           className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${

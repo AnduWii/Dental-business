@@ -101,7 +101,7 @@ export function LegalPage({
         <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
           {title}
         </h1>
-        <p className="mt-3 font-mono text-[12px] text-slate-400">Last updated {updated}</p>
+        <p className="mt-3 text-[13px] text-slate-500">Last updated {updated}</p>
         {intro ? (
           <p className="mt-6 text-[16px] leading-relaxed text-slate-700">{intro}</p>
         ) : null}

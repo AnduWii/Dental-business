@@ -18,10 +18,10 @@ function metadataBase(): URL | undefined {
 
 export const metadata: Metadata = {
   metadataBase: metadataBase(),
-  title: `${BRAND.name} · ${BRAND.tagline}`,
+  title: `${BRAND.name}: ${BRAND.tagline}`,
   description,
   openGraph: {
-    title: `${BRAND.name} · ${BRAND.tagline}`,
+    title: `${BRAND.name}: ${BRAND.tagline}`,
     description,
     type: "website",
     siteName: BRAND.name,

@@ -9,11 +9,11 @@ import { BRAND } from "@/lib/constants";
 // the code on main.
 
 const WAITING: Array<{ when: string; who: string; what: string; done: boolean }> = [
-  { when: "Missed call · 9:58", who: "(905) 555-0187", what: "Water heater leaking in the basement", done: true },
-  { when: "Missed call · 10:04", who: "Priya Shah", what: "Wants a quote for a new AC before summer", done: true },
-  { when: "Missed call · 10:12", who: "Dave Kowalski", what: "Furnace out, no heat, home all afternoon", done: true },
-  { when: "Missed call · 10:20", who: "(289) 555-0113", what: "Can someone call me back about a maintenance plan?", done: false },
-  { when: "Missed call · 10:31", who: "James Okonkwo", what: "Move Thursday's visit to next week", done: false },
+  { when: "missed call at 9:58", who: "(905) 555-0187", what: "Water heater leaking in the basement", done: true },
+  { when: "missed call at 10:04", who: "Priya Shah", what: "Wants a quote for a new AC before summer", done: true },
+  { when: "missed call at 10:12", who: "Dave Kowalski", what: "Furnace out, no heat, home all afternoon", done: true },
+  { when: "missed call at 10:20", who: "(289) 555-0113", what: "Can someone call me back about a maintenance plan?", done: false },
+  { when: "missed call at 10:31", who: "James Okonkwo", what: "Move Thursday's visit to next week", done: false },
 ];
 
 function PhoneIcon() {
@@ -54,7 +54,7 @@ export function OutnumberedScene() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[14px] font-semibold text-brand-900">
-                      {row.who} <span className="font-normal text-slate-400">· {row.when}</span>
+                      {row.who} <span className="font-normal text-slate-400">, {row.when}</span>
                     </p>
                     <p className="truncate text-[13px] text-slate-500">{row.what}</p>
                   </div>
@@ -112,7 +112,7 @@ export function LiveTodayScene() {
             <div className="grid overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 lg:grid-cols-4">
               {LIVE.map((f) => (
                 <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[10px] text-emerald-700">
+                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
                     Live
                   </span>
                   <h3 className="mt-3 text-[16px] font-semibold text-brand-900">{f.title}</h3>

@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/constants";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy · ${BRAND.name}`,
+  title: `${BRAND.name}: Privacy Policy`,
   description:
     "How Catchline collects, uses, stores, and protects information when it recovers missed calls for dental clinics.",
 };

@@ -5,7 +5,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 
 export const metadata: Metadata = {
-  title: `Contact · ${BRAND.name}`,
+  title: `${BRAND.name}: Contact`,
   description: "Ask the Catchline team a question about the pilot, pricing, privacy or phone setup.",
 };
 

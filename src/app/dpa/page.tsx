@@ -3,7 +3,7 @@ import { BRAND } from "@/lib/constants";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: `Data Processing Agreement · ${BRAND.name}`,
+  title: `${BRAND.name}: Data Processing Agreement`,
   description:
     "The data-processing terms between Catchline and the dental clinics it serves, covering roles, security, sub-processors, residency, breach notice, and deletion.",
 };

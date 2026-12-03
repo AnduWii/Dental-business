@@ -304,7 +304,7 @@ export function WhyCatchlineScenes() {
                   delay={Math.min(i * 80, 240)}
                   className="grid gap-3 border-b border-white/15 py-6 md:grid-cols-[10rem_1fr_1fr] md:gap-8"
                 >
-                  <p className="pt-0.5 font-mono text-[12px] text-brand-300">{row.topic}</p>
+                  <p className="text-[15px] font-semibold text-brand-200">{row.topic}</p>
                   <p className="text-[15px] leading-relaxed text-slate-400">
                     <span className="mb-1 block text-[12px] font-medium text-slate-500 md:hidden">
                       A typical AI voice receptionist
