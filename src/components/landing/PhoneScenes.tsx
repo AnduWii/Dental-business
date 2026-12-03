@@ -18,7 +18,7 @@ function PhoneFrame({
     >
       <div className="overflow-hidden rounded-[1.75rem] border border-slate-200">
         <div className="flex items-center justify-between bg-slate-50 px-5 pt-3 text-[11px] font-medium text-slate-500">
-          <span>12:40</span>
+          <span>10:14</span>
           <span className="h-1.5 w-12 rounded-full bg-slate-200" aria-hidden="true" />
           <span className="font-mono">5G</span>
         </div>
