@@ -3,12 +3,12 @@ import { BRAND } from "@/lib/constants";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: `Data Processing Agreement · ${BRAND.name}`,
+  title: `${BRAND.name}: Data Processing Agreement`,
   description:
     "The data-processing terms between Catchline and the dental clinics it serves, covering roles, security, sub-processors, residency, breach notice, and deletion.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {
@@ -222,7 +222,12 @@ const sections: LegalSection[] = [
       },
       {
         type: "p",
-        text: `Catchline: ${BRAND.legalEntity}. Signed by Andrew Li, Founder. Date: [ ].`,
+        // legalEntity already ends in "Inc.", so no extra period here.
+        text: `Catchline: ${BRAND.legalEntity} Signed by Andrew Li, Co-founder and CEO, November 2026.`,
+      },
+      {
+        type: "p",
+        text: "Cofounders: Andrew Li (CEO), Jack Deudney (CFO), Michael Huang (CPO) and Pierce Mercer (CMO).",
       },
       { type: "contact", email: BRAND.supportEmail },
     ],

@@ -137,7 +137,7 @@ export function ConversationView({
               >
                 <p className="whitespace-pre-wrap">{m.body}</p>
                 <p className={`mt-1 text-[10px] ${inbound ? "text-slate-400" : "text-white/70"}`}>
-                  {m.sender === "ai" ? "Autopilot · " : m.sender === "staff" ? "You · " : ""}
+                  {m.sender === "ai" ? "Autopilot: " : m.sender === "staff" ? "You: " : ""}
                   {formatDateTime(m.created_at)}
                 </p>
               </div>

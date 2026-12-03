@@ -14,7 +14,7 @@ new session: read this, then `README.md` and `docs/`.
 > em dashes.
 >
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
-> Steel-blue accent on a near-monochrome base, Young Serif headings + Public Sans body + Fragment
+> Warm off-white base, deep navy text, one muted blue accent, clay for status only (2026-12-02), Young Serif headings + Public Sans body + Fragment
 > Mono micro-labels, `rounded-md`
 > for primary buttons, `shadow-sm` max (no blur or glow), zero emojis in the UI, 150ms hover fades,
 > scroll reveals only per the rules in docs/15, no trailing periods on display headings, no
@@ -59,7 +59,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -131,13 +131,13 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
 - **First pilot in progress: Emerald Park Dental** (owner's relative, free 14-day pilot). Clinic
   configured, internal tests passed; blocked only on conditional forwarding on their Rogers
   business landline (see "Immediate next steps").
-- **AI disclosure + ask for a person (2026-11-30, RCDSO AI guidance recs 11 and 14):** when
-  `ai_enabled`, the first text-back gets "This is an automated assistant." appended in code (the
-  "Reply HUMAN" line was removed from the text at the owner's request on 2026-12-01; the handoff
-  still works when a patient writes HUMAN or asks in plain words, e.g. "can I talk to a person") (`src/lib/disclosure.ts`, skipped if the clinic's own message
-  already says "automated"). A patient asking for a person flips the thread to human mode, gets a
-  confirmation, and the front desk is paged. The intake prompt no longer tells the AI to sound
-  "human" and forbids claiming to be a person.
+- **No AI disclosure in texts (owner decision, 2026-12-03); handoff on request stays.** The first
+  text-back and the landing demo no longer say "This is an automated assistant" (that line was added
+  2026-11-30 for RCDSO AI guidance rec 11 and removed at the owner's request). Fixed rules, do not
+  change: the intake prompt never claims to be a person or uses a human name, and
+  `src/lib/disclosure.ts` `wantsHuman()` hands the thread to staff (human mode, confirmation text,
+  desk paged) when a caller asks for a person OR asks whether they are talking to a bot/AI/person.
+  Risk to raise with dental clinics: RCDSO recommends disclosure to patients.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
   to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
   Vercel project moved to the `catchlineservices` team). Use the `www` address for
@@ -152,6 +152,16 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
   per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
   "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
+- **Wider-market overhaul (2026-12-02):** the landing page now sells to any business that books by
+  phone (Ontario home services first, plus clinics, salons, restaurants), with a "Who it's for"
+  section, a home-services hero demo, a waiting-callers section and a "Live today" grid, and a
+  calm navy + muted blue palette on warm off-white (docs/15; a catchline.ai colour match was tried
+  and dropped the same day).
+  **catchline.ai is a different company using the name "Catchline"** (AI front desk for car
+  dealers): a bigger trademark conflict than docs/16 lists; get counsel before filing or ad spend. Product code
+  is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
+  are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
+  and PHIPA. Fix those before a non-dental business goes live.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
@@ -159,6 +169,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   `CONTACT_FROM_EMAIL`, default `onboarding@resend.dev`, which only delivers to the Resend
   account's own email, so register Resend with team.catchlineservices@gmail.com or verify the
   domain). The homepage's three mailto links now point to `/contact`.
+- **Dashboard alerts (2026-12-02):** `src/components/AlertCenter.tsx` (bar at the top of every
+  dashboard page) rings on each new dashboard notification via Supabase realtime, tone by urgency
+  (`src/lib/alert-sounds.ts`: emergency alarm, phone-style ring for missed calls and leads, soft chime
+  for replies; Web Audio, no files; staff click "Turn on sound" once per browser). **Device pop-ups
+  (Web Push):** "Get alerts on this device" registers `public/sw.js` and saves the device in
+  `push_subscriptions`; `src/lib/push.ts` sends from `notifyClinic()` and the voice webhook. No app
+  needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
+  (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
+  AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -175,7 +194,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 68 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 75 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -245,7 +264,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 68 unit tests (Vitest)
+npm run test       # 75 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

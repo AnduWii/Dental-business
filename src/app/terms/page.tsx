@@ -3,12 +3,12 @@ import { BRAND } from "@/lib/constants";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: `Terms of Service · ${BRAND.name}`,
+  title: `${BRAND.name}: Terms of Service`,
   description:
     "The terms that govern use of Catchline's missed-call recovery service by dental clinics.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {

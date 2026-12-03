@@ -101,7 +101,12 @@ export function ChatPlayback({
     if (!el) return;
     // Scene mode: each bit of scroll plays the next part of the conversation,
     // and scrolling back up takes it back.
-    const off = onSceneProgress(el, (progress) => {
+    // The conversation finishes at PLAY_END of the scene's dwell; the rest is
+    // a hold so the last message can be read before the next scene comes in
+    // (Sir, 2026-12-01: the last text barely showed before the transition).
+    const PLAY_END = 0.75;
+    const off = onSceneProgress(el, (raw) => {
+      const progress = Math.min(1, raw / PLAY_END);
       const steps = progress * count;
       const whole = Math.floor(steps);
       setStarted(true);
@@ -165,7 +170,7 @@ export function ChatPlayback({
     >
       {/* Line header */}
       <div className="text-[12px] font-medium flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-slate-500">
-        <span>Catchline · Text assistant</span>
+        <span>Catchline: text assistant</span>
         <span>Missed call {missedAt}</span>
       </div>
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
@@ -177,19 +182,19 @@ export function ChatPlayback({
         </span>
         <div className="leading-tight">
           <div className="text-sm font-semibold text-white">{caller}</div>
-          <div className="font-mono text-[11px] text-slate-400">{phone}</div>
+          <div className="text-[12px] text-slate-400">{phone}</div>
         </div>
         <span
           className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
-            urgent ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"
+            urgent ? "bg-red-100 text-red-800" : "bg-signal-100 text-signal-800"
           }`}
         >
-          {urgent ? "Emergency" : "Missed call"}
+          {urgent ? "Urgent" : "Missed call"}
         </span>
       </div>
 
       {/* Thread */}
-      <div className="relative flex flex-col gap-3 bg-[#18242f] p-4">
+      <div className="relative flex flex-col gap-3 bg-[#142236] p-4">
         {scrubbed && shown < 0 && typing === null && (
           <p className="text-[12px] font-medium absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-slate-500">
             Scroll to play the conversation

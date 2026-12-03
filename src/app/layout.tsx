@@ -4,7 +4,7 @@ import { BRAND } from "@/lib/constants";
 import { env } from "@/lib/env";
 
 const description =
-  "Catchline is a text message assistant for dental clinics: it texts back patients the instant a call is missed, captures the lead, and pages your front desk.";
+  "Catchline is a text message assistant for businesses that book by phone, from Ontario home services to clinics, salons and restaurants. When a call goes unanswered it texts the caller back within seconds, finds out what they need, and pages your team.";
 
 // A malformed NEXT_PUBLIC_APP_URL (e.g. missing https://) must never break the
 // build; without a base, Next just skips absolute OG URLs.
@@ -18,10 +18,10 @@ function metadataBase(): URL | undefined {
 
 export const metadata: Metadata = {
   metadataBase: metadataBase(),
-  title: `${BRAND.name} · ${BRAND.tagline}`,
+  title: `${BRAND.name}: ${BRAND.tagline}`,
   description,
   openGraph: {
-    title: `${BRAND.name} · ${BRAND.tagline}`,
+    title: `${BRAND.name}: ${BRAND.tagline}`,
     description,
     type: "website",
     siteName: BRAND.name,
@@ -36,10 +36,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             (which hide content until it enters the viewport) never apply for
             no-JS visitors. See globals.css. On the landing page it also turns
             on the scroll-driven scenes, unless the visitor prefers reduced
-            motion (src/components/landing/Scenes.tsx). */}
+            motion or the screen is narrower than 768px (phones get the
+            normal stacked page with scroll reveals; pinned full-screen scenes
+            fight the mobile address bar and hide tall sections). See
+            src/components/landing/Scenes.tsx. */}
         <script
           dangerouslySetInnerHTML={{ __html:
-              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('scenes')" }}
+              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-width: 768px)').matches)d.classList.add('scenes')" }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

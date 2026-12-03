@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms } from "@/lib/twilio";
 import { env } from "@/lib/env";
 import type { Clinic, NotificationType } from "@/lib/types";
+import { pushToClinic } from "@/lib/push";
 
 interface NotifyArgs {
   clinic: Clinic;
@@ -27,6 +28,9 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
     body,
     status: "sent",
   });
+
+  // 1b) Pop-up alert on every phone/computer that turned alerts on.
+  await pushToClinic({ clinicId: clinic.id, type, title, body, conversationId });
 
   // 2) SMS page to the front desk (the core "pager" alert).
   if (clinic.notify_phone && clinic.twilio_number) {

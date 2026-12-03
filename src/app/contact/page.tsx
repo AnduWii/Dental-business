@@ -1,33 +1,20 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { ContactForm } from "@/components/ContactForm";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 export const metadata: Metadata = {
-  title: `Contact · ${BRAND.name}`,
+  title: `${BRAND.name}: Contact`,
   description: "Ask the Catchline team a question about the pilot, pricing, privacy or phone setup.",
 };
 
 export default function ContactPage() {
   return (
     <main className="min-h-screen bg-white">
-      <header className="border-b border-slate-200">
-        <div className="mx-auto flex max-w-[1080px] items-center justify-between px-8 py-4">
-          <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-brand-900">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/icon.png" alt="" className="h-8 w-auto" />
-            {BRAND.name}
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-md bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
-          >
-            Start a pilot
-          </Link>
-        </div>
-      </header>
+      <SiteHeader />
 
-      <section className="mx-auto grid max-w-[1080px] gap-12 px-8 py-20 md:grid-cols-[0.8fr_1.2fr]">
+      <section className="mx-auto grid max-w-[1080px] gap-12 px-6 py-20 sm:px-8 md:grid-cols-[0.8fr_1.2fr]">
         <div>
           <h1 className="font-display text-[36px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
             Ask us anything
@@ -43,6 +30,7 @@ export default function ContactPage() {
         </div>
         <ContactForm />
       </section>
+      <SiteFooter />
     </main>
   );
 }
