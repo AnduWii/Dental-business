@@ -45,21 +45,21 @@ export function OutnumberedScene() {
               {WAITING.length} calls this morning
             </span>
           </Reveal>
-          <div className="mx-auto mt-6 max-w-[34rem] space-y-2.5 text-left">
+          <div className="mx-auto mt-6 max-w-[34rem] space-y-2.5 lg:max-w-[44rem] text-left">
             {WAITING.map((row, i) => (
               <Reveal key={row.when} variant="tilt-up" delay={Math.min(200 + i * 70, 480)}>
-                <div className="flex items-center gap-4 rounded-lg border border-slate-200 bg-white px-4 py-3">
+                <div className="flex items-center gap-4 rounded-lg border border-slate-200 bg-white px-4 py-3 lg:px-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
                     <PhoneIcon />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[14px] font-semibold text-brand-900">
+                    <p className="text-[14px] font-semibold text-brand-900 lg:text-[17px]">
                       {row.who} <span className="font-normal text-slate-400">, {row.when}</span>
                     </p>
-                    <p className="truncate text-[13px] text-slate-500">{row.what}</p>
+                    <p className="truncate text-[13px] text-slate-500 lg:text-[15px]">{row.what}</p>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] ${
                       row.done ? "bg-brand-50 text-brand-700" : "bg-signal-100 text-signal-800"
                     }`}
                   >
@@ -98,12 +98,12 @@ export function LiveTodayScene() {
         <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
           <div className="text-center">
             <Reveal variant="drop">
-              <h2 className="mx-auto max-w-[20em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[48px]">
+              <h2 className="mx-auto max-w-[20em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[48px] lg:text-[60px]">
                 All of this works today
               </h2>
             </Reveal>
             <Reveal variant="tilt-up" className="mt-5" delay={120}>
-              <p className="mx-auto max-w-[34em] text-[16px] leading-relaxed text-slate-600">
+              <p className="mx-auto max-w-[34em] text-[16px] leading-relaxed text-slate-600 lg:text-[19px]">
                 Every feature below runs on our live phone number now. We add new ones when the businesses we set up ask for them.
               </p>
             </Reveal>
@@ -111,12 +111,12 @@ export function LiveTodayScene() {
           <Reveal variant="tilt-up" className="mt-12" delay={160}>
             <div className="grid overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 lg:grid-cols-4">
               {LIVE.map((f) => (
-                <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:p-8 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700">
+                <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:p-9 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
+                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 lg:px-2 lg:text-[13px]">
                     Live
                   </span>
-                  <h3 className="mt-3 text-[16px] font-semibold text-brand-900 lg:text-[18px]">{f.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-slate-500 lg:text-[15px]">{f.body}</p>
+                  <h3 className="mt-3 text-[16px] font-semibold text-brand-900 lg:text-[21px]">{f.title}</h3>
+                  <p className="mt-2 text-[14px] leading-relaxed text-slate-500 lg:text-[17px]">{f.body}</p>
                 </div>
               ))}
             </div>

@@ -592,7 +592,7 @@ export default function LandingPage() {
         {/* The part your team sees */}
         <Scene label="Your inbox" effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-white py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr]">
               <div>
                 <Reveal variant="zoom-far">
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[54px]">
@@ -607,7 +607,7 @@ export default function LandingPage() {
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-4" delay={200}>
-                  <p className="text-[15px] leading-relaxed text-slate-500">
+                  <p className="text-[15px] leading-relaxed text-slate-500 lg:text-[17px]">
                     Urgent calls page your team by text the moment they are
                     flagged.
                   </p>
@@ -616,23 +616,23 @@ export default function LandingPage() {
               <Reveal variant="swing-right" delay={180}>
                 <InboxArrival
                   arrival={
-                    <div className="bg-brand-50/40 px-5 py-4">
+                    <div className="bg-brand-50/40 px-5 py-4 lg:px-7 lg:py-6">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-semibold text-brand-900">
+                        <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           Priya Shah
                         </span>
-                        <span className="text-[12px] font-medium text-brand-600">
+                        <span className="text-[12px] font-medium text-brand-600 lg:text-[13px]">
                           Just now
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                      <p className="mt-1 truncate text-[13px] text-slate-600 lg:mt-1.5 lg:text-[16px]">
                         New customer, wants an AC install before summer
                       </p>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           New customer
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
@@ -640,74 +640,74 @@ export default function LandingPage() {
                   }
                 >
                   <div className="divide-y divide-slate-100">
-                    <div className="px-5 py-4">
+                    <div className="px-5 py-4 lg:px-7 lg:py-6">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-semibold text-brand-900">
+                        <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           Dave Kowalski
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
                           2m ago
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                      <p className="mt-1 truncate text-[13px] text-slate-600 lg:mt-1.5 lg:text-[16px]">
                         Furnace out, no heat, home all afternoon
                       </p>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
+                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-red-800">
                           Urgent
                         </span>
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-amber-800">
                           Needs attention
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
                     </div>
-                    <div className="px-5 py-4">
+                    <div className="px-5 py-4 lg:px-7 lg:py-6">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-semibold text-brand-900">
+                        <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           James Okonkwo
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
                           1h ago
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                      <p className="mt-1 truncate text-[13px] text-slate-600 lg:mt-1.5 lg:text-[16px]">
                         Wants to move Thursday&apos;s maintenance visit to next week
                       </p>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           Reschedule
                         </span>
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-slate-600">
                           Handled
                         </span>
                       </div>
                     </div>
-                    <div className="px-5 py-4">
+                    <div className="px-5 py-4 lg:px-7 lg:py-6">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="text-sm font-semibold text-brand-900">
+                        <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           Maria Lopez
                         </span>
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
                           3h ago
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-[13px] text-slate-600">
+                      <p className="mt-1 truncate text-[13px] text-slate-600 lg:mt-1.5 lg:text-[16px]">
                         Asking about a leaky kitchen tap, any day next week works
                       </p>
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
+                      <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           New customer
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
                     </div>
                   </div>
-                  <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500">
+                  <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500 lg:px-7 lg:py-3.5 lg:text-[14px]">
                     Example data. This is the live dashboard your team signs
                     into
                   </div>
@@ -726,25 +726,25 @@ export default function LandingPage() {
         {/* The deal: dark pricing band */}
         <Scene label="Pricing" effect="zoom-in" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr]">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20">
             <div>
               <Reveal>
-                <p className="text-[12px] font-medium text-slate-400">
+                <p className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
                   See it on your own line first
                 </p>
               </Reveal>
               <Reveal variant="zoom-far" className="mt-6" delay={100}>
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-                  <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
+                  <span className="font-display text-[80px] leading-none text-white sm:text-[104px] lg:text-[140px]">
                     $150
                   </span>
-                  <span className="text-[12px] font-medium text-slate-400">
+                  <span className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
                     CAD per month, after the free 14-day pilot
                   </span>
                 </div>
               </Reveal>
               <Reveal variant="tilt-up" className="mt-6" delay={180}>
-                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
+                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">
                   The first 14 days on your real phone number are free. If it
                 brings you bookings, you continue.{" "}
                   <strong className="font-semibold text-white">
@@ -755,7 +755,7 @@ export default function LandingPage() {
                 </p>
               </Reveal>
               <Reveal variant="tilt-up" className="mt-4" delay={240}>
-                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
+                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">
                   The price includes your Catchline number (you keep your
                 current one), the text-back and intake, alerts to your team,
                 the inbox and call log, and setup with you on your own line.
@@ -768,13 +768,13 @@ export default function LandingPage() {
               >
                 <Link
                   href="/signup"
-                  className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-brand-900 transition-colors duration-150 hover:bg-slate-100"
+                  className="inline-block rounded-md bg-white px-7 py-3.5 font-semibold text-brand-900 lg:px-9 lg:py-4 lg:text-[18px] transition-colors duration-150 hover:bg-slate-100"
                 >
                   Start a pilot
                 </Link>
                 <a
                   href="/contact"
-                  className="text-[15px] font-medium text-slate-300 underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
+                  className="text-[15px] font-medium text-slate-300 lg:text-[17px] underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
                 >
                   Questions first? Ask us
                 </a>
@@ -782,7 +782,7 @@ export default function LandingPage() {
             </div>
             <div>
               <Reveal variant="swing-right" delay={160}>
-                <p className="text-[12px] font-medium text-slate-400">
+                <p className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
                   How the 14-day pilot runs
                 </p>
               </Reveal>
@@ -792,12 +792,12 @@ export default function LandingPage() {
                     key={row.when}
                     variant="tilt-up"
                     delay={Math.min(200 + i * 80, 440)}
-                    className="grid gap-2 border-b border-white/15 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6"
+                    className="grid gap-2 border-b border-white/15 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6 lg:grid-cols-[9rem_1fr] lg:py-6"
                   >
-                    <p className="text-[15px] font-semibold text-brand-200">
+                    <p className="text-[15px] font-semibold text-brand-200 lg:text-[18px]">
                       {row.when}
                     </p>
-                    <p className="text-[15px] leading-relaxed text-slate-300">
+                    <p className="text-[15px] leading-relaxed text-slate-300 lg:text-[18px]">
                       {row.body}
                     </p>
                   </Reveal>

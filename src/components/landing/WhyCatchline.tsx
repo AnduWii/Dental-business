@@ -107,7 +107,7 @@ function CheckTable() {
   return (
     <table className="w-full border-collapse text-left">
       <thead>
-        <tr className="border-b border-white/15 text-[12px] font-medium">
+        <tr className="border-b border-white/15 text-[12px] font-medium lg:text-[14px]">
           <th scope="col" className="py-4 pr-4 font-medium text-slate-400">
             <span className="sr-only">Feature</span>
           </th>
@@ -122,7 +122,7 @@ function CheckTable() {
       <tbody>
         {CHECKS.map((row) => (
           <tr key={row.label} className="border-b border-white/15">
-            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white md:text-[16px]">
+            <th scope="row" className="py-4 pr-4 text-[15px] font-normal leading-snug text-white md:text-[16px] lg:text-[19px]">
               {row.label}
             </th>
             <td className="py-4 pr-4">
