@@ -217,22 +217,22 @@ const PILOT: Array<{ when: string; body: string }> = [
 const TEAM: Array<{ name: string; role: string; bio: string }> = [
   {
     name: "Andrew Li",
-    role: "CEO and CTO",
+    role: "Founder",
     bio: "Built the product: the text assistant, the dashboard and the phone setup behind it.",
   },
   {
     name: "Pierce Mercer",
-    role: "CMO",
+    role: "Co-founder",
     bio: "Runs outreach to businesses, including the lunch-hour calls that show whether a phone is going unanswered.",
   },
   {
     name: "Michael Huang",
-    role: "CPO",
+    role: "Co-founder",
     bio: "Owns the pilot experience, from setting up your line to the review on day 14.",
   },
   {
     name: "Jack Deudney",
-    role: "CFO",
+    role: "Co-founder",
     bio: "Owns our costs and the budget, so the price you pay stays simple.",
   },
 ];
