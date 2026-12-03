@@ -12,6 +12,7 @@ import {
 } from "@/components/landing/ChatPlayback";
 import { InboxArrival } from "@/components/landing/InboxArrival";
 import { ExploreCarousel } from "@/components/landing/ExploreCarousel";
+import { OutnumberedScene, LiveTodayScene } from "@/components/landing/Outnumbered";
 
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
@@ -38,40 +39,48 @@ function Plus({ className = "" }: { className?: string }) {
 
 const FAQ: Array<{ q: string; a: string }> = [
   {
-    q: "Does my clinic's phone number change?",
-    a: "No. You keep your current number, your staff, and your phone system. Your carrier forwards unanswered or busy calls to a dedicated Catchline number we set up for you, usually after about four rings. Turn the forwarding off and everything is back to exactly how it was.",
+    q: "What kinds of businesses is it for?",
+    a: "Any business that books work by phone and sometimes cannot pick up: heating, cooling, plumbing, electrical and other home services, dental and vet clinics, salons and spas, restaurants that take reservations, and shops that book by appointment. We started with dental clinics in Ontario and set every new business up by hand, so we can tell you on the first call whether it fits yours.",
   },
   {
-    q: "What do patients see when we text back?",
-    a: "A text from your dedicated Catchline number that opens with your clinic's name. The whole conversation continues on that number.",
+    q: "Does my phone number change?",
+    a: "No. You keep your current number, your team and your phone system. Your carrier forwards unanswered or busy calls to a dedicated Catchline number we set up for you, usually after about four rings. Turn the forwarding off and everything is back to exactly how it was.",
+  },
+  {
+    q: "I am out on jobs all day. Who gets the page?",
+    a: "Whoever you choose. The summary goes by text to one phone, which can be your own cell, the office manager's or a dispatcher's, and the full conversation is in the dashboard when you get back to the van.",
+  },
+  {
+    q: "What do callers see when we text back?",
+    a: "A text from your dedicated Catchline number that opens with your business name, in words you approve. The whole conversation continues on that number.",
   },
   {
     q: "Does an AI answer our phone calls?",
     a: "No. Catchline is a text message assistant, not an AI receptionist. A forwarded call hears a short pre-set greeting saying a text is on the way, and every automated conversation happens by text. Your team can take over any thread at any time.",
   },
   {
-    q: "Will the text assistant give dental advice or book appointments?",
-    a: "No. It handles administrative intake only: name, reason for calling, urgency, and whether they want to book. It never gives clinical advice, quotes prices, or books times. If a message suggests an emergency, the caller is told to call 911 and your team is paged immediately.",
-  },
-  {
-    q: "Where is patient data stored?",
-    a: "Our database is hosted in Canada, in Montreal. The providers that send texts and generate replies (Twilio and OpenAI) may process phone numbers and message text in the United States. The details are in our Privacy Policy and Data Processing Agreement, linked at the bottom of this page.",
+    q: "Will it quote prices, give advice or book appointments?",
+    a: "No. It handles intake only: name, what they need, how urgent it is, and whether they want to book. It never quotes prices, gives professional or medical advice, or books times. Your team does that. If a message sounds like an emergency, the caller is told to call 911 and your team is paged right away.",
   },
   {
     q: "What happens after hours?",
-    a: "The 9 PM caller gets a text back within seconds, and your front desk starts the morning knowing who called and why.",
+    a: "The 9 PM caller gets a text back within seconds, and you start the next morning knowing who called and why, instead of a list of numbers.",
   },
   {
     q: "Which phone systems does it work with?",
-    a: "Any line that supports conditional call forwarding (forward on no answer and on busy). Most business landlines and VoIP systems offer it, and we confirm yours with you during setup. There is no hardware to install and nothing changes in your practice management software.",
+    a: "Any line that supports conditional call forwarding (forward on no answer and on busy). Most business landlines, cell plans and VoIP systems offer it, and we confirm yours with you during setup. There is no hardware to install and nothing changes in your booking software.",
   },
   {
-    q: "What if a patient wants to talk to a person?",
-    a: "If a patient asks for a person, the automated replies stop and your front desk is paged. Your staff can also take over any conversation from the inbox at any time, and the patient keeps talking on the same thread.",
+    q: "Where is customer data stored?",
+    a: "Our database is hosted in Canada, in Montreal. The providers that send texts and generate replies (Twilio and OpenAI) may process phone numbers and message text in the United States. The details are in our Privacy Policy and Data Processing Agreement, linked at the bottom of this page.",
+  },
+  {
+    q: "What if a caller wants to talk to a person?",
+    a: "If a caller asks for a person, the automated replies stop and your team is paged. You can also take over any conversation from the inbox at any time, and the caller keeps talking on the same thread.",
   },
   {
     q: "Can we change what the text says?",
-    a: "Yes. Your clinic sets its own text-back message in settings. The automated-assistant notice is added for you so patients always know who they are talking to.",
+    a: "Yes. You set your own text-back message in settings, and we write the first version with you during setup.",
   },
   {
     q: "What if the caller is on a landline?",
@@ -85,22 +94,22 @@ const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
   {
     label: "The call",
     title: "Nobody can pick up",
-    body: "Your line rings out or is busy, and your carrier forwards the call to your dedicated Catchline number. The caller hears a short pre-set greeting from your clinic. No AI speaks on the phone.",
+    body: "Your line rings out or is busy, and your carrier forwards the call to your dedicated Catchline number. The caller hears a short pre-set greeting from your business. No AI speaks on the phone.",
   },
   {
     label: "The text",
-    title: "The caller gets a text from your clinic",
-    body: "Within seconds the caller receives a text that opens with your clinic's name and says it is an automated assistant.",
+    title: "The caller gets a text from you",
+    body: "Within seconds the caller receives a text that opens with your business name and says it is an automated assistant.",
   },
   {
     label: "The intake",
     title: "The assistant asks what they need",
-    body: "By text, it collects their name, the reason for the call, how urgent it is, and whether they want to come in. It never gives clinical advice or quotes prices. Anything that sounds like an emergency is told to call 911.",
+    body: "By text, it collects their name, the reason for the call, how urgent it is, and whether they want to book. It never quotes prices or gives advice. Anything that sounds like an emergency is told to call 911.",
   },
   {
     label: "The handoff",
-    title: "Your front desk takes it from there",
-    body: "Staff are paged by text with a short summary, and the full conversation sits in the shared inbox. A person replies, offers a time, and books the patient in your own system.",
+    title: "Your team takes it from there",
+    body: "Whoever you choose is paged by text with a short summary, and the full conversation sits in the shared inbox. A person replies, offers a time, and books the job in your own system.",
   },
 ];
 
@@ -112,8 +121,8 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
     body: "The database is hosted in Canada (Montreal). Twilio and OpenAI, which send texts and draft replies, may process phone numbers and message text in the United States.",
   },
   {
-    label: "Clinic separation",
-    body: "Every record is scoped to one clinic at the database level, so staff only ever see their own clinic's patients and conversations.",
+    label: "Account separation",
+    body: "Every record is scoped to one business at the database level, so your team only ever sees its own callers and conversations.",
   },
   {
     label: "Audit trail",
@@ -125,55 +134,98 @@ const SAFEGUARDS: Array<{ label: string; body: string }> = [
   },
   {
     label: "Consent",
-    body: "STOP and START replies are honoured automatically, and a patient who opts out is not texted again unless they reply START.",
+    body: "STOP and START replies are honoured automatically, and a caller who opts out is not texted again unless they reply START.",
   },
   {
-    label: "Disclosure",
-    body: "The first text always says it is an automated assistant, and your staff can take over any conversation at any time.",
+    label: "Honesty",
+    body: "The first text says it is an automated assistant, and it never claims to be a person. Your team can take over any conversation at any time.",
   },
   {
     label: "Model training",
     body: "Message content is not used to train AI models. The AI providers process text only to produce a reply.",
   },
   {
-    label: "Clinical scope",
-    body: "Administrative intake only. No diagnosis, no treatment advice, no prices. Urgency flags exist to help your desk prioritise, not to triage.",
+    label: "Scope",
+    body: "Intake only. No quotes, no professional or medical advice, no bookings. Urgency flags help your team decide what to call back first.",
   },
 ];
 
-// The hero demo. The assistant flags and pages; a named staff member offers
-// the time (demo honesty rule in CLAUDE.md).
+// The hero demo, a home-services call (the wider market, 2026-12). The
+// assistant flags and pages; a named person offers the time (demo honesty
+// rule in CLAUDE.md). Business and people are invented examples.
 const DEMO_CHAT: ChatMessage[] = [
   {
     from: "clinic",
-    text: "Hi, this is Dr. Okafor's office. Sorry we missed your call. How can we help? This is an automated assistant.",
+    text: "Hi, this is Northfield Heating & Cooling. Sorry we missed your call, we're out on a job. How can we help? This is an automated assistant.",
     meta: "Instant text-back",
   },
   {
     from: "patient",
-    text: "Hi, it's Maria Alvarez. I cracked a molar at lunch and it really hurts. Can I be seen today?",
+    text: "Hi, it's Dave Kowalski. Our furnace stopped this morning and the house is getting cold. Can someone come today?",
     meta: "",
     fields: {
-      name: "Maria Alvarez",
-      reason: "Cracked molar, in pain",
+      name: "Dave Kowalski",
+      reason: "Furnace out, no heat",
       urgency: "Urgent, flagged",
     },
   },
   {
     from: "clinic",
-    text: "Thanks, Maria. I've marked this urgent and paged the front desk. If they can fit you in today, what time works?",
-    meta: "Text assistant, desk paged",
+    text: "Thanks, Dave. I've marked this urgent and let the team know. If a tech can make it today, when is someone home?",
+    meta: "Text assistant, team paged",
   },
   {
     from: "patient",
-    text: "Anytime after 1, please.",
+    text: "We're home all afternoon.",
     meta: "",
-    fields: { booking: "Yes, today after 1" },
+    fields: { booking: "Yes, today, afternoon" },
   },
   {
     from: "staff",
-    text: "Hi Maria, it's Sana at the front desk. We can take you at 2:30 today. Want it?",
-    meta: "Sana, front desk",
+    text: "Hi Dave, it's Marco at Northfield. We can have a tech there between 2 and 4 today. Does that work?",
+    meta: "Marco, dispatch",
+  },
+];
+
+// Who it is for (2026-12, wider market). Rows, not an icon grid (docs/15).
+// Each row: the moment the call gets missed, then what Catchline does about
+// it. Every line must stay true to the product: it texts, asks, pages; a
+// person books.
+const INDUSTRIES: Array<{ label: string; moment: string; catch: string }> = [
+  {
+    label: "Home services",
+    moment:
+      "You are on a roof, in a crawl space or driving between jobs when the phone rings. The caller with no heat or a leaking pipe tries the next company in the search results.",
+    catch:
+      "They get a text from you within seconds, and you see who it is, what broke and how urgent it is before you climb down.",
+  },
+  {
+    label: "Dental and vet clinics",
+    moment:
+      "The front desk is checking someone in, on the other line or at lunch, and a new patient's call rings out.",
+    catch:
+      "The caller gets a text back, the desk gets their name and reason, and a person offers the time.",
+  },
+  {
+    label: "Salons, spas and studios",
+    moment:
+      "Everyone is with a client, hands busy, and the caller wanted something this week.",
+    catch:
+      "The text asks what they want and when suits them, so your team can reply with a time between appointments.",
+  },
+  {
+    label: "Restaurants",
+    moment:
+      "The dinner rush is on and nobody can leave the floor to answer a reservation call.",
+    catch:
+      "The caller is texted back, says how many and which night, and your host confirms the table when there is a minute.",
+  },
+  {
+    label: "Anyone booked by phone",
+    moment:
+      "Auto shops, cleaners, movers, tutors, photographers: small teams where the person who answers is also the person doing the work.",
+    catch:
+      "Every missed call turns into a named lead with a reason, instead of a number to guess at.",
   },
 ];
 
@@ -189,7 +241,7 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
   {
     label: "What the caller gets",
     cells: [
-      "A text from your clinic within seconds, then a short intake by text",
+      "A text from your business within seconds, then a short intake by text",
       "A beep and a prompt to leave a message",
       "A live agent working off-site",
       "A voice bot on the call",
@@ -197,7 +249,7 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
     ],
   },
   {
-    label: "Who speaks for your clinic",
+    label: "Who speaks for your business",
     cells: [
       "An assistant that says it is automated, by text only",
       "Nobody",
@@ -207,7 +259,7 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
     ],
   },
   {
-    label: "What your desk receives",
+    label: "What your team receives",
     cells: [
       "Name, reason, urgency and booking intent, plus a text page",
       "Audio to listen to",
@@ -217,13 +269,13 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
     ],
   },
   {
-    label: "Who books the patient",
+    label: "Who books the job",
     cells: [
-      "Your staff, always",
-      "Your staff, after calling back",
+      "Your team, always",
+      "Your team, after calling back",
       "Depends on the service",
       "Often the AI",
-      "Your staff",
+      "Your team",
     ],
   },
 ];
@@ -232,36 +284,37 @@ const COMPARE_ROWS: Array<{ label: string; cells: string[] }> = [
 const PILOT: Array<{ when: string; body: string }> = [
   {
     when: "Before day 1",
-    body: "We set up your dedicated Catchline number, your text-back message in your clinic's words, and who on your team gets paged.",
+    body: "We set up your dedicated Catchline number, your text-back message in your own words, and who on your team gets paged.",
   },
   {
     when: "Day 1",
-    body: "We turn on call forwarding with you and place a test call on your real line together, so you hear and read exactly what a patient will.",
+    body: "We turn on call forwarding with you and place a test call on your real line together, so you hear and read exactly what a caller will.",
   },
   {
     when: "Days 2 to 13",
-    body: "Unanswered calls get a text back, your desk gets paged, and every call lands in your missed-call log, whether or not the caller replies.",
+    body: "Unanswered calls get a text back, your team gets paged, and every call lands in your missed-call log, whether or not the caller replies.",
   },
   {
     when: "Day 14",
-    body: "We go through every caught call with you, and every appointment your staff booked from one. Keep it at $150 a month, or we take it off your line and you owe nothing.",
+    body: "We go through every caught call with you, and every job or appointment your team booked from one. Keep it at $150 a month, or we take it off your line and you owe nothing.",
   },
 ];
 
 const NAV: Array<{ href: string; label: string }> = [
   { href: "#how-it-works", label: "How it works" },
-  { href: "#explore", label: "Explore" },
+  { href: "#who", label: "Who it's for" },
+  { href: "#features", label: "Features" },
   { href: "#pricing", label: "Pricing" },
   { href: "#questions", label: "Questions" },
 ];
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-white">
+    <main className="min-h-screen overflow-x-clip bg-slate-50">
       {/* Header */}
       <header
         data-site-header
-        className="sticky top-0 z-20 border-b border-slate-200 bg-white"
+        className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50"
       >
         <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] items-center justify-between px-8 py-4">
           <Link href="/" className="flex items-center gap-2.5">
@@ -296,7 +349,7 @@ export default function LandingPage() {
               href="/signup"
               className="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
             >
-              Start a pilot
+              Start your free pilot
             </Link>
           </nav>
         </div>
@@ -304,18 +357,18 @@ export default function LandingPage() {
 
       <SceneStage>
         {/* Hero */}
-        <Scene effect="rise" className="bg-white" dwell={4.5} dwellAtEnd>
+        <Scene effect="rise" className="bg-slate-50" dwell={4.5} dwellAtEnd>
           <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Reveal>
                 <p className="text-[12px] font-medium text-slate-500">
-                  Text message assistant for dental clinics
+                  Text message assistant for businesses that book by phone
                 </p>
               </Reveal>
               <Reveal variant="drop" className="mt-6" delay={80}>
                 <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
-                  Get more patients from the calls you already{" "}
-                  <em className="relative inline-block not-italic text-brand-500">
+                  Book the jobs behind the calls you{" "}
+                  <em className="relative inline-block not-italic text-brand-600">
                     miss
                     <svg
                       aria-hidden="true"
@@ -338,10 +391,11 @@ export default function LandingPage() {
               </Reveal>
               <Reveal variant="tilt-up" className="mt-6" delay={160}>
                 <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
-                  When a call to your clinic goes unanswered, {BRAND.name}
-                  &apos;s text message assistant texts the caller back, asks
-                  what they need, and pages your front desk, so they book with
-                  you instead of the dentist down the road.
+                  When nobody can pick up, {BRAND.name} texts the caller back
+                  within seconds, finds out what they need, and pages your
+                  team, so they book with you instead of the next name on
+                  Google. Built in Ontario for home services, clinics, salons,
+                  restaurants and anyone whose calendar fills by phone.
                 </p>
               </Reveal>
               <Reveal className="mt-8" delay={240}>
@@ -350,7 +404,7 @@ export default function LandingPage() {
                     href="/signup"
                     className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
                   >
-                    Start your 14-day pilot
+                    Start your free 14-day pilot
                   </Link>
                   <a
                     href="#how-it-works"
@@ -371,19 +425,22 @@ export default function LandingPage() {
               />
               <div className="relative">
                 <ChatPlayback
-                  caller="Maria Alvarez"
-                  phone="(416) 555-0142"
-                  missedAt="12:41 PM"
+                  caller="Dave Kowalski"
+                  phone="(905) 555-0142"
+                  missedAt="10:12 AM"
                   messages={DEMO_CHAT}
-                  pagedLine="Front desk paged with the summary · 12:41 PM"
+                  pagedLine="Team paged with the summary · 10:12 AM"
                 />
               </div>
             </Reveal>
           </section>
         </Scene>
 
+        {/* The problem, as a stack of waiting callers (2026-12-02) */}
+        <OutnumberedScene />
+
         {/* The slogan statement */}
-        <Scene effect="zoom-in" className="bg-white">
+        <Scene effect="zoom-in" className="bg-slate-50">
           <section className="py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr]">
               <Reveal variant="swing-left">
@@ -395,24 +452,94 @@ export default function LandingPage() {
               <div>
                 <Reveal variant="zoom-far" delay={120}>
                   <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
-                    &ldquo;A catch line for patients that slip through the
+                    &ldquo;A catch line for the customers who slip through the
                     cracks&rdquo;
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-6" delay={200}>
                   <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
-                    Every clinic has patients who never make it in. They
-                    called once, at lunch or just after closing, reached
-                    voicemail, and booked somewhere else. Nobody at the desk
-                    ever knew they tried.
+                    Every business that runs on the phone has customers who
+                    never make it onto the calendar. They called once, while
+                    you were on a roof, with a client or just after closing,
+                    reached voicemail, and booked someone else. Nobody ever
+                    knew they tried.
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-4" delay={260}>
                   <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600">
                     {BRAND.name} is the line that catches them. When a call
-                    goes unanswered, the caller gets a text from your clinic
-                    within seconds, and your front desk gets their name and
-                    what they need while they are still deciding where to go.
+                    goes unanswered, the caller gets a text from you within
+                    seconds, and your team gets their name and what they need
+                    while they are still deciding who to call next.
+                  </p>
+                </Reveal>
+              </div>
+            </div>
+          </section>
+        </Scene>
+
+        {/* Who it is for: the wider market (2026-12) */}
+        <Scene effect="from-bottom" className="bg-slate-50">
+          <section id="who" className="scroll-mt-20 border-t border-slate-200 py-24">
+            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr]">
+              <div>
+                <Reveal>
+                  <p className="text-[12px] font-medium text-slate-500">
+                    Who it&apos;s for
+                  </p>
+                </Reveal>
+                <Reveal variant="swing-left" className="mt-5" delay={80}>
+                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
+                    Any business where the person who should answer is busy
+                    doing the work
+                  </h2>
+                </Reveal>
+                <Reveal variant="tilt-up" className="mt-5" delay={160}>
+                  <p className="text-[16px] leading-relaxed text-slate-600">
+                    We started with dental clinics in Ontario. The same gap
+                    shows up anywhere work is booked by phone, so {BRAND.name}{" "}
+                    now sets up home services, clinics, salons, restaurants
+                    and other appointment businesses, each one by hand.
+                  </p>
+                </Reveal>
+                <Reveal variant="zoom-far" className="mt-10" delay={220}>
+                  <Photo image={LANDING_IMAGES.tradesVan} aspect="aspect-[3/2]" />
+                </Reveal>
+                <Reveal variant="zoom-far" className="mt-4 hidden md:block" delay={280}>
+                  <Photo image={LANDING_IMAGES.vetDesk} aspect="aspect-[3/2]" />
+                </Reveal>
+              </div>
+              <div className="border-t border-slate-200">
+                {INDUSTRIES.map((row, i) => (
+                  <Reveal
+                    variant="tilt-up"
+                    key={row.label}
+                    delay={Math.min(i * 80, 240)}
+                    className="draw-row grid gap-2 border-b border-slate-200 py-7 sm:grid-cols-[9.5rem_1fr] sm:gap-6"
+                  >
+                    <p className="pt-1 font-mono text-[12px] text-brand-600">
+                      {row.label}
+                    </p>
+                    <div>
+                      <p className="text-[16px] leading-relaxed text-slate-600">
+                        {row.moment}
+                      </p>
+                      <p className="mt-2 text-[16px] font-semibold leading-relaxed text-brand-900">
+                        {row.catch}
+                      </p>
+                    </div>
+                  </Reveal>
+                ))}
+                <Reveal variant="tilt-up" className="mt-8" delay={200}>
+                  <p className="text-[15px] leading-relaxed text-slate-500">
+                    Not sure yours fits?{" "}
+                    <a
+                      href="/contact"
+                      className="font-semibold text-brand-700 underline-offset-4 transition-colors duration-150 hover:text-brand-900 hover:underline"
+                    >
+                      Tell us how your calls come in
+                    </a>{" "}
+                    and we will give you a straight answer.
                   </p>
                 </Reveal>
               </div>
@@ -421,7 +548,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The lunch-hour test: the problem, proven by the reader */}
-        <Scene effect="slide" className="bg-white">
+        <Scene effect="slide" className="bg-slate-50">
           <section className="border-t border-slate-200 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr]">
               <div>
@@ -432,7 +559,7 @@ export default function LandingPage() {
                 </Reveal>
                 <Reveal variant="swing-right" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                    Call your own front desk at 12:40
+                    Call your own business at your busiest hour
                   </h2>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-10" delay={160}>
@@ -446,35 +573,37 @@ export default function LandingPage() {
                 <Reveal variant="swing-right" delay={140}>
                   <p className="text-[17px] leading-relaxed text-slate-600">
                     If it rings out, that caller just met your voicemail. Some
-                    will leave a message. Some will dial the next clinic on the
+                    will leave a message. Some will dial the next name on the
                     list, and you will never know they called. It is the same
-                    test we run before we talk to any clinic.
+                    test we run before we talk to any business.
                   </p>
                 </Reveal>
                 <Reveal variant="swing-right" className="mt-4" delay={200}>
                   <p className="text-[17px] leading-relaxed text-slate-600">
                     With {BRAND.name}, that call would have been forwarded, the
-                    caller texted back within seconds, and your desk paged with
+                    caller texted back within seconds, and your team paged with
                     who it was and what they need.
                   </p>
                 </Reveal>
                 <Reveal variant="swing-right" className="mt-4" delay={260}>
                   <p className="text-[17px] leading-relaxed text-slate-600">
-                    Lunch is only one gap. Calls also ring out while the desk
-                    is checking someone in, on another line, or closed for the
+                    The busy hour is only one gap. Calls also ring out while
+                    you are driving between jobs, under a sink, with a client
+                    in the chair, serving the dinner rush, or closed for the
                     evening. Every one of those callers makes the same choice:
                     wait, leave a message, or try someone else.
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-8" delay={320}>
-                  <div className="rounded-md border border-slate-200 bg-slate-50 p-6">
+                  <div className="rounded-md border border-slate-200 bg-white p-6">
                     <p className="text-[12px] font-medium text-brand-600">
                       The two-minute test
                     </p>
                     <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                      Call from your own cell at 12:40, let it ring, and write
-                      down what you hear. Send it to us and we will tell you
-                      plainly whether {BRAND.name} would help your clinic.
+                      Call from your own cell when you are busiest, let it
+                      ring, and write down what you hear. Send it to us and we
+                      will tell you plainly whether {BRAND.name} would help
+                      your business.
                     </p>
                     <a
                       href="/contact"
@@ -490,7 +619,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* How it works: one unanswered call, annotated */}
-        <Scene effect="from-bottom" className="bg-white">
+        <Scene effect="from-bottom" className="bg-slate-50">
           <section
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
@@ -511,7 +640,7 @@ export default function LandingPage() {
                   <p className="text-[16px] leading-relaxed text-slate-600">
                     {BRAND.name} sits behind your existing line. It only sees
                     the calls your team could not pick up, and everything
-                    automated happens by text. Your staff stay in charge of the
+                    automated happens by text. You stay in charge of the
                     schedule.
                   </p>
                 </Reveal>
@@ -546,8 +675,8 @@ export default function LandingPage() {
         </Scene>
 
         {/* The part your team sees */}
-        <Scene effect="flip" className="bg-slate-50" dwell={0.8} dwellAtEnd>
-          <section className="border-y border-slate-200 bg-slate-50 py-24">
+        <Scene effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
+          <section className="border-y border-slate-200 bg-white py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr]">
               <div>
                 <Reveal variant="zoom-far">
@@ -557,14 +686,15 @@ export default function LandingPage() {
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-5" delay={120}>
                   <p className="text-lg leading-relaxed text-slate-600">
-                    Every recovered call lands in a shared inbox with the story
+                    Every caught call lands in a shared inbox with the story
                     already written: who called, why, how urgent, and whether
-                    they want to book.
+                    they want to book. Open it on the office computer or your
+                    phone in the truck.
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-4" delay={200}>
                   <p className="text-[15px] leading-relaxed text-slate-500">
-                    Emergencies page the desk by text the moment they are
+                    Urgent calls page your team by text the moment they are
                     flagged.
                   </p>
                 </Reveal>
@@ -582,11 +712,11 @@ export default function LandingPage() {
                         </span>
                       </div>
                       <p className="mt-1 truncate text-[13px] text-slate-600">
-                        New patient, asking about a cleaning this month
+                        New customer, wants an AC install before summer
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
-                          New patient
+                          New customer
                         </span>
                         <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">
                           Ready to book
@@ -599,18 +729,18 @@ export default function LandingPage() {
                     <div className="px-5 py-4">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-sm font-semibold text-brand-900">
-                          Maria Alvarez
+                          Dave Kowalski
                         </span>
                         <span className="text-[11px] text-slate-400">
                           2m ago
                         </span>
                       </div>
                       <p className="mt-1 truncate text-[13px] text-slate-600">
-                        Cracked molar at lunch, in pain, wants today after 1
+                        Furnace out, no heat, home all afternoon
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">
-                          Emergency
+                          Urgent
                         </span>
                         <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
                           Needs attention
@@ -630,7 +760,7 @@ export default function LandingPage() {
                         </span>
                       </div>
                       <p className="mt-1 truncate text-[13px] text-slate-600">
-                        Wants to move Thursday&apos;s cleaning to next week
+                        Wants to move Thursday&apos;s maintenance visit to next week
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
                         <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand-700">
@@ -643,7 +773,7 @@ export default function LandingPage() {
                     </div>
                   </div>
                   <div className="text-[12px] font-medium border-t border-slate-100 bg-slate-50 px-5 py-2.5 text-slate-500">
-                    Example data · This is the live dashboard your clinic signs
+                    Example data · This is the live dashboard your team signs
                     into
                   </div>
                 </InboxArrival>
@@ -652,11 +782,11 @@ export default function LandingPage() {
           </section>
         </Scene>
 
-        {/* Landing v2: the product, why it differs, why clinics choose it */}
+        {/* Landing v2: the product, why it differs, why businesses choose it */}
         <WhyCatchlineScenes />
 
         {/* Get to know Catchline: sliding cards, each opens its detail */}
-        <Scene effect="slide" className="bg-white">
+        <Scene effect="slide" className="bg-slate-50">
           <section id="explore" className="scroll-mt-20 overflow-hidden py-24">
             <div className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8">
               <div className="flex flex-wrap items-end justify-between gap-6">
@@ -668,7 +798,7 @@ export default function LandingPage() {
                   </Reveal>
                   <Reveal variant="drop" className="mt-5" delay={80}>
                     <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
-                      Everything a clinic owner asks before saying yes
+                      Everything an owner asks before saying yes
                     </h2>
                   </Reveal>
                 </div>
@@ -684,10 +814,10 @@ export default function LandingPage() {
                     {
                       id: "fit",
                       eyebrow: "Who it is for",
-                      title: "Owner-run clinics that still live on the phone",
-                      big: "Single location",
+                      title: "Owner-run businesses that still live on the phone",
+                      big: "Books by phone",
                       teaser:
-                        "Takes new patients, books by phone, and has a small front desk doing three jobs at once.",
+                        "Trades, clinics, salons and restaurants where the person who should answer is usually busy doing the work.",
                       tone: "ink",
                       detail: <FitDetail />,
                     },
@@ -705,10 +835,10 @@ export default function LandingPage() {
                     {
                       id: "privacy",
                       eyebrow: "Privacy and safeguards",
-                      title: "Built for patient information from the start",
+                      title: "Built for sensitive information from the start",
                       big: "Database in Montreal",
                       teaser:
-                        "Clinic-level separation, an append-only audit log, a 365-day purge and no model training. Texts and replies run through Twilio and OpenAI.",
+                        "Account-level separation, an append-only audit log, a 365-day purge and no model training. Texts and replies run through Twilio and OpenAI.",
                       tone: "accent",
                       detail: <PrivacyDetail />,
                     },
@@ -739,13 +869,16 @@ export default function LandingPage() {
           </section>
         </Scene>
 
+        {/* What is live today (2026-12-02) */}
+        <LiveTodayScene />
+
         {/* The deal: dark pricing band */}
         <Scene effect="zoom-in" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr]">
             <div>
               <Reveal>
-                <p className="text-[12px] font-medium text-slate-500">
+                <p className="text-[12px] font-medium text-slate-400">
                   See it on your own line first
                 </p>
               </Reveal>
@@ -754,7 +887,7 @@ export default function LandingPage() {
                   <span className="font-display text-[80px] leading-none text-white sm:text-[104px]">
                     $150
                   </span>
-                  <span className="text-[12px] font-medium text-slate-500">
+                  <span className="text-[12px] font-medium text-slate-400">
                     CAD per month · After the free 14-day pilot
                   </span>
                 </div>
@@ -762,7 +895,7 @@ export default function LandingPage() {
               <Reveal variant="tilt-up" className="mt-6" delay={180}>
                 <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
                   We start with a 14-day pilot on your real phone number. If it
-                  recovers patients, you continue.{" "}
+                  brings you bookings, you continue.{" "}
                   <strong className="font-semibold text-white">
                     If it doesn&apos;t, we take it off your line and you owe
                     nothing.
@@ -774,7 +907,7 @@ export default function LandingPage() {
                 <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300">
                   The price covers everything: your dedicated Catchline number
                   (you keep your current one), the instant text-back and intake,
-                  front desk paging with the shared inbox and missed-call log,
+                  paging for your team with the shared inbox and missed-call log,
                   and setup done with you, including the call forwarding on your
                   existing line.
                 </p>
@@ -827,7 +960,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* FAQ */}
-        <Scene effect="from-bottom" className="bg-white">
+        <Scene effect="from-bottom" className="bg-slate-50">
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr]">
               <div>
@@ -838,8 +971,8 @@ export default function LandingPage() {
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-5" delay={100}>
                   <p className="max-w-[24em] text-[16px] leading-relaxed text-slate-600">
-                    The things clinic owners ask us most, about their phone
-                    number, their patients and their data. If yours is not
+                    The things owners ask us most, about their phone number,
+                    their customers and their data. If yours is not
                     here, ask us directly and a person will answer.
                   </p>
                 </Reveal>
@@ -859,7 +992,7 @@ export default function LandingPage() {
                     <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
                       Most of these get settled on the setup call. We turn on
                       forwarding with you and place a test call on your real
-                      line, so you hear and read exactly what a patient will
+                      line, so you hear and read exactly what a caller will
                       before anything goes live.
                     </p>
                   </div>
@@ -891,7 +1024,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Closing: talk to a person */}
-        <Scene effect="slide-left" className="bg-white" dwell={0}>
+        <Scene effect="slide-left" className="bg-slate-50" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal variant="zoom-far">
@@ -946,7 +1079,7 @@ export default function LandingPage() {
                   </span>
                 </div>
                 <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
-                  The text message assistant for dental clinics. {BRAND.tagline}
+                  The text message assistant for businesses that book by phone. Built in Ontario. {BRAND.tagline}
                 </p>
               </div>
               <div>
@@ -1015,7 +1148,7 @@ export default function LandingPage() {
                       href="/login"
                       className="text-slate-600 transition-colors duration-150 hover:text-slate-900"
                     >
-                      Clinic sign in
+                      Customer sign in
                     </Link>
                   </li>
                 </ul>
@@ -1046,11 +1179,12 @@ function FitDetail() {
           A strong fit
         </p>
         <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-          A single-location clinic that takes new patients and books most of
-          them by phone. You pay for ads, reviews or referrals to make that
-          phone ring, and a small front desk is also checking patients in,
-          taking payments and answering questions at the counter. The owner
-          feels every patient who goes elsewhere.
+          A small or mid-sized business that books most of its work by phone:
+          a heating, plumbing or electrical company, a dental or vet clinic, a
+          salon, spa or restaurant. You pay for ads, reviews or referrals to
+          make that phone ring, and the person who should answer it is often
+          on a job, with a client or serving a table. You feel every caller who
+          goes elsewhere.
         </p>
       </div>
       <div className="border-t-2 border-slate-200 pt-5">
@@ -1058,10 +1192,10 @@ function FitDetail() {
           Probably not a fit yet
         </p>
         <p className="mt-3 text-[16px] leading-relaxed text-slate-600">
-          Large groups with their own call centre, practices that already pay an
-          answering service they are happy with, and clinics that want software
-          to book appointments with no person involved. {BRAND.name} keeps a
-          person in charge of every booking, on purpose.
+          Large companies with their own call centre, businesses that already
+          pay an answering service they are happy with, and anyone who wants
+          software to book appointments with no person involved. {BRAND.name}{" "}
+          keeps a person in charge of every booking, on purpose.
         </p>
       </div>
     </div>
@@ -1129,7 +1263,7 @@ function PrivacyDetail() {
   return (
     <div>
       <p className="max-w-[40em] text-[16px] leading-relaxed text-slate-600">
-        Here is exactly how patient data is handled. The full terms are in our{" "}
+        Here is exactly how caller data is handled. The full terms are in our{" "}
         <Link
           href="/privacy"
           className="font-medium text-brand-700 underline underline-offset-4 transition-colors duration-150 hover:text-brand-900"
@@ -1143,7 +1277,7 @@ function PrivacyDetail() {
         >
           Data Processing Agreement
         </Link>
-        , which every clinic can review before the pilot starts.
+        , which every business can review before the pilot starts.
       </p>
       <dl className="mt-8 border-t border-slate-200">
         {SAFEGUARDS.map((row) => (
@@ -1169,8 +1303,8 @@ function PilotDetail() {
     <div>
       <p className="max-w-[40em] text-[16px] leading-relaxed text-slate-600">
         The pilot runs on your real phone line, and at the end you see the same
-        numbers we do: calls caught, callers who replied, appointments your
-        staff booked from them, and how many seconds each caller waited for the
+        numbers we do: calls caught, callers who replied, jobs and appointments
+        your team booked from them, and how many seconds each caller waited for the
         first text.
       </p>
       <div className="mt-8 border-t border-slate-200">
@@ -1205,7 +1339,7 @@ function LineDetail() {
         It works with any line that supports conditional call forwarding, which
         most business landlines and VoIP systems offer. We confirm yours and
         turn it on with you during setup. There is no hardware to install, and
-        nothing changes in your practice management software. Turn the
+        nothing changes in your booking software. Turn the
         forwarding off and everything is back to exactly how it was.
       </p>
     </div>

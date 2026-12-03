@@ -21,18 +21,20 @@ The list in code is `src/lib/landing-images.ts`; the frame is `src/components/la
 
 | Key | File | Section | Prompt |
 |---|---|---|---|
-| `catchLine` | `public/images/catch-line-desk.jpg` | Slogan ("A catch line for patients...") | 7 |
-| `emptyDesk` | `public/images/empty-desk-ringing.jpg` | "Call your own front desk at 12:40" | 1 |
+| `catchLine` | `public/images/catch-line-desk.jpg` | Slogan ("A catch line for the customers...") | 7 |
+| `emptyDesk` | `public/images/empty-desk-ringing.jpg` | "Call your own business at your busiest hour" | 1 |
 | `textAtHome` | `public/images/text-at-home.jpg` | The product | 2 |
-| `busyDesk` | `public/images/busy-front-desk.jpg` | Why clinics choose Catchline | 3 |
+| `busyDesk` | `public/images/busy-front-desk.jpg` | Why businesses choose Catchline | 3 |
 | `calmReception` | `public/images/calm-reception.jpg` | Closing ("Talk to the people who set it up") | 6 |
+| `tradesVan` | `public/images/tradesperson-van.jpg` | Who it's for (home services) | 4 |
+| `vetDesk` | `public/images/vet-front-desk.jpg` | Who it's for (clinics) | 5 |
 
 How it works also shows `DeskPagePhone` (`src/components/landing/PhoneScenes.tsx`), a phone drawn in
 code that mirrors the real paging text in `src/lib/notify.ts`.
 
-Prompts 4 (tradesperson at a van) and 5 (vet front desk) were generated too but are **not on the
-site**: the site sells to dental clinics today. They are kept in the project files for future
-market pages if Catchline broadens.
+Prompts 4 (tradesperson at a van) and 5 (vet front desk) were held back while the site sold only to
+dental clinics. They went on the site in the 2026-12 wider-market overhaul (home services, clinics,
+salons, restaurants), converted from PNG to JPEG.
 
 Gemini output may carry an invisible SynthID watermark. Google's terms let users use what they
 generate, but this has not been checked by counsel; I do not have a verified source on

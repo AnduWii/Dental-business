@@ -186,15 +186,15 @@ export function ChatPlayback({
         </div>
         <span
           className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
-            urgent ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"
+            urgent ? "bg-red-100 text-red-800" : "bg-signal-100 text-signal-800"
           }`}
         >
-          {urgent ? "Emergency" : "Missed call"}
+          {urgent ? "Urgent" : "Missed call"}
         </span>
       </div>
 
       {/* Thread */}
-      <div className="relative flex flex-col gap-3 bg-[#18242f] p-4">
+      <div className="relative flex flex-col gap-3 bg-[#142236] p-4">
         {scrubbed && shown < 0 && typing === null && (
           <p className="text-[12px] font-medium absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-slate-500">
             Scroll to play the conversation

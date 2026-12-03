@@ -5,9 +5,14 @@ system we implement against, so the product reads as deliberately designed, not 
 Every UI change must obey these. When a quick fix conflicts with the system, the system wins.
 
 ## Palette
-- Near-monochrome base: white, `slate` neutrals, and ink (`brand-900`) for text.
-- One accent only: the steel-blue `brand` scale (see `tailwind.config.ts`), used sparingly for
-  primary actions and key emphasis.
+(2026-12-02, Sir: "a normal mature colour scheme that's easy on the eyes". Replaces the short-lived
+catchline.ai match and the pine/orange trial. Fonts, motion and layout rules below are unchanged.)
+- Base: warm off-white page (`slate-50` = #f7f6f3), white cards, warm greys mapped onto Tailwind's
+  `slate` name in `tailwind.config.ts`.
+- Text and dark bands: deep navy (`brand-900` = #1a2b42).
+- One accent: muted blue (`brand-600` = #2c5282, hover `brand-700`) for primary buttons, links,
+  the hero's "miss" and the text-back bubbles. White on `brand-600` is 8:1.
+- Muted clay (`signal`) is a status colour only: missed call, waiting, replying. Never a button.
 - Semantic tints are allowed in small doses (chips, badges, status): red for emergency, emerald
   for success, amber for missed/warning. Never as section colors or decoration.
 - Ink bands (`brand-900` background) are the page's dark counterpoint: at most one per marketing

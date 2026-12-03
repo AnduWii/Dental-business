@@ -6,7 +6,7 @@ import { Photo } from "@/components/landing/Photo";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 
 // Landing v2 (2026-12-01, Sir): more about the product, why it is different
-// from AI voice receptionists, and why a clinic should pick it. Rendered as
+// from AI voice receptionists, and why a business should pick it. Rendered as
 // scenes inside the landing page's <SceneStage>, so it gets the same scroll
 // motion as the rest of the page (and the stacked fallback on phones).
 //
@@ -18,13 +18,13 @@ import { LANDING_IMAGES } from "@/lib/landing-images";
 
 // What the product does, as annotated rows (docs/15: no icon grids).
 const CAPABILITIES: Array<{ label: string; body: string }> = [
-  { label: "Texts back in seconds", body: "Every forwarded call gets a text from your clinic's own number." },
-  { label: "Asks what they need", body: "Name, reason, urgency and whether they want to come in, filled in for you." },
-  { label: "Tells your desk", body: "A short summary goes by text to the phone you choose." },
-  { label: "Puts pain first", body: "Urgent messages are flagged, and emergencies are told to call 911." },
+  { label: "Texts back in seconds", body: "Every forwarded call gets a text from your own business number." },
+  { label: "Asks what they need", body: "Name, reason, urgency and whether they want to book, filled in for you." },
+  { label: "Tells your team", body: "A short summary goes by text to the phone you choose." },
+  { label: "Puts urgent first", body: "Urgent messages are flagged, and emergencies are told to call 911." },
   { label: "One inbox", body: "Every conversation in one place, and your team can reply from it." },
   { label: "Logs every call", body: "Each forwarded call is recorded, even landline callers who can't get a text." },
-  { label: "Hands off to a person", body: "If a patient asks for someone, the automated replies stop and your desk takes over." },
+  { label: "Hands off to a person", body: "If a caller asks for someone, the automated replies stop and your team takes over." },
   { label: "Respects STOP", body: "Anyone who texts STOP is not texted again." },
 ];
 
@@ -33,8 +33,8 @@ const CAPABILITIES: Array<{ label: string; body: string }> = [
 const CONTRAST: Array<{ topic: string; them: string; us: string }> = [
   {
     topic: "On the phone",
-    them: "A voice bot picks up and talks to your patient.",
-    us: "Your patient hears a short greeting from your clinic. No AI speaks on the call.",
+    them: "A voice bot picks up and talks to your caller.",
+    us: "Your caller hears a short greeting from your business. No AI speaks on the call.",
   },
   {
     topic: "Which calls",
@@ -44,12 +44,12 @@ const CONTRAST: Array<{ topic: string; them: string; us: string }> = [
   {
     topic: "When it is unsure",
     them: "Callers can end up repeating themselves to a bot that does not understand.",
-    us: "A text conversation the patient can answer in their own time, and a person the moment they ask for one.",
+    us: "A text conversation the caller can answer in their own time, and a person the moment they ask for one.",
   },
   {
     topic: "The schedule",
     them: "Many book appointments on their own, inside rules someone has to set up and maintain.",
-    us: "Your staff book every appointment, in your own system, with the details already in hand.",
+    us: "Your team books every job and appointment, in your own system, with the details already in hand.",
   },
   {
     topic: "Setup",
@@ -65,9 +65,9 @@ type Mark = "yes" | "no" | "varies";
 const CHECKS: Array<{ label: string; them: Mark; us: Mark }> = [
   { label: "No AI voice on your phone line", them: "no", us: "yes" },
   { label: "Only steps in on calls your team could not take", them: "no", us: "yes" },
-  { label: "Patients reply by text, in their own time", them: "varies", us: "yes" },
-  { label: "A person takes over as soon as the patient asks", them: "varies", us: "yes" },
-  { label: "Your staff book every appointment", them: "no", us: "yes" },
+  { label: "Callers reply by text, in their own time", them: "varies", us: "yes" },
+  { label: "A person takes over as soon as the caller asks", them: "varies", us: "yes" },
+  { label: "Your team books every job and appointment", them: "no", us: "yes" },
   { label: "Keeps your number and your phone system", them: "varies", us: "yes" },
   { label: "No scripts or call flows to build and maintain", them: "no", us: "yes" },
 ];
@@ -138,18 +138,18 @@ function CheckTable() {
   );
 }
 
-const MORE_PATIENTS: Array<{ title: string; body: string }> = [
+const MORE_BOOKINGS: Array<{ title: string; body: string }> = [
   {
     title: "Reach callers before they move on",
-    body: "A caller who hits voicemail may try the next clinic on the list. A text from you, within seconds, keeps the conversation with your clinic.",
+    body: "A caller who hits voicemail may try the next name on the list. A text from you, within seconds, keeps the conversation with your business.",
   },
   {
     title: "Lunch hour and after hours are covered",
-    body: "The 12:40 caller and the 9 PM caller both get an answer, and your desk starts the next hour knowing who called and why.",
+    body: "The caller during your busiest hour and the 9 PM caller both get an answer, and you start the next hour knowing who called and why.",
   },
   {
     title: "The urgent ones do not wait in a queue",
-    body: "A cracked tooth at lunch is flagged and paged, so your team can decide to fit them in while they still can.",
+    body: "A furnace out in January or a cracked tooth at lunch is flagged and paged, so you can decide to fit them in while you still can.",
   },
   {
     title: "Landline callers still get a call back",
@@ -164,7 +164,7 @@ const EASIER_DAYS: Array<{ title: string; body: string }> = [
   },
   {
     title: "Nothing new to learn or install",
-    body: "Keep your number, your phone system and your practice software. The only new thing is a dashboard your desk can glance at.",
+    body: "Keep your number, your phone system and your booking software. The only new thing is a dashboard you can glance at from the office or your phone.",
   },
   {
     title: "We do the setup with you",
@@ -206,7 +206,7 @@ export function WhyCatchlineScenes() {
   return (
     <>
       {/* What the product does */}
-      <Scene effect="slide-left" className="bg-white">
+      <Scene effect="slide-left" className="bg-slate-50">
         <section id="product" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
@@ -222,7 +222,7 @@ export function WhyCatchlineScenes() {
               </div>
               <Reveal variant="swing-right" delay={140}>
                 <p className="text-[17px] leading-relaxed text-slate-600">
-                  {BRAND.name} is a text message assistant for dental clinics. It picks up where your
+                  {BRAND.name} is a text message assistant for businesses that book by phone. It picks up where your
                   phone left off: it texts the caller back, finds out what they need, and puts it in
                   front of your team, ready to act on.
                 </p>
@@ -233,7 +233,7 @@ export function WhyCatchlineScenes() {
                 <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" />
                 <div>
                   <p className="max-w-[22em] font-display text-[26px] leading-snug text-brand-900 sm:text-[32px]">
-                    The caller gets a text from your clinic, and answers when it suits them
+                    The caller gets a text from you, and answers when it suits them
                   </p>
                   <p className="mt-6 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
                     Most people who hang up on a ringing line have not given up on you yet. They are
@@ -241,14 +241,13 @@ export function WhyCatchlineScenes() {
                     they are, and replying takes a few seconds.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    The text comes from your dedicated {BRAND.name} number and opens in your clinic&apos;s
-                    own words. The assistant then asks the few questions your desk would ask, one at a
-                    time: who they are, what they need, how urgent it is, and whether they want to come
-                    in. It never gives clinical advice or quotes prices, and your staff stay in charge of
-                    the schedule.
+                    The text comes from your dedicated {BRAND.name} number and opens in your own
+                    words. The assistant then asks the few questions you would ask, one at a time: who
+                    they are, what they need, how urgent it is, and whether they want to book. It never
+                    quotes prices or gives advice, and you stay in charge of the schedule.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    The moment the answers are in, your front desk gets a short summary by text, and the
+                    The moment the answers are in, your team gets a short summary by text, and the
                     full conversation waits in the shared inbox for whoever picks it up.
                   </p>
                 </div>
@@ -289,7 +288,7 @@ export function WhyCatchlineScenes() {
               <Reveal variant="tilt-up" delay={140}>
                 <p className="text-[17px] leading-relaxed text-slate-300">
                   An AI receptionist puts a voice bot on your phone line. {BRAND.name} leaves the phone to your team. It only steps in once a call
-                  has gone unanswered, and it does its work by text, where a patient can reply when
+                  has gone unanswered, and it does its work by text, where a caller can reply when
                   it suits them.
                 </p>
               </Reveal>
@@ -336,18 +335,18 @@ export function WhyCatchlineScenes() {
         </section>
       </Scene>
 
-      {/* Why choose us: more patients, easier days */}
-      <Scene effect="from-top" className="bg-white">
+      {/* Why choose us: more bookings, easier days */}
+      <Scene effect="from-top" className="bg-slate-50">
         <section id="why" className="scroll-mt-20 py-24">
           <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
             <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
               <div className="max-w-[44em]">
                 <Reveal>
-                  <Eyebrow>Why clinics choose {BRAND.name}</Eyebrow>
+                  <Eyebrow>Why businesses choose {BRAND.name}</Eyebrow>
                 </Reveal>
                 <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                    More patients from the calls you already get, and calmer days at the desk
+                    More bookings from the calls you already get, and calmer days for your team
                   </h2>
                 </Reveal>
               </div>
@@ -359,17 +358,17 @@ export function WhyCatchlineScenes() {
               <div>
                 <Reveal>
                   <h3 className="font-display text-[22px] leading-snug text-brand-900">
-                    More patients in the chair
+                    More work on the calendar
                   </h3>
                 </Reveal>
                 <div className="mt-5">
-                  <RowList rows={MORE_PATIENTS} />
+                  <RowList rows={MORE_BOOKINGS} />
                 </div>
               </div>
               <div>
                 <Reveal>
                   <h3 className="font-display text-[22px] leading-snug text-brand-900">
-                    Less work for your front desk
+                    Less phone tag for your team
                   </h3>
                 </Reveal>
                 <div className="mt-5">
@@ -378,7 +377,7 @@ export function WhyCatchlineScenes() {
               </div>
             </div>
             <Reveal variant="tilt-up" className="mt-14">
-              <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-slate-50 p-8 md:flex-row md:items-center">
+              <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-8 md:flex-row md:items-center">
                 <p className="max-w-[36em] text-[16px] leading-relaxed text-slate-600">
                   We will not quote you made-up numbers. On day 14 of the pilot we go through every
                   call {BRAND.name} caught on your line, and you decide from your own results.

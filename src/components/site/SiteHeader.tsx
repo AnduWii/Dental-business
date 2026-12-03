@@ -51,7 +51,7 @@ export function SiteHeader({ cta = true }: { cta?: boolean }) {
               href="/signup"
               className="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
             >
-              Start a pilot
+              Start your free pilot
             </Link>
           ) : null}
         </nav>

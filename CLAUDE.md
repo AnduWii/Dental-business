@@ -14,7 +14,7 @@ new session: read this, then `README.md` and `docs/`.
 > em dashes.
 >
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
-> Steel-blue accent on a near-monochrome base, Young Serif headings + Public Sans body + Fragment
+> Warm off-white base, deep navy text, one muted blue accent, clay for status only (2026-12-02), Young Serif headings + Public Sans body + Fragment
 > Mono micro-labels, `rounded-md`
 > for primary buttons, `shadow-sm` max (no blur or glow), zero emojis in the UI, 150ms hover fades,
 > scroll reveals only per the rules in docs/15, no trailing periods on display headings, no
@@ -152,6 +152,16 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
   per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
   "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
+- **Wider-market overhaul (2026-12-02):** the landing page now sells to any business that books by
+  phone (Ontario home services first, plus clinics, salons, restaurants), with a "Who it's for"
+  section, a home-services hero demo, a waiting-callers section and a "Live today" grid, and a
+  calm navy + muted blue palette on warm off-white (docs/15; a catchline.ai colour match was tried
+  and dropped the same day).
+  **catchline.ai is a different company using the name "Catchline"** (AI front desk for car
+  dealers): a bigger trademark conflict than docs/16 lists; get counsel before filing or ad spend. Product code
+  is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
+  are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
+  and PHIPA. Fix those before a non-dental business goes live.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on

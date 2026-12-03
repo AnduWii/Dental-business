@@ -18,7 +18,7 @@ const COLUMNS: Array<{ title: string; links: Array<{ href: string; label: string
     title: "Contact",
     links: [
       { href: "/contact", label: "Contact us" },
-      { href: "/login", label: "Clinic sign in" },
+      { href: "/login", label: "Customer sign in" },
     ],
   },
 ];
@@ -34,7 +34,7 @@ export function SiteFooter() {
             <span className="text-base font-bold tracking-tight text-brand-900">{BRAND.name}</span>
           </div>
           <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
-            The text message assistant for dental clinics. {BRAND.tagline}
+            The text message assistant for businesses that book by phone. Built in Ontario. {BRAND.tagline}
           </p>
         </div>
         {COLUMNS.map((col) => (
