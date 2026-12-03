@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "How Catchline collects, uses, stores, and protects information when it recovers missed calls for dental clinics.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {

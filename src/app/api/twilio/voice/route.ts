@@ -10,6 +10,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, missedCallTwiml } from "@/lib/twilio";
 import { withDisclosure } from "@/lib/disclosure";
+import { pushToClinic } from "@/lib/push";
 import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
@@ -142,16 +143,24 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  // --- surface in the dashboard feed (no SMS page yet, that waits for a reply) ---
+  // --- surface in the dashboard feed and as a pop-up (the SMS page waits for a reply) ---
+  const missedBody = textbackSent
+    ? `Missed call from ${caller}. Text-back sent.`
+    : `Missed call from ${caller}. No text-back sent${patient!.opted_out ? " (patient opted out)" : ""}.`;
+  await pushToClinic({
+    clinicId: clinic.id,
+    type: "missed_call",
+    title: "Missed call",
+    body: missedBody,
+    conversationId,
+  });
   await admin.from("notifications").insert({
     clinic_id: clinic.id,
     conversation_id: conversationId,
     type: "missed_call",
     channel: "dashboard",
     title: "Missed call",
-    body: textbackSent
-      ? `Missed call from ${caller}. Text-back sent.`
-      : `Missed call from ${caller}. No text-back sent${patient!.opted_out ? " (patient opted out)" : ""}.`,
+    body: missedBody,
     status: "sent",
   });
 
