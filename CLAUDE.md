@@ -108,10 +108,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   numerals + note card), heading trailing periods, and colored accent words in headings (one
   survives: "miss" in the hero). **Demo honesty rule: the AI never offers or books times on the
   page, a named staff member does** (matches the Terms).
-- **Brand mark: original logo retained.** The "catch line" Wordmark B (two points + sagging
-  stroke) was implemented, then reverted at the owner's request; the original image logo
-  (`public/logo.png` / `public/icon.png` / favicon `src/app/icon.png`) is back everywhere.
-  Wordmark B stays on file as a candidate for the stylized trademark filing (docs/16). Empty
+- **Brand mark: tooth + house logo (2026-12-03, owner-picked).** A tooth outline with a house
+  inside, signal arcs and a teal brush stroke, so it covers dental clinics and home services. Files:
+  `public/brand/catchline-mark-2026-12.png` (header, sidebar, onboarding; a NEW file name on purpose:
+  `/icon.png` is served `immutable` for a year, so browsers kept the old logo. Change the file name
+  again if the mark ever changes), `public/logo.png` (mark + "Catchline" lockup for
+  decks/social), `public/logo-white.png` (one colour, for dark backgrounds), `src/app/icon.png`
+  (192px, Google-compliant), `src/app/favicon.ico`, `src/app/apple-icon.png`. Cut from an AI-made
+  raster image: get a designer to redraw it as a vector before print or a trademark filing. The old
+  tooth logo is archived in `docs/brand/`. Empty
   states follow one-message-one-next-step (`src/components/ui/EmptyState.tsx`).
 - **Auth works:** sign up / sign in (password + magic link) + platform-admin allow-list
   (`andrewbirdie777@gmail.com` → `/admin`). Configured via `src/lib/constants.ts` / `ADMIN_EMAILS`.

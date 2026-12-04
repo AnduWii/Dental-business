@@ -16,7 +16,7 @@ import { OutnumberedScene, LiveTodayScene } from "@/components/landing/Outnumber
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/icon.png" alt="" className={className} />
+    <img src="/brand/catchline-mark-2026-12.png" alt="" className={className} />
   );
 }
 
@@ -113,26 +113,24 @@ const FAQ: Array<{ q: string; a: string }> = [
 
 // What happens to one unanswered call, in order. Rendered as annotated rows,
 // not numbered steps or cards (docs/15).
-const CALL_PATH: Array<{ label: string; title: string; body: string }> = [
+// One real call, told in order with times, matching the hero demo (Dave and
+// Northfield). Plain rows: a time and one sentence, no headline layer.
+const CALL_PATH: Array<{ when: string; body: string }> = [
   {
-    label: "The call",
-    title: "Nobody can pick up",
-    body: "Your carrier forwards the unanswered call to your Catchline number. The caller hears a short greeting from your business. No AI speaks on the phone.",
+    when: "10:12 am",
+    body: "Dave calls Northfield about his furnace while the whole crew is on a job. The call rings out, your carrier forwards it, and he hears a short greeting from you.",
   },
   {
-    label: "The text",
-    title: "The caller gets a text from you",
-    body: "Within seconds they get a text that opens with your business name.",
+    when: "A few seconds later",
+    body: "Dave gets a text from Northfield asking how you can help.",
   },
   {
-    label: "The intake",
-    title: "The assistant asks what they need",
-    body: "It asks their name, the reason, how urgent it is and whether they want to book. Emergencies are told to call 911.",
+    when: "10:13 am",
+    body: "He replies that the heat is out. Catchline asks his name, how urgent it is and when someone can come by.",
   },
   {
-    label: "The handoff",
-    title: "Your team takes it from there",
-    body: "Your team gets a short summary by text and the full conversation in the inbox. A person books the job in your own system.",
+    when: "10:14 am",
+    body: "Marco in dispatch gets a text summary, calls Dave back and books the visit in your own system.",
   },
 ];
 
@@ -577,10 +575,7 @@ export default function LandingPage() {
                 </Reveal>
                 <Reveal variant="swing-left" className="mt-5" delay={160}>
                   <p className="text-[16px] leading-relaxed text-slate-600">
-                    {BRAND.name} sits behind your existing line. It only sees
-                    the calls your team could not pick up, and everything
-                    automated happens by text. You stay in charge of the
-                    schedule.
+                    {BRAND.name} only sees the calls your team could not pick up. Here is one of them, start to finish.
                   </p>
                 </Reveal>
                 <Reveal variant="tilt-up" className="mt-10" delay={220}>
@@ -591,21 +586,12 @@ export default function LandingPage() {
                 {CALL_PATH.map((row, i) => (
                   <Reveal
                     variant="tilt-up"
-                    key={row.label}
+                    key={row.when}
                     delay={Math.min(i * 80, 240)}
-                    className="draw-row grid gap-2 py-7 sm:grid-cols-[8.5rem_1fr] sm:gap-6"
+                    className="draw-row grid gap-1.5 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6"
                   >
-                    <p className="text-[12px] font-medium pt-1 text-brand-600">
-                      {row.label}
-                    </p>
-                    <div>
-                      <h3 className="text-[17px] font-semibold text-brand-900">
-                        {row.title}
-                      </h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
-                        {row.body}
-                      </p>
-                    </div>
+                    <p className="text-[15px] font-semibold text-brand-700">{row.when}</p>
+                    <p className="text-[16px] leading-relaxed text-slate-700">{row.body}</p>
                   </Reveal>
                 ))}
               </div>

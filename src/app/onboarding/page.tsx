@@ -14,7 +14,7 @@ export default async function OnboardingPage() {
       <div className="w-full max-w-[460px]">
         <div className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icon.png" alt="" className="h-[30px] w-auto" />
+          <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-[30px] w-auto" />
           <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-slate-400">
             Step 1 of 2: Set up clinic
           </span>
