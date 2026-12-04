@@ -203,10 +203,13 @@ const INDUSTRIES: Array<{ label: string; moment: string; catch: string }> = [
 ];
 
 // The pilot, in order. Mirrors the onboarding playbook (docs/18).
-// The pilot, told in order as plain paragraphs (no day-label grid).
-const PILOT_STORY: string[] = [
-  "Before your first day, we set up your Catchline number, your text-back message and who gets the alerts. On day one we turn on call forwarding with you and make a test call on your real line.",
-  "For the next two weeks, every call that rings out gets a text back and lands in your log. On day 14 we go through the calls it caught and the bookings that came from them. Keep it for $150 a month, or we switch it off and you owe nothing.",
+// The pilot is a real sequence, so it gets numbered steps (Power-style
+// number badges, 2026-12-04). One short heading and one sentence each.
+const PILOT_STEPS: Array<{ title: string; body: string }> = [
+  { title: "We set it up", body: "Your Catchline number, your text-back message and who gets the alerts." },
+  { title: "We test it with you", body: "Call forwarding goes on and we make a test call on your real line." },
+  { title: "Two weeks on your line", body: "Every call that rings out gets a text back and lands in your log." },
+  { title: "You decide", body: "We go through what it caught. Keep it for $150 a month, or we switch it off and you owe nothing." },
 ];
 
 // About us. Names, roles and one-line bios only (as written in the team
@@ -711,13 +714,24 @@ export default function LandingPage() {
                   How the 14-day pilot runs
                 </p>
               </Reveal>
-              <div className="mt-4 max-w-[36em] space-y-4">
-                {PILOT_STORY.map((para, i) => (
-                  <Reveal key={i} variant="tilt-up" delay={Math.min(200 + i * 80, 440)}>
-                    <p className="text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">{para}</p>
+              <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+                {PILOT_STEPS.map((step, i) => (
+                  <Reveal
+                    key={step.title}
+                    variant="tilt-up"
+                    delay={Math.min(200 + i * 80, 440)}
+                    className="rounded-lg bg-white/[0.06] p-5 lg:p-6"
+                  >
+                    <li className="list-none">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-200 text-[15px] font-semibold text-brand-900">
+                        {i + 1}
+                      </span>
+                      <p className="mt-4 text-[17px] font-semibold text-white lg:text-[19px]">{step.title}</p>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300 lg:text-[16px]">{step.body}</p>
+                    </li>
                   </Reveal>
                 ))}
-              </div>
+              </ol>
             </div>
             </div>
           </section>

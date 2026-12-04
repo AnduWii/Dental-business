@@ -86,12 +86,86 @@ export function OutnumberedScene() {
   );
 }
 
-// What runs on the live number today, said the way you'd tell an owner, not
-// as a grid of identical cards with "Live" badges (owner, 2026-12-04).
-const LIVE_STORY: string[] = [
-  "When a call rings out, the caller gets a text from your number within seconds, in your words. It asks what they need, one question at a time. A summary goes to the phone you choose, and anything urgent is flagged right away.",
-  "Your team sees every conversation in one dashboard as replies come in, and anyone can jump in and answer. Every forwarded call is logged with the number and time, and people who text STOP are not texted again.",
+// What runs on the live number today, as two split panels (words on one
+// side, a picture of the product on the other), after withpower.com's step
+// panels (owner reference, 2026-12-04). Not numbered: it is not a sequence.
+const LIVE_PANELS: Array<{ title: string; points: string[]; tint: string; visual: "caller" | "team" }> = [
+  {
+    title: "What your caller gets",
+    points: [
+      "A text from your number within seconds, in your words",
+      "Questions one at a time: their name, what they need, how urgent it is",
+      "Emergencies told to call 911 right away",
+      "Text STOP and they are never texted again",
+    ],
+    tint: "bg-brand-50",
+    visual: "caller",
+  },
+  {
+    title: "What your team gets",
+    points: [
+      "A short summary by text, on the phone you choose",
+      "Every conversation in one dashboard, updating as replies come in",
+      "Jump in and reply whenever you want",
+      "A log of every forwarded call, landline callers included",
+    ],
+    tint: "bg-white",
+    visual: "team",
+  },
 ];
+
+function Tick() {
+  return (
+    <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true">
+      <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+// Small static pictures of the product. Example data, no live state.
+function CallerVisual() {
+  return (
+    <div className="mx-auto w-full max-w-[300px] rounded-[22px] border border-slate-200 bg-white p-4 shadow-sm">
+      <p className="text-center text-[12px] text-slate-500">Northfield Heating</p>
+      <div className="mt-3 space-y-2 text-[13px] leading-snug">
+        <p className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
+          Hi, this is Northfield. Sorry we missed your call. How can we help?
+        </p>
+        <p className="max-w-[85%] rounded-[14px_14px_14px_4px] bg-slate-100 px-3 py-2 text-brand-900">
+          Furnace is out and the house is getting cold
+        </p>
+        <p className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
+          Sorry about that. Is someone home this afternoon?
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function TeamVisual() {
+  return (
+    <div className="mx-auto w-full max-w-[360px] overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+      <div className="border-b border-slate-200 bg-slate-50 px-4 py-2.5 text-[13px] font-semibold text-brand-900">Inbox</div>
+      <div className="divide-y divide-slate-100 text-[13px]">
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-brand-900">Dave Kowalski</span>
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">Urgent</span>
+          </div>
+          <p className="mt-0.5 text-slate-600">Furnace out, no heat, home all afternoon</p>
+          <p className="mt-1.5 text-[12px] text-brand-700">Marco replied 2 min ago</p>
+        </div>
+        <div className="px-4 py-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-semibold text-brand-900">Priya Shah</span>
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Ready to book</span>
+          </div>
+          <p className="mt-0.5 text-slate-600">AC install before summer</p>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function LiveTodayScene() {
   return (
@@ -110,17 +184,30 @@ export function LiveTodayScene() {
               </p>
             </Reveal>
           </div>
-          <div className="mx-auto mt-10 max-w-[36em] space-y-5">
-            {LIVE_STORY.map((para, i) => (
-              <Reveal key={i} variant="tilt-up" delay={160 + i * 80}>
-                <p className="text-[17px] leading-relaxed text-slate-700 lg:text-[20px]">{para}</p>
+          <div className="mx-auto mt-12 max-w-[1040px] space-y-5">
+            {LIVE_PANELS.map((panel, i) => (
+              <Reveal key={panel.title} variant="tilt-up" delay={160 + i * 100}>
+                <div className={`grid items-center gap-8 overflow-hidden rounded-xl border border-slate-200 p-6 sm:p-8 md:grid-cols-2 lg:p-10 ${panel.tint}`}>
+                  <div className={i % 2 ? "md:order-2" : ""}>
+                    <h3 className="font-display text-[26px] leading-tight text-brand-900 lg:text-[32px]">{panel.title}</h3>
+                    <ul className="mt-5 space-y-3">
+                      {panel.points.map((pt) => (
+                        <li key={pt} className="flex gap-3 text-[16px] leading-relaxed text-slate-700 lg:text-[17px]">
+                          <Tick />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={i % 2 ? "md:order-1" : ""}>
+                    {panel.visual === "caller" ? <CallerVisual /> : <TeamVisual />}
+                  </div>
+                </div>
               </Reveal>
             ))}
-            <Reveal variant="tilt-up" delay={320}>
-              <p className="text-[15px] leading-relaxed text-slate-500 lg:text-[17px]">
-                We build the next thing when a business we work with asks for it.
-              </p>
-            </Reveal>
+            <p className="pt-2 text-center text-[15px] text-slate-500">
+              Example conversations. We build the next feature when a business we work with asks for it.
+            </p>
           </div>
         </div>
       </section>
