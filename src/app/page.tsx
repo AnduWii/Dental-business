@@ -203,23 +203,10 @@ const INDUSTRIES: Array<{ label: string; moment: string; catch: string }> = [
 ];
 
 // The pilot, in order. Mirrors the onboarding playbook (docs/18).
-const PILOT: Array<{ when: string; body: string }> = [
-  {
-    when: "Before day 1",
-    body: "We set up your Catchline number, your text-back message and who gets alerts.",
-  },
-  {
-    when: "Day 1",
-    body: "We turn on call forwarding with you and make a test call on your real line.",
-  },
-  {
-    when: "Days 2 to 13",
-    body: "Unanswered calls get a text back, your team gets alerts, and every call is logged.",
-  },
-  {
-    when: "Day 14",
-    body: "We go through every caught call and every booking that came from one. Keep it at $150 a month, or we turn it off and you owe nothing.",
-  },
+// The pilot, told in order as plain paragraphs (no day-label grid).
+const PILOT_STORY: string[] = [
+  "Before your first day, we set up your Catchline number, your text-back message and who gets the alerts. On day one we turn on call forwarding with you and make a test call on your real line.",
+  "For the next two weeks, every call that rings out gets a text back and lands in your log. On day 14 we go through the calls it caught and the bookings that came from them. Keep it for $150 a month, or we switch it off and you owe nothing.",
 ];
 
 // About us. Names, roles and one-line bios only (as written in the team
@@ -724,20 +711,10 @@ export default function LandingPage() {
                   How the 14-day pilot runs
                 </p>
               </Reveal>
-              <div className="mt-4 border-t border-white/15">
-                {PILOT.map((row, i) => (
-                  <Reveal
-                    key={row.when}
-                    variant="tilt-up"
-                    delay={Math.min(200 + i * 80, 440)}
-                    className="grid gap-2 border-b border-white/15 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-6 lg:grid-cols-[9rem_1fr] lg:py-6"
-                  >
-                    <p className="text-[15px] font-semibold text-brand-200 lg:text-[18px]">
-                      {row.when}
-                    </p>
-                    <p className="text-[15px] leading-relaxed text-slate-300 lg:text-[18px]">
-                      {row.body}
-                    </p>
+              <div className="mt-4 max-w-[36em] space-y-4">
+                {PILOT_STORY.map((para, i) => (
+                  <Reveal key={i} variant="tilt-up" delay={Math.min(200 + i * 80, 440)}>
+                    <p className="text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">{para}</p>
                   </Reveal>
                 ))}
               </div>

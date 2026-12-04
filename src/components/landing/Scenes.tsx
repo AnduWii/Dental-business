@@ -18,6 +18,32 @@ import { useEffect, useRef } from "react";
 // without prefers-reduced-motion, and on screens at least 768px wide.
 // Everyone else (including phones) gets the normal page with scroll reveals.
 
+
+// Header links used to smooth-scroll through every pinned scene in between,
+// which flashed them all past in under a second. Instead: fade the page out
+// quickly, jump, and fade back in at the new section. The header stays on top.
+const FADE_OUT_MS = 140;
+const FADE_IN_MS = 240;
+function fadeJump(top: number) {
+  const jump = () => window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return jump();
+  const veil = document.createElement("div");
+  veil.setAttribute("aria-hidden", "true");
+  veil.style.cssText = `position:fixed;inset:0;z-index:19;pointer-events:none;opacity:0;background:var(--page-bg,#f7f6f3);transition:opacity ${FADE_OUT_MS}ms ease-out`;
+  document.body.appendChild(veil);
+  requestAnimationFrame(() => {
+    veil.style.opacity = "1";
+    window.setTimeout(() => {
+      jump();
+      requestAnimationFrame(() => {
+        veil.style.transition = `opacity ${FADE_IN_MS}ms ease-in`;
+        veil.style.opacity = "0";
+        window.setTimeout(() => veil.remove(), FADE_IN_MS + 40);
+      });
+    }, FADE_OUT_MS);
+  });
+}
+
 export type SceneEffect =
   | "rise"
   | "slide"
@@ -370,8 +396,8 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       );
       if (!seg) return;
       e.preventDefault();
-      window.scrollTo({ top: seg.settle + 1, behavior: "smooth" });
       history.replaceState(null, "", `#${id}`);
+      fadeJump(seg.settle + 1);
     };
 
     // Keep keyboard focus on screen: tabbing to something further down a

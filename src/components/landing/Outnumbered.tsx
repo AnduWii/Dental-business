@@ -86,15 +86,11 @@ export function OutnumberedScene() {
   );
 }
 
-const LIVE: Array<{ title: string; body: string }> = [
-  { title: "Instant text-back", body: "A text within seconds, in your words." },
-  { title: "Text intake", body: "One question at a time, by text." },
-  { title: "Team paging", body: "A summary by text to the phone you choose." },
-  { title: "Urgent flags", body: "Flagged and sent to your team right away." },
-  { title: "Shared inbox", body: "Every conversation in one dashboard, updated live." },
-  { title: "Take over any thread", body: "Reply yourself whenever you want." },
-  { title: "Missed-call log", body: "Number and time for every forwarded call." },
-  { title: "Opt-outs handled", body: "STOP and START handled automatically." },
+// What runs on the live number today, said the way you'd tell an owner, not
+// as a grid of identical cards with "Live" badges (owner, 2026-12-04).
+const LIVE_STORY: string[] = [
+  "When a call rings out, the caller gets a text from your number within seconds, in your words. It asks what they need, one question at a time. A summary goes to the phone you choose, and anything urgent is flagged right away.",
+  "Your team sees every conversation in one dashboard as replies come in, and anyone can jump in and answer. Every forwarded call is logged with the number and time, and people who text STOP are not texted again.",
 ];
 
 export function LiveTodayScene() {
@@ -110,23 +106,22 @@ export function LiveTodayScene() {
             </Reveal>
             <Reveal variant="tilt-up" className="mt-5" delay={120}>
               <p className="mx-auto max-w-[34em] text-[16px] leading-relaxed text-slate-600 lg:text-[19px]">
-                Every feature below runs on our live phone number now. We add new ones when the businesses we set up ask for them.
+                Everything here runs on our live phone number now.
               </p>
             </Reveal>
           </div>
-          <Reveal variant="tilt-up" className="mt-12" delay={160}>
-            <div className="grid overflow-hidden rounded-lg border border-slate-200 bg-white sm:grid-cols-2 lg:grid-cols-4">
-              {LIVE.map((f) => (
-                <div key={f.title} className="border-b border-r border-slate-200 p-6 lg:p-9 lg:[&:nth-child(4n)]:border-r-0 lg:[&:nth-last-child(-n+4)]:border-b-0">
-                  <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[11px] font-medium text-emerald-700 lg:px-2 lg:text-[13px]">
-                    Live
-                  </span>
-                  <h3 className="mt-3 text-[16px] font-semibold text-brand-900 lg:text-[21px]">{f.title}</h3>
-                  <p className="mt-2 text-[14px] leading-relaxed text-slate-500 lg:text-[17px]">{f.body}</p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+          <div className="mx-auto mt-10 max-w-[36em] space-y-5">
+            {LIVE_STORY.map((para, i) => (
+              <Reveal key={i} variant="tilt-up" delay={160 + i * 80}>
+                <p className="text-[17px] leading-relaxed text-slate-700 lg:text-[20px]">{para}</p>
+              </Reveal>
+            ))}
+            <Reveal variant="tilt-up" delay={320}>
+              <p className="text-[15px] leading-relaxed text-slate-500 lg:text-[17px]">
+                We build the next thing when a business we work with asks for it.
+              </p>
+            </Reveal>
+          </div>
         </div>
       </section>
     </Scene>
