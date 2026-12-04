@@ -1,6 +1,8 @@
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/landing/Scenes";
 import { BRAND } from "@/lib/constants";
+import { Photo } from "@/components/landing/Photo";
+import { LANDING_IMAGES } from "@/lib/landing-images";
 
 // Two sections added 2026-12-02 at Sir's request, following the structure of
 // a reference site: a centred problem statement over a stack of waiting
@@ -39,6 +41,10 @@ export function OutnumberedScene() {
               When nobody picks up, each caller decides whether to wait or call someone else.
             </p>
           </Reveal>
+          {/* The empty front desk, moved here from the removed "Try this tomorrow" section. */}
+          <Reveal variant="tilt-up" className="mx-auto mt-10 max-w-[34rem] lg:max-w-[44rem]" delay={150}>
+            <Photo image={LANDING_IMAGES.emptyDesk} aspect="aspect-[16/9]" />
+          </Reveal>
           <Reveal className="mt-8" delay={180}>
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[13px] font-medium text-brand-900">
               <span className="h-2 w-2 rounded-full bg-signal-500" aria-hidden="true" />
@@ -54,7 +60,7 @@ export function OutnumberedScene() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[14px] font-semibold text-brand-900 lg:text-[17px]">
-                      {row.who} <span className="font-normal text-slate-400">, {row.when}</span>
+                      {row.who}<span className="font-normal text-slate-400">, {row.when}</span>
                     </p>
                     <p className="truncate text-[13px] text-slate-500 lg:text-[15px]">{row.what}</p>
                   </div>

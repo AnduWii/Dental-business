@@ -501,60 +501,6 @@ export default function LandingPage() {
           </section>
         </Scene>
 
-        {/* The lunch-hour test: the problem, proven by the reader */}
-        <Scene label="Try this tomorrow" effect="slide" className="bg-slate-50">
-          <section className="border-t border-slate-200 py-24">
-            <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-start gap-10 px-8 md:grid-cols-[1.1fr_0.9fr] [&>*]:min-w-0">
-              <div>
-                <Reveal variant="swing-right">
-                  <p className="text-[12px] font-medium text-slate-500">
-                    Try this tomorrow
-                  </p>
-                </Reveal>
-                <Reveal variant="swing-right" className="mt-5" delay={80}>
-                  <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
-                    Call your own business at your busiest hour
-                  </h2>
-                </Reveal>
-                <Reveal variant="tilt-up" className="mt-10" delay={160}>
-                  <Photo
-                    image={LANDING_IMAGES.emptyDesk}
-                    aspect="aspect-[16/9]"
-                  />
-                </Reveal>
-              </div>
-              <div className="md:pt-10">
-                <Reveal variant="swing-right" delay={140}>
-                  <p className="text-[17px] leading-relaxed text-slate-600">
-                    If it rings out, that caller reached your voicemail. Some
-                    leave a message. Others call the next name on the list, and
-                    you never find out. We run this test on every business
-                    before we talk to them.
-                  </p>
-                </Reveal>
-                <Reveal variant="swing-right" className="mt-4" delay={200}>
-                  <p className="text-[17px] leading-relaxed text-slate-600">
-                    With {BRAND.name}, that caller gets a text within seconds and
-                    your team gets their name and reason.
-                  </p>
-                </Reveal>
-                <Reveal variant="tilt-up" className="mt-8" delay={320}>
-                  <p className="text-[17px] leading-relaxed text-slate-600">
-                    Try it at your busiest hour and tell us what you heard.
-                    We will say whether {BRAND.name} would help.
-                  </p>
-                  <a
-                    href="/contact"
-                    className="mt-3 inline-block text-[15px] font-semibold text-brand-700 underline-offset-4 transition-colors duration-150 hover:text-brand-900 hover:underline"
-                  >
-                    Tell us what you heard
-                  </a>
-                </Reveal>
-              </div>
-            </div>
-          </section>
-        </Scene>
-
         {/* How it works: one unanswered call, annotated */}
         <Scene label="How it works" effect="from-bottom" className="bg-slate-50">
           <section
