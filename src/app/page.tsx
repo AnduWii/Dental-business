@@ -113,25 +113,13 @@ const FAQ: Array<{ q: string; a: string }> = [
 
 // What happens to one unanswered call, in order. Rendered as annotated rows,
 // not numbered steps or cards (docs/15).
-// One real call, told in order with times, matching the hero demo (Dave and
-// Northfield). Plain rows: a time and one sentence, no headline layer.
-const CALL_PATH: Array<{ when: string; body: string }> = [
-  {
-    when: "10:12 am",
-    body: "Dave calls Northfield about his furnace while the whole crew is on a job. The call rings out, your carrier forwards it, and he hears a short greeting from you.",
-  },
-  {
-    when: "A few seconds later",
-    body: "Dave gets a text from Northfield asking how you can help.",
-  },
-  {
-    when: "10:13 am",
-    body: "He replies that the heat is out. Catchline asks his name, how urgent it is and when someone can come by.",
-  },
-  {
-    when: "10:14 am",
-    body: "Marco in dispatch gets a text summary, calls Dave back and books the visit in your own system.",
-  },
+// One real call told as a short story in plain paragraphs, matching the hero
+// demo (Dave and Northfield). Owner asked for no timetable or label grid.
+const CALL_STORY: string[] = [
+  "Say Dave's furnace quits on a cold morning. He calls Northfield at 10:12, but the whole crew is out on a job and nobody picks up. The call forwards, and he hears a quick greeting from you.",
+  "A few seconds later his phone buzzes. It's a text from Northfield.",
+  "He writes back that the heat's out. The text asks his name, how bad it is and when someone can come by, one question at a time.",
+  "At 10:14, Marco in dispatch gets all of it in a text, calls Dave back and books the visit.",
 ];
 
 
@@ -528,16 +516,10 @@ export default function LandingPage() {
                   <DeskPagePhone />
                 </Reveal>
               </div>
-              <div className="border-t border-slate-200">
-                {CALL_PATH.map((row, i) => (
-                  <Reveal
-                    variant="tilt-up"
-                    key={row.when}
-                    delay={Math.min(i * 80, 240)}
-                    className="draw-row grid gap-1.5 py-6 sm:grid-cols-[10rem_1fr] sm:gap-6"
-                  >
-                    <p className="text-[15px] font-semibold text-brand-700">{row.when}</p>
-                    <p className="text-[16px] leading-relaxed text-slate-700">{row.body}</p>
+              <div className="space-y-5">
+                {CALL_STORY.map((para, i) => (
+                  <Reveal variant="tilt-up" key={i} delay={Math.min(i * 80, 240)}>
+                    <p className="text-[18px] leading-relaxed text-slate-700">{para}</p>
                   </Reveal>
                 ))}
               </div>
