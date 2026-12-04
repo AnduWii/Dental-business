@@ -64,9 +64,9 @@ export function InboxArrival({
       ref={ref}
       className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm"
     >
-      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5">
-        <span className="text-sm font-semibold text-brand-900">Inbox</span>
-        <span className="text-[12px] text-slate-500">
+      <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-5 py-3.5 lg:px-7 lg:py-[18px]">
+        <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">Inbox</span>
+        <span className="text-[12px] text-slate-500 lg:text-[14px]">
           <span className="text-red-600">1</span> needs attention,{" "}
           <span className="inline-block min-w-[1ch] text-brand-600">
             {/* No-JS and first paint show the finished count via CSS. */}

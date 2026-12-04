@@ -356,3 +356,74 @@ html.scenes [data-scene] [data-explore-card] {
   transition: none !important;
   will-change: transform, opacity;
 }
+
+/* Scene frames (2026-12-03): each full-screen scene sits inside a thin
+   rounded border with its name on the top edge, so a scene reads as a page
+   with a margin rather than content floating in empty space. The frame is
+   drawn on the scene's inner layer, so it moves with the content during
+   transitions and in-scene scrolling instead of staying fixed on screen. */
+html.scenes [data-scene-inner]::before {
+  content: "";
+  position: absolute;
+  inset: 16px 18px 18px;
+  border: 1.5px solid rgb(44 82 130 / 0.45);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  pointer-events: none;
+  z-index: 5;
+}
+/* The scene's name sits on the top edge as a solid navy tab. */
+html.scenes [data-scene][data-label] > [data-scene-inner]::after {
+  content: attr(data-label);
+  position: absolute;
+  top: 4px;
+  left: 48px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: #2c5282;
+  pointer-events: none;
+  z-index: 6;
+}
+html.scenes [data-scene].bg-brand-900 > [data-scene-inner]::before {
+  border-color: rgb(255 255 255 / 0.35);
+}
+html.scenes [data-scene].bg-brand-900[data-label] > [data-scene-inner]::after {
+  color: #1a2b48;
+  background: #fff;
+}
+/* Full-width section rules would cut across the frame. */
+html.scenes [data-scene-inner] > section {
+  border-top-width: 0;
+  border-bottom-width: 0;
+}
+@media (max-width: 640px) {
+  html.scenes [data-scene-inner]::before {
+    inset: 8px 8px 10px;
+    border-radius: 14px;
+  }
+  html.scenes [data-scene][data-label] > [data-scene-inner]::after {
+    top: -2px;
+    left: 26px;
+    font-size: 11px;
+  }
+}
+/* Page-name tabs alternate between the top left and top right of the frame
+   (Sir, 2026-12-03); the opening scene has no frame at all. */
+html.scenes [data-scene]:nth-child(odd)[data-label] > [data-scene-inner]::after {
+  left: auto;
+  right: 48px;
+}
+html.scenes [data-scene]:first-child > [data-scene-inner]::before {
+  display: none;
+}
+@media (max-width: 640px) {
+  html.scenes [data-scene]:nth-child(odd)[data-label] > [data-scene-inner]::after {
+    left: auto;
+    right: 26px;
+  }
+}

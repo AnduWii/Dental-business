@@ -42,6 +42,7 @@ export function Scene({
   dwellAtEnd = false,
   className = "",
   id,
+  label,
 }: {
   children: React.ReactNode;
   effect?: SceneEffect;
@@ -49,6 +50,8 @@ export function Scene({
   dwellAtEnd?: boolean;
   className?: string;
   id?: string;
+  /** Short name shown on the scene's frame (top left), like a page title. */
+  label?: string;
 }) {
   return (
     <div
@@ -57,9 +60,10 @@ export function Scene({
       data-dwell={dwell}
       data-dwell-end={dwellAtEnd ? "" : undefined}
       data-scene-id={id}
+      data-label={label}
       className={className}
     >
-      <div data-scene-inner>{children}</div>
+      <div data-scene-inner data-label={label}>{children}</div>
     </div>
   );
 }
