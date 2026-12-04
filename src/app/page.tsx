@@ -42,7 +42,7 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: "Any business that books work by phone and sometimes cannot pick up: plumbers, HVAC and electrical crews, cleaners and movers, dental and vet clinics, salons and spas, restaurants that take reservations, and small offices where the person who answers the phone is also doing the work. The common thread is that a missed call is a missed booking. We set every business up by hand, so on the first call we will tell you honestly whether it fits. If most of your calls are people who only want your hours or address, a text-back may not be worth it for you, and we will say so.",
   },
   {
-    q: "How does it actually work, start to finish?",
+    q: "How does the system work?",
     a: "A caller rings your normal number and nobody picks up. Your carrier forwards the unanswered call to a Catchline number we set up for you, and the caller hears a short greeting from your business. Within seconds they get a text from you. The assistant asks, one question at a time, for their name, what they need, how urgent it is and whether they want to book. When the answers are in, your team gets a short summary by text and the full conversation shows up in your inbox. A person on your team takes it from there.",
   },
   {
