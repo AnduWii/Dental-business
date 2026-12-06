@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "The terms that govern use of Catchline's missed-call recovery service by dental clinics.",
 };
 
-const UPDATED = "November 26, 2026";
+const UPDATED = "December 6, 2026";
 
 const sections: LegalSection[] = [
   {
@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
     blocks: [
       {
         type: "p",
-        text: "These Terms of Service (the Terms) govern your access to and use of Catchline, the missed-call recovery service operated by Catchline Services Inc. (Catchline, we, us). By creating an account or using the service, you agree to these Terms. If you accept on behalf of a clinic, you confirm you are authorised to bind that clinic.",
+        text: "These Terms of Service (the Terms) govern your access to and use of Catchline, the missed-call recovery service operated by Catchline Services Inc. (Catchline, we, us). By creating an account or using the service, you agree to these Terms. If you accept on behalf of a clinic, you confirm you are authorised to bind that clinic. You must be at least 18 years old to create an account.",
       },
     ],
   },

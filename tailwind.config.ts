@@ -8,6 +8,7 @@ const config: Config = {
         // "Public Sans" (from the design) with a system fallback so it renders
         // instantly and never blocks the build.
         sans: [
+          "var(--font-sans)",
           "Public Sans",
           "ui-sans-serif",
           "system-ui",
@@ -22,10 +23,10 @@ const config: Config = {
         // Editorial serif for marketing headings (landing, legal). App UI stays sans.
         // Young Serif ships one weight only: build hierarchy with size, never bold it.
         // (Fraunces, then Newsreader, were retired; see docs/15.)
-        display: ["Young Serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+        display: ["var(--font-display)", "Young Serif", "Georgia", "Cambria", "Times New Roman", "serif"],
         // "Switchboard" mono voice: micro-labels, timestamps, log-style captions.
         // Fragment Mono ships regular weight only; never bold it.
-        mono: ["Fragment Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        mono: ["var(--font-mono)", "Fragment Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       colors: {
         // 2026-12-04 (frontend-design pass): the warm cream + muted blue

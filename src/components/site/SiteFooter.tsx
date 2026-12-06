@@ -36,6 +36,15 @@ export function SiteFooter() {
           <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
             The text message assistant for businesses that book by phone. Built in Ontario. {BRAND.tagline}
           </p>
+          <ul className="mt-4 space-y-1.5 text-slate-600">
+            <li>
+              <a href={BRAND.phoneHref} className={linkClass}>{BRAND.phone}</a>
+            </li>
+            <li>
+              <a href={`mailto:${BRAND.supportEmail}`} className={linkClass}>{BRAND.supportEmail}</a>
+            </li>
+            <li className="text-slate-500">{BRAND.location}</li>
+          </ul>
         </div>
         {COLUMNS.map((col) => (
           <div key={col.title}>

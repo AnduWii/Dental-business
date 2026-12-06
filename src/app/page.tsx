@@ -870,6 +870,19 @@ export default function LandingPage() {
                 <p className="mt-4 max-w-[22em] leading-relaxed text-slate-500">
                   The text message assistant for businesses that book by phone. Built in Ontario. {BRAND.tagline}
                 </p>
+                <ul className="mt-4 space-y-1.5">
+                  <li>
+                    <a href={BRAND.phoneHref} className="text-slate-600 transition-colors duration-150 hover:text-slate-900">
+                      {BRAND.phone}
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`mailto:${BRAND.supportEmail}`} className="text-slate-600 transition-colors duration-150 hover:text-slate-900">
+                      {BRAND.supportEmail}
+                    </a>
+                  </li>
+                  <li className="text-slate-500">{BRAND.location}</li>
+                </ul>
               </div>
               <div>
                 <p className="text-[12px] font-medium text-slate-500">

@@ -23,10 +23,28 @@ export default function ContactPage() {
             Questions about the pilot, pricing, patient privacy or your phone carrier. The people
             who set up your line read every message and reply by email.
           </p>
-          <p className="mt-6 text-sm text-slate-500">
-            Prefer email? Write to{" "}
-            <span className="font-medium text-brand-900">{BRAND.supportEmail}</span>
-          </p>
+          <dl className="mt-8 space-y-4 border-t border-slate-200 pt-6 text-[15px]">
+            <div>
+              <dt className="text-slate-500">Phone</dt>
+              <dd className="mt-0.5">
+                <a href={BRAND.phoneHref} className="font-medium text-brand-900 underline-offset-4 hover:underline">
+                  {BRAND.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Email</dt>
+              <dd className="mt-0.5">
+                <a href={`mailto:${BRAND.supportEmail}`} className="font-medium text-brand-900 underline-offset-4 hover:underline">
+                  {BRAND.supportEmail}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-slate-500">Based in</dt>
+              <dd className="mt-0.5 font-medium text-brand-900">{BRAND.location}</dd>
+            </div>
+          </dl>
         </div>
         <ContactForm />
       </section>

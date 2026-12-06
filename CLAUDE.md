@@ -176,6 +176,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   notifications, texts appearing in order). Scroll scenes kept, but since 2026-12-06 every scene
   changes the same calm way (the next one rises over the last, which dims); the mixed 3D swings,
   flips and zooms are gone (owner). Details in docs/15.
+- **Legal hygiene (2026-12-06):** fonts are self-hosted with `next/font` (no Google Fonts request,
+  so visitor IPs never go to Google); signup requires an "18 or older and allowed to sign up for
+  this business" checkbox, saved in the account metadata (`confirmed_adult_and_authorised`,
+  `confirmed_at`, `terms_version`), and the magic link no longer creates accounts from the Sign in
+  tab; Terms add "at least 18" (updated December 6, 2026; include in the counsel re-review). Public
+  phone (647) 241-2616, email and "Ontario, Canada" are in both footers and on `/contact`
+  (`BRAND.phone`). No analytics or session-replay scripts exist; keep it that way unless counsel
+  approves a consent banner. Marketing emails (none yet) must follow CASL: consent, sender name,
+  a mailing address and a working unsubscribe link.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on

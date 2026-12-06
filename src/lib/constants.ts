@@ -3,6 +3,11 @@ export const BRAND = {
   name: "Catchline",
   tagline: "Every missed call, followed up.",
   supportEmail: "team.catchlineservices@gmail.com",
+  // Public business phone (owner, 2026-12-06). Shown on the site as a trust
+  // signal; display and tel: forms.
+  phone: "(647) 241-2616",
+  phoneHref: "tel:+16472412616",
+  location: "Ontario, Canada",
   // Legal operating entity (used in the clinic DPA signature block).
   legalEntity: "Catchline Services Inc.",
 } as const;

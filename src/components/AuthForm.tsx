@@ -11,6 +11,18 @@ type Mode = "signin" | "signup";
 const NOT_CONFIGURED =
   "Sign-in isn't connected yet. Add your Supabase keys in Vercel (Settings → Environment Variables) and redeploy.";
 
+const CONFIRM_REQUIRED =
+  "Please confirm you are 18 or older and allowed to sign up for this business.";
+
+/** What the person confirmed at signup, saved in the account's metadata. */
+function confirmationRecord() {
+  return {
+    confirmed_adult_and_authorised: true,
+    confirmed_at: new Date().toISOString(),
+    terms_version: "2026-12-06",
+  };
+}
+
 const inputClass =
   "w-full rounded-md border border-slate-300 px-3 py-2.5 text-sm outline-none transition-colors duration-150 focus:border-brand-500 focus:ring-1 focus:ring-brand-500";
 const labelClass = "mb-1.5 block text-[13px] font-semibold text-slate-700";
@@ -27,6 +39,9 @@ export function AuthForm({
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  // Signup only: the person confirms they are an adult and allowed to sign
+  // up for the business (2026-12-06). Stored with the account.
+  const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(initialError);
   const [notice, setNotice] = useState("");
@@ -43,10 +58,17 @@ export function AuthForm({
     try {
       const supabase = createClient();
       if (mode === "signup") {
+        if (!confirmed) {
+          setError(CONFIRM_REQUIRED);
+          return;
+        }
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
-          options: { emailRedirectTo: redirectTo, data: { full_name: fullName } },
+          options: {
+            emailRedirectTo: redirectTo,
+            data: { full_name: fullName, ...confirmationRecord() },
+          },
         });
         if (error) setError(error.message);
         else if (data.session) {
@@ -74,6 +96,7 @@ export function AuthForm({
 
   async function handleMagicLink() {
     if (!email) return setError("Enter your email first, then tap the magic-link button.");
+    if (mode === "signup" && !confirmed) return setError(CONFIRM_REQUIRED);
     if (!env.isSupabaseConfigured()) return setError(NOT_CONFIGURED);
     setBusy(true);
     setError("");
@@ -82,7 +105,12 @@ export function AuthForm({
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithOtp({
         email,
-        options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
+        // New accounts only come from the signup tab, where the age and
+        // authority box has been ticked. Signing in never creates one.
+        options:
+          mode === "signup"
+            ? { emailRedirectTo: redirectTo, shouldCreateUser: true, data: { full_name: fullName, ...confirmationRecord() } }
+            : { emailRedirectTo: redirectTo, shouldCreateUser: false },
       });
       if (error) setError(error.message);
       else setNotice(`Check ${email} for a one-time sign-in link.`);
@@ -184,6 +212,21 @@ export function AuthForm({
                 className={inputClass}
               />
             </div>
+
+            {mode === "signup" && (
+              <label className="flex items-start gap-2.5 text-[13px] leading-snug text-slate-600">
+                <input
+                  type="checkbox"
+                  required
+                  checked={confirmed}
+                  onChange={(e) => setConfirmed(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-300 text-brand-600"
+                />
+                <span>
+                  I am 18 or older and I am allowed to sign up for this business.
+                </span>
+              </label>
+            )}
 
             <button
               type="submit"
