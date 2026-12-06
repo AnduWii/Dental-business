@@ -175,7 +175,9 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   replaced by product-only motion (chat playback, inbox arrival, missed calls landing like
   notifications, texts appearing in order). Scroll scenes kept, but since 2026-12-06 every scene
   changes the same calm way (the next one rises over the last, which dims); the mixed 3D swings,
-  flips and zooms are gone (owner). Details in docs/15.
+  flips and zooms are gone (owner) on desktop. Phones and tablets (no scenes) instead get a
+  mixed entrance per section as it scrolls into view (fade, zoom in, slides, zoom out, rise, tilt;
+  Sir, 2026-12-06, mobile only: leave the desktop scenes alone). Details in docs/15.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on

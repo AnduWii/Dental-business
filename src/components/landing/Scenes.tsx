@@ -21,6 +21,9 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 // check on mount, so arriving at "/" through a client-side link gets the
 // scenes too, and removes the class when the page unmounts.
 
+/** Section entrances on phones and tablets, in page order after the hero. */
+const MOBILE_FX = ["fade", "zoom-in", "slide-right", "zoom-out", "slide-left", "rise", "tilt"];
+
 /** Same test as the inline script in src/app/layout.tsx. */
 function wantsScenes(): boolean {
   return (
@@ -143,6 +146,55 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
   // onSceneProgress() already see scene mode.
   useLayoutEffect(() => {
     if (wantsScenes()) document.documentElement.classList.add("scenes");
+  }, []);
+
+  // Phones and tablets (no scene mode): each section after the hero comes in
+  // with its own move as it scrolls into view, cycling through a fade, zoom
+  // in, slides from either side, zoom out, a rise and a tilt (Sir,
+  // 2026-12-06: mixed transitions on the mobile version only; the desktop
+  // scenes keep the single rise). A section resets once it is fully off
+  // screen, so it plays again when you scroll back. Skipped under reduced
+  // motion, and the attribute is set from script, so no-JS visitors see
+  // every section as normal. Styles: globals.css, [data-m-fx].
+  useEffect(() => {
+    const root = document.documentElement;
+    const stage = ref.current;
+    if (!stage || root.classList.contains("scenes")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window)) return;
+    const scenes = Array.from(
+      stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
+    ).slice(1);
+    scenes.forEach((el, i) => {
+      el.dataset.mFx = MOBILE_FX[i % MOBILE_FX.length];
+      // Already on screen (e.g. arrived by an anchor link): show it at once.
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("m-in");
+    });
+    const show = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("m-in");
+        }),
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    const hide = new IntersectionObserver((entries) =>
+      entries.forEach((e) => {
+        if (!e.isIntersecting) e.target.classList.remove("m-in");
+      }),
+    );
+    scenes.forEach((el) => {
+      show.observe(el);
+      hide.observe(el);
+    });
+    return () => {
+      show.disconnect();
+      hide.disconnect();
+      scenes.forEach((el) => {
+        delete el.dataset.mFx;
+        el.classList.remove("m-in");
+      });
+    };
   }, []);
 
   useEffect(() => {

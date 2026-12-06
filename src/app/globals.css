@@ -368,3 +368,42 @@ html.scenes [data-scene]:first-child > [data-scene-inner]::before {
     font-size: 16px;
   }
 }
+
+/* Section entrances on phones and tablets (Sir, 2026-12-06: mixed
+   transitions on the mobile version only). Scene mode (1024px and up) never
+   gets these: SceneStage only sets data-m-fx when <html> has no `scenes`
+   class, and never under reduced motion or without JavaScript. */
+html:not(.scenes) [data-scene][data-m-fx] {
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    opacity 600ms ease-out;
+  transform-origin: center top;
+}
+html:not(.scenes) [data-scene][data-m-fx]:not(.m-in) {
+  opacity: 0;
+}
+html:not(.scenes) [data-scene][data-m-fx="zoom-in"]:not(.m-in) {
+  transform: scale(0.86);
+}
+html:not(.scenes) [data-scene][data-m-fx="zoom-out"]:not(.m-in) {
+  transform: scale(1.12);
+}
+html:not(.scenes) [data-scene][data-m-fx="slide-right"]:not(.m-in) {
+  transform: translateX(22%);
+}
+html:not(.scenes) [data-scene][data-m-fx="slide-left"]:not(.m-in) {
+  transform: translateX(-22%);
+}
+html:not(.scenes) [data-scene][data-m-fx="rise"]:not(.m-in) {
+  transform: translateY(72px);
+}
+html:not(.scenes) [data-scene][data-m-fx="tilt"]:not(.m-in) {
+  transform: perspective(1200px) rotateX(16deg) translateY(48px);
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.scenes) [data-scene][data-m-fx] {
+    transition: none;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
