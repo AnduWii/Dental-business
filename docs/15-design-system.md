@@ -112,13 +112,13 @@ The team asked for the landing page to stop scrolling like a normal page.
 scene: scroll position drives a timeline where the next scene rises over the
 last one, which dims slightly. Since 2026-12-06 (owner) every scene uses that
 one calm move; the mixed slides, flips and zooms are retired, and the text
-inside no longer comes in piece by piece. Scrolling up runs it backwards. Below 1024px
-(no scene mode) each section after the hero instead comes in with its own
-scroll-driven move, ten in rotation so no two in a row match: slide from the
-right, zoom in, door swing, slide from the left, zoom out, tip up, deal, page
-turn, rise, fade (Sir, 2026-12-06, mobile version only; the desktop scenes
-stay as they are). Off under reduced motion and without JavaScript;
-`MOBILE_FX` in Scenes.tsx. The hero chat demo and the inbox
+inside no longer comes in piece by piece. Scrolling up runs it backwards. Below 1024px the
+scenes are pinned too (Sir, 2026-12-06: a section must hold still until it
+has been read), but each scene change uses its own move, ten in rotation so
+no two in a row match: slide from the right, zoom in, door swing, slide from
+the left, zoom out, tip up, deal, page turn, rise, fade (`MOBILE_FX` in
+Scenes.tsx). The desktop scenes stay as they are. Only reduced motion gets
+the plain stacked page. The hero chat demo and the inbox
 arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
 in-page links and keyboard focus are mapped onto the timeline, and the mode
 is off without JavaScript or with prefers-reduced-motion. This goes past the

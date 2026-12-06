@@ -14,15 +14,23 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 //
 // Fallbacks: the scene mode only turns on when <html> has the `scenes` class,
 // which the inline script in the layout adds only on "/" with JavaScript,
-// without prefers-reduced-motion, and on screens at least 1024px wide
-// (raised from 768px on 2026-12-06: tablets got the cramped two-column
-// layouts inside pinned scenes). Everyone else, phones and tablets
-// included, gets the normal scrolling page. SceneStage re-applies the same
-// check on mount, so arriving at "/" through a client-side link gets the
-// scenes too, and removes the class when the page unmounts.
+// and without prefers-reduced-motion, at every screen width. Phones were
+// on the plain page until 2026-12-06; Sir then asked for each section to
+// hold still until it has been read, with its own transition, so phones and
+// tablets now get pinned scenes too, with the MOBILE_FX moves. Desktop keeps
+// the single rise. SceneStage re-applies the check on mount, so arriving at
+// "/" through a client-side link gets the scenes too, and removes the class
+// when the page unmounts. Reduced motion gets the normal scrolling page.
 
-/** Section entrances on phones and tablets, in page order after the hero.
- *  `e` runs 0 to 1 (eased) as the section scrolls into view. Ten different
+/** Same test as the inline script in src/app/layout.tsx. */
+function wantsScenes(): boolean {
+  return (
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/** Scene transitions on phones and tablets (below 1024px), in page order
+ *  after the hero. `e` runs 0 to 1 (eased) while the scene comes in. Ten different
  *  moves, so no two sections in a row match. No blur or glow (docs/15). */
 type MobileFx = {
   name: string;
@@ -52,13 +60,6 @@ const MOBILE_FX: MobileFx[] = [
   { name: "fade", origin: "center", at: (e) => ({ transform: "", opacity: e }) },
 ];
 
-/** Same test as the inline script in src/app/layout.tsx. */
-function wantsScenes(): boolean {
-  return (
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-    window.matchMedia("(min-width: 1024px)").matches
-  );
-}
 
 
 // Header links used to smooth-scroll through every pinned scene in between,
@@ -176,67 +177,6 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
     if (wantsScenes()) document.documentElement.classList.add("scenes");
   }, []);
 
-  // Phones and tablets (no scene mode): every section after the hero comes
-  // in with its own, clearly different move, driven by the scroll position
-  // so it follows your finger and runs backwards when you scroll up (Sir,
-  // 2026-12-06: varied transitions on the mobile version only; the desktop
-  // scenes keep the single rise). Skipped under reduced motion; without JS
-  // nothing is hidden. Moves: see MOBILE_FX.
-  useEffect(() => {
-    const root = document.documentElement;
-    const stage = ref.current;
-    if (!stage || root.classList.contains("scenes")) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const scenes = Array.from(
-      stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
-    ).slice(1);
-    const fx = scenes.map((el, i) => {
-      const f = MOBILE_FX[i % MOBILE_FX.length];
-      el.dataset.mFx = f.name;
-      el.style.transformOrigin = f.origin;
-      el.style.willChange = "transform, opacity";
-      return f;
-    });
-    let frame = 0;
-    const render = () => {
-      frame = 0;
-      const vh = window.innerHeight;
-      scenes.forEach((el, i) => {
-        // 0 when the section's top is at the bottom of the screen, 1 once it
-        // has come 60% of the way up.
-        const top = el.getBoundingClientRect().top;
-        const p = clamp((vh - top) / (vh * 0.6));
-        const e = ease(p);
-        if (p >= 1) {
-          el.style.transform = "";
-          el.style.opacity = "";
-          return;
-        }
-        const { transform, opacity } = fx[i].at(e, vh);
-        el.style.transform = transform;
-        el.style.opacity = String(opacity);
-      });
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(render);
-    };
-    render();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-      scenes.forEach((el) => {
-        delete el.dataset.mFx;
-        el.style.transform = "";
-        el.style.opacity = "";
-        el.style.transformOrigin = "";
-        el.style.willChange = "";
-      });
-    };
-  }, []);
-
   useEffect(() => {
     const root = document.documentElement;
     const stage = ref.current;
@@ -244,6 +184,8 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
 
     let segs: Seg[] = [];
     let vh = window.innerHeight;
+    let mobile = window.innerWidth < 1024;
+    let lastW = window.innerWidth;
     let view = vh;
     let frame = 0;
 
@@ -256,7 +198,10 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       // Scroll distance for one scene-to-scene transition. Doubled from 0.9
       // to 1.8 screen heights on 2026-12-01 (Sir: slower transitions that
       // take more scroll).
-      const T = 1.8 * vh;
+      // Phones get a shorter transition (1.2 screens) so a flick does not
+      // feel stuck between sections.
+      mobile = window.innerWidth < 1024;
+      const T = (mobile ? 1.2 : 1.8) * vh;
       let y = 0;
       const els = Array.from(
         stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
@@ -329,14 +274,24 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           const p = j === 0 ? 1 : clamp((y - s.enter) / (s.settle - s.enter));
           const offset = clamp(y - s.readStart, 0, s.read);
           style.visibility = "visible";
-          style.transform = p >= 1 ? "none" : coverStyle(p, vh);
+          // Desktop: every scene rises over the last (owner). Phones and
+          // tablets: each scene has its own move from MOBILE_FX (Sir,
+          // 2026-12-06), cycling so no two in a row match.
+          const look =
+            mobile && j > 0
+              ? MOBILE_FX[(j - 1) % MOBILE_FX.length].at(ease(p), vh)
+              : { transform: coverStyle(p, vh), opacity: 1 };
+          s.el.dataset.mFx = mobile && j > 0 ? MOBILE_FX[(j - 1) % MOBILE_FX.length].name : "";
+          s.el.style.transformOrigin =
+            mobile && j > 0 ? MOBILE_FX[(j - 1) % MOBILE_FX.length].origin : "";
+          style.transform = p >= 1 ? "none" : look.transform || "none";
           style.boxShadow = p < 1 && j > 0 ? `0 -1px 0 ${EDGE}` : "";
           // While a scene is moving it reads as a card: rounded corners over
           // the dark backdrop (Sir, 2026-12-01: the incoming scene needs
           // contrast with the one it covers).
           style.borderRadius = p < 1 && j > 0 ? "14px" : "";
           stage.toggleAttribute("data-moving", p < 1 && j > 0);
-          style.opacity = "1";
+          style.opacity = p >= 1 ? "1" : String(look.opacity);
           s.inner.style.transform = `translateY(${-offset}px)`;
           setItems(s, p, offset);
           emit(s, s.dwell ? clamp((y - s.dwellStart) / s.dwell) : 1);
@@ -418,13 +373,22 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       if (seg) window.scrollTo({ top: seg.settle + 1 });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measure);
+    // Phone address bars grow and shrink while scrolling, which fires
+    // resize. Re-measuring then would make the page jump, so only a width
+    // change (rotation, window resize) or a big height change re-measures.
+    const onResize = () => {
+      const w = window.innerWidth;
+      if (w === lastW && Math.abs(window.innerHeight - vh) < 160) return;
+      lastW = w;
+      measure();
+    };
+    window.addEventListener("resize", onResize);
     document.addEventListener("click", onClick);
     stage.addEventListener("focusin", onFocus);
     return () => {
       ro.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", measure);
+      window.removeEventListener("resize", onResize);
       document.removeEventListener("click", onClick);
       stage.removeEventListener("focusin", onFocus);
       if (frame) window.cancelAnimationFrame(frame);

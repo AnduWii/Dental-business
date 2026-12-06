@@ -36,15 +36,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             (which hide content until it enters the viewport) never apply for
             no-JS visitors. See globals.css. On the landing page it also turns
             on the scroll-driven scenes, unless the visitor prefers reduced
-            motion or the screen is narrower than 1024px (phones and tablets get
-            the normal stacked page; pinned full-screen scenes fight the
-            mobile address bar, hide tall sections, and were cramped at
-            tablet width, audit 2026-12-06). Keep the check in step with
-            wantsScenes() in Scenes.tsx. See
+            motion (they get the normal stacked page). Phones and tablets get
+            scenes too since 2026-12-06 (Sir), with their own transitions.
+            Keep the check in step with wantsScenes() in Scenes.tsx. See
             src/components/landing/Scenes.tsx. */}
         <script
           dangerouslySetInnerHTML={{ __html:
-              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&matchMedia('(min-width: 1024px)').matches)d.classList.add('scenes')" }}
+              "var d=document.documentElement;d.classList.add('js');if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('scenes')" }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
