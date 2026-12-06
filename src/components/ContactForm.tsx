@@ -71,7 +71,7 @@ export function ContactForm() {
         </div>
         <div>
           <label htmlFor="clinic" className={label}>
-            Clinic name <span className="font-normal text-slate-500">(optional)</span>
+            Business name <span className="font-normal text-slate-500">(optional)</span>
           </label>
           <input id="clinic" name="clinic" maxLength={120} autoComplete="organization" className={input} />
         </div>

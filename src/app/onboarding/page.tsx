@@ -16,11 +16,11 @@ export default async function OnboardingPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-[30px] w-auto" />
           <span className="text-[13px] font-semibold uppercase tracking-[0.1em] text-slate-400">
-            Step 1 of 2: Set up clinic
+            Step 1 of 2: Set up your business
           </span>
         </div>
         <h1 className="mt-[18px] text-[27px] font-bold tracking-tight text-brand-900">
-          Let&apos;s set up your clinic
+          Let&apos;s set up your business
         </h1>
         <p className="mt-1.5 text-[15px] text-slate-500">
           Takes about a minute. You&apos;ll connect your phone number next.
@@ -30,8 +30,8 @@ export default async function OnboardingPage() {
           action={createClinic}
           className="mt-[26px] flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
         >
-          <Field label="Clinic name" name="name" placeholder="Bright Smile Dental" required />
-          <Field label="Your name" name="full_name" placeholder="Dr. Jane Doe" />
+          <Field label="Business name" name="name" placeholder="Maple Street Plumbing" required />
+          <Field label="Your name" name="full_name" placeholder="Jane Smith" />
           <Field
             label="Front-desk mobile"
             name="notify_phone"
@@ -43,7 +43,7 @@ export default async function OnboardingPage() {
             label="Notification email"
             name="notify_email"
             type="email"
-            placeholder="frontdesk@clinic.com"
+            placeholder="office@yourbusiness.com"
           />
           <input type="hidden" name="timezone" value="America/Toronto" />
           <button

@@ -5,11 +5,11 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export default function SettingsLoading() {
   return (
     <div className="h-full overflow-y-auto" role="status">
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <Skeleton className="h-6 w-32" />
       </header>
 
-      <div className="mx-auto max-w-2xl space-y-6 px-8 py-8">
+      <div className="mx-auto max-w-2xl space-y-6 px-4 py-6 sm:px-8 sm:py-8">
         {[0, 1, 2].map((i) => (
           <div key={i} className="space-y-4 rounded-xl border border-slate-200 bg-white p-6">
             <Skeleton className="h-5 w-40" />

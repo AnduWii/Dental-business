@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 
 // Scroll-driven "scenes" for the landing page (requested by the team on
 // 2026-11-30). Each section is a full-screen scene. The page keeps native
@@ -14,8 +14,20 @@ import { useEffect, useRef } from "react";
 //
 // Fallbacks: the scene mode only turns on when <html> has the `scenes` class,
 // which the inline script in the layout adds only on "/" with JavaScript,
-// without prefers-reduced-motion, and on screens at least 768px wide.
-// Everyone else (including phones) gets the normal scrolling page.
+// without prefers-reduced-motion, and on screens at least 1024px wide
+// (raised from 768px on 2026-12-06: tablets got the cramped two-column
+// layouts inside pinned scenes). Everyone else, phones and tablets
+// included, gets the normal scrolling page. SceneStage re-applies the same
+// check on mount, so arriving at "/" through a client-side link gets the
+// scenes too, and removes the class when the page unmounts.
+
+/** Same test as the inline script in src/app/layout.tsx. */
+function wantsScenes(): boolean {
+  return (
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.matchMedia("(min-width: 1024px)").matches
+  );
+}
 
 
 // Header links used to smooth-scroll through every pinned scene in between,
@@ -124,6 +136,14 @@ function offsetWithin(el: HTMLElement, inner: HTMLElement): number {
 
 export function SceneStage({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
+
+  // Client-side navigation to "/" never re-runs the layout's inline script,
+  // so set the class here too (audit 2026-12-06, finding 10). A layout
+  // effect runs before every child's useEffect, so the demos that ask
+  // onSceneProgress() already see scene mode.
+  useLayoutEffect(() => {
+    if (wantsScenes()) document.documentElement.classList.add("scenes");
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -316,6 +336,9 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       document.removeEventListener("click", onClick);
       stage.removeEventListener("focusin", onFocus);
       if (frame) window.cancelAnimationFrame(frame);
+      // Leaving "/" in the app: the next page is a normal page.
+      root.classList.remove("scenes");
+      root.style.removeProperty("--hdr");
     };
   }, []);
 

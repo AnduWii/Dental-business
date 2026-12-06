@@ -31,14 +31,14 @@ export default async function MissedCallsPage() {
   return (
     <div className="flex h-full flex-col">
       <RealtimeRefresher table="conversations" clinicId={clinic!.id} />
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <h1 className="text-xl font-semibold text-brand-900">Missed calls</h1>
         <p className="mt-2 text-sm text-slate-600">
           <strong>{today}</strong> today, <strong>{list.length}</strong> recorded.
         </p>
       </header>
 
-      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">
+      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-4 py-5 sm:px-8 sm:py-6">
         {list.length === 0 ? (
           <EmptyState
             title="No missed calls yet"
@@ -47,7 +47,45 @@ export default async function MissedCallsPage() {
             actionLabel="Check your phone setup"
           />
         ) : (
-          <table className="w-full overflow-hidden rounded-lg border border-slate-200 bg-white text-sm">
+          <>
+          {/* Phones: one card per call. From `sm` up: the table. */}
+          <ul className="space-y-2 sm:hidden">
+            {list.map((c) => {
+              const inner = (
+                <>
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="min-w-0 break-words font-medium">
+                      {c.patient?.name || formatPhone(c.from_number)}
+                    </span>
+                    {c.textback_sent ? (
+                      <span className="shrink-0 text-xs font-medium text-green-700">Text-back sent</span>
+                    ) : (
+                      <span className="shrink-0 text-xs text-slate-400">No text-back</span>
+                    )}
+                  </div>
+                  <div className="mt-1 flex items-center justify-between gap-3 text-sm text-slate-600">
+                    <span>{formatDateTime(c.occurred_at)}</span>
+                    {c.conversation_id ? <span className="text-brand-600">View</span> : null}
+                  </div>
+                </>
+              );
+              return (
+                <li key={c.id}>
+                  {c.conversation_id ? (
+                    <Link
+                      href={`/conversations/${c.conversation_id}`}
+                      className="block rounded-lg border border-slate-200 bg-white p-4 transition-colors duration-150 hover:border-brand-400"
+                    >
+                      {inner}
+                    </Link>
+                  ) : (
+                    <div className="rounded-lg border border-slate-200 bg-white p-4">{inner}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+          <table className="hidden w-full overflow-hidden rounded-lg sm:table border border-slate-200 bg-white text-sm">
             <thead className="bg-slate-50 text-left text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Caller</th>
@@ -84,6 +122,7 @@ export default async function MissedCallsPage() {
               ))}
             </tbody>
           </table>
+          </>
         )}
       </div>
     </div>

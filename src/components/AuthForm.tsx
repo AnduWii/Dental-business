@@ -97,7 +97,7 @@ export function AuthForm({
     <div className="w-full max-w-[400px]">
       <div>
         <h1 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900">
-          {mode === "signin" ? "Sign in to your clinic" : "Create your clinic account"}
+          {mode === "signin" ? "Sign in to Catchline" : "Create your business account"}
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
           {mode === "signin"
@@ -146,7 +146,7 @@ export function AuthForm({
                   id="fullName"
                   type="text"
                   autoComplete="name"
-                  placeholder="Dr. Jane Doe"
+                  placeholder="Jane Smith"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   className={inputClass}
@@ -162,7 +162,7 @@ export function AuthForm({
                 type="email"
                 required
                 autoComplete="email"
-                placeholder="you@clinic.com"
+                placeholder="you@yourbusiness.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className={inputClass}

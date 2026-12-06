@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BRAND } from "@/lib/constants";
 
@@ -15,26 +16,111 @@ const NAV = [
 export function Sidebar({ clinicName, isAdmin = false }: { clinicName: string; isAdmin?: boolean }) {
   const pathname = usePathname();
   const nav = isAdmin ? [...NAV, { href: "/admin", label: "Admin", Icon: ShieldIcon }] : NAV;
+  const [open, setOpen] = useState(false);
+  const current = nav.find((n) => pathname === n.href || pathname.startsWith(n.href + "/"));
+
+  // Close the phone menu whenever the page changes, and on Escape.
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <aside className="flex w-[248px] shrink-0 flex-col border-r border-slate-200 bg-white">
-      <div className="flex items-center gap-2.5 px-[18px] pb-3.5 pt-[18px]">
+    <>
+      {/* Phones and small tablets: a slim top bar with a menu button. The
+          nav opens as a drawer from the left (audit 2026-12-06, finding 1). */}
+      <div className="flex shrink-0 items-center gap-3 border-b border-slate-200 bg-white px-4 py-2.5 md:hidden">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open menu"
+          aria-expanded={open}
+          aria-controls="app-drawer"
+          className="-ml-2 flex h-10 w-10 items-center justify-center rounded-md text-slate-600 transition-colors duration-150 hover:bg-slate-50"
+        >
+          <MenuIcon />
+        </button>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-[34px] w-auto" />
+        <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-7 w-auto" />
         <div className="min-w-0 leading-tight">
-          <div className="text-base font-bold text-brand-900">{BRAND.name}</div>
-          <div className="truncate text-xs text-slate-400">{clinicName}</div>
+          <div className="text-sm font-bold text-brand-900">{current?.label ?? BRAND.name}</div>
+          <div className="truncate text-xs text-slate-500" title={clinicName}>
+            {clinicName}
+          </div>
         </div>
       </div>
 
-      <nav className="flex flex-1 flex-col gap-[3px] px-3 py-1.5">
+      {open ? (
+        <div className="fixed inset-0 z-40 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+          <button
+            type="button"
+            aria-label="Close menu"
+            onClick={() => setOpen(false)}
+            className="absolute inset-0 h-full w-full bg-slate-900/40"
+          />
+          <div id="app-drawer" className="relative flex h-full w-[280px] max-w-[85vw] flex-col bg-white shadow-sm">
+            <NavBody nav={nav} pathname={pathname} clinicName={clinicName} onClose={() => setOpen(false)} />
+          </div>
+        </div>
+      ) : null}
+
+      {/* Tablet landscape and up: the fixed sidebar, unchanged. */}
+      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-slate-200 bg-white md:flex">
+        <NavBody nav={nav} pathname={pathname} clinicName={clinicName} />
+      </aside>
+    </>
+  );
+}
+
+type NavItem = { href: string; label: string; Icon: (p: { className?: string }) => JSX.Element };
+
+function NavBody({
+  nav,
+  pathname,
+  clinicName,
+  onClose,
+}: {
+  nav: NavItem[];
+  pathname: string;
+  clinicName: string;
+  onClose?: () => void;
+}) {
+  return (
+    <>
+      <div className="flex items-center gap-2.5 px-[18px] pb-3.5 pt-[18px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand/catchline-mark-2026-12.png" alt="" className="h-[34px] w-auto" />
+        <div className="min-w-0 flex-1 leading-tight">
+          <div className="text-base font-bold text-brand-900">{BRAND.name}</div>
+          <div className="line-clamp-2 text-xs text-slate-400" title={clinicName}>
+            {clinicName}
+          </div>
+        </div>
+        {onClose ? (
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-slate-500 transition-colors duration-150 hover:bg-slate-50"
+          >
+            <CloseIcon />
+          </button>
+        ) : null}
+      </div>
+
+      <nav className="flex flex-1 flex-col gap-[3px] overflow-y-auto px-3 py-1.5">
         {nav.map(({ href, label, Icon }) => {
           const active = pathname === href || pathname.startsWith(href + "/");
           return (
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-2.5 rounded-[9px] px-3 py-2 text-sm font-medium ${
+              onClick={onClose}
+              aria-current={active ? "page" : undefined}
+              className={`flex items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-sm font-medium md:py-2 ${
                 active ? "bg-brand-50 font-semibold text-brand-700" : "text-slate-500 hover:bg-slate-50"
               }`}
             >
@@ -48,13 +134,28 @@ export function Sidebar({ clinicName, isAdmin = false }: { clinicName: string; i
       <form action="/auth/signout" method="post" className="border-t border-slate-100 p-3">
         <button
           type="submit"
-          className="flex w-full items-center gap-2.5 rounded-[9px] px-3 py-2 text-sm font-medium text-slate-400 hover:bg-slate-50"
+          className="flex w-full items-center gap-2.5 rounded-[9px] px-3 py-2.5 text-sm font-medium text-slate-400 hover:bg-slate-50 md:py-2"
         >
           <LogoutIcon className="text-slate-400" />
           <span>Sign out</span>
         </button>
       </form>
-    </aside>
+    </>
+  );
+}
+
+function MenuIcon() {
+  return (
+    <Svg>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Svg>
+  );
+}
+function CloseIcon() {
+  return (
+    <Svg>
+      <path d="M6 6l12 12M18 6 6 18" />
+    </Svg>
   );
 }
 

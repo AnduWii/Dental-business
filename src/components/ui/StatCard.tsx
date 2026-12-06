@@ -15,9 +15,9 @@ export function StatCard({
   const valueColor =
     tone === "alert" ? "text-red-600" : tone === "active" ? "text-brand-600" : "text-brand-900";
   return (
-    <div className="flex-1 px-5 py-4">
+    <div className="flex-1 bg-white px-4 py-3 sm:px-5 sm:py-4">
       <div className="text-xs font-medium uppercase tracking-wide text-slate-400">{label}</div>
-      <div className={`mt-1.5 text-3xl font-semibold tabular-nums ${valueColor}`}>{value}</div>
+      <div className={`mt-1 text-2xl font-semibold sm:mt-1.5 sm:text-3xl tabular-nums ${valueColor}`}>{value}</div>
     </div>
   );
 }

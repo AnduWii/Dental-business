@@ -357,3 +357,14 @@ html.scenes [data-scene]:first-child > [data-scene-inner]::before {
     right: 26px;
   }
 }
+
+/* iOS Safari zooms the page into any form field under 16px when it gets
+   focus, which throws the layout sideways on phones (audit 2026-12-06).
+   Phones get 16px fields; larger screens keep the designed size. */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}

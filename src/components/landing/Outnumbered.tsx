@@ -68,7 +68,7 @@ export function OutnumberedScene() {
                     <p className="truncate text-[13px] text-slate-500 lg:text-[15px]">{row.what}</p>
                   </div>
                   <span
-                    className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] ${
+                    className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] ${
                       row.done ? "bg-brand-50 text-brand-700" : "bg-signal-100 text-signal-800"
                     }`}
                   >
@@ -152,7 +152,7 @@ function TeamVisual() {
         <div className="px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-brand-900">Dave Kowalski</span>
-            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-800">Urgent</span>
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-[12px] font-semibold text-red-800">Urgent</span>
           </div>
           <p className="mt-0.5 text-slate-600">Furnace out, no heat, home all afternoon</p>
           <p className="mt-1.5 text-[12px] text-brand-700">Marco replied 2 min ago</p>
@@ -160,7 +160,7 @@ function TeamVisual() {
         <div className="px-4 py-3">
           <div className="flex items-center justify-between gap-2">
             <span className="font-semibold text-brand-900">Priya Shah</span>
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">Ready to book</span>
+            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[12px] font-semibold text-emerald-700">Ready to book</span>
           </div>
           <p className="mt-0.5 text-slate-600">AC install before summer</p>
         </div>

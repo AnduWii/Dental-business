@@ -3,6 +3,7 @@ import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
 import { Brand, accentBrand } from "@/components/landing/Brand";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
+import { MobileMenu } from "@/components/site/MobileMenu";
 import { Photo } from "@/components/landing/Photo";
 import { DeskPagePhone } from "@/components/landing/PhoneScenes";
 import { LANDING_IMAGES } from "@/lib/landing-images";
@@ -256,8 +257,8 @@ export default function LandingPage() {
         data-site-header
         className="sticky top-0 z-20 border-b border-slate-200 bg-slate-50"
       >
-        <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] items-center justify-between px-8 py-4">
-          <Link href="/" className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] items-center justify-between gap-3 px-4 py-3 sm:px-8 sm:py-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5">
             <LogoMark />
             <span className="text-lg font-bold tracking-tight text-brand-900">
               {BRAND.name}
@@ -266,7 +267,7 @@ export default function LandingPage() {
               </span>
             </span>
           </Link>
-          <nav className="flex items-center gap-6 text-sm">
+          <nav className="flex items-center gap-4 text-sm sm:gap-6">
             <div className="hidden items-center gap-6 lg:flex">
               {NAV.map((item) => (
                 <a
@@ -281,16 +282,17 @@ export default function LandingPage() {
             </div>
             <Link
               href="/login"
-              className="whitespace-nowrap font-medium text-slate-600 transition-colors duration-150 hover:text-slate-900"
+              className="-my-2 hidden whitespace-nowrap py-2 font-medium sm:inline-block text-slate-600 transition-colors duration-150 hover:text-slate-900"
             >
               Sign in
             </Link>
             <Link
               href="/signup"
-              className="rounded-md bg-brand-600 px-4 py-2 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
+              className="whitespace-nowrap rounded-md bg-brand-600 px-4 py-2 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
             >
               <span className="sm:hidden">Free pilot</span><span className="hidden sm:inline">Start your free pilot</span>
             </Link>
+            <MobileMenu links={[...NAV, { href: "/login", label: "Sign in" }]} />
           </nav>
         </div>
       </header>
@@ -437,7 +439,7 @@ export default function LandingPage() {
                     Not sure?{" "}
                     <a
                       href="/contact"
-                      className="font-semibold text-brand-700 underline-offset-4 transition-colors duration-150 hover:text-brand-900 hover:underline"
+                      className="py-2 font-semibold text-brand-700 underline-offset-4 transition-colors duration-150 hover:text-brand-900 hover:underline"
                     >
                       Tell us how your calls come in
                     </a>{" "}
@@ -522,10 +524,10 @@ export default function LandingPage() {
                         New customer, wants an AC install before summer
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           New customer
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
@@ -538,7 +540,7 @@ export default function LandingPage() {
                         <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           Dave Kowalski
                         </span>
-                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
+                        <span className="text-[12px] text-slate-400 lg:text-[13px]">
                           2m ago
                         </span>
                       </div>
@@ -546,13 +548,13 @@ export default function LandingPage() {
                         Furnace out, no heat, home all afternoon
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
-                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-red-800">
+                        <span className="rounded-full bg-red-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-red-800">
                           Urgent
                         </span>
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-amber-800">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-amber-800">
                           Needs attention
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
@@ -562,7 +564,7 @@ export default function LandingPage() {
                         <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           James Okonkwo
                         </span>
-                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
+                        <span className="text-[12px] text-slate-400 lg:text-[13px]">
                           1h ago
                         </span>
                       </div>
@@ -570,10 +572,10 @@ export default function LandingPage() {
                         Wants to move Thursday&apos;s maintenance visit to next week
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           Reschedule
                         </span>
-                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-slate-600">
+                        <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-slate-600">
                           Handled
                         </span>
                       </div>
@@ -583,7 +585,7 @@ export default function LandingPage() {
                         <span className="text-sm font-semibold text-brand-900 lg:text-[18px]">
                           Maria Lopez
                         </span>
-                        <span className="text-[11px] text-slate-400 lg:text-[13px]">
+                        <span className="text-[12px] text-slate-400 lg:text-[13px]">
                           3h ago
                         </span>
                       </div>
@@ -591,10 +593,10 @@ export default function LandingPage() {
                         Asking about a leaky kitchen tap, any day next week works
                       </p>
                       <div className="mt-2.5 flex flex-wrap gap-1.5 lg:mt-3.5 lg:gap-2">
-                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
+                        <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-brand-700">
                           New customer
                         </span>
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
+                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[12px] font-semibold lg:px-3 lg:py-1 lg:text-[13px] text-emerald-800">
                           Ready to book
                         </span>
                       </div>
@@ -665,7 +667,7 @@ export default function LandingPage() {
                 </Link>
                 <a
                   href="/contact"
-                  className="text-[15px] font-medium text-slate-300 lg:text-[17px] underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
+                  className="inline-block py-2 text-[15px] font-medium text-slate-300 lg:text-[17px] underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
                 >
                   Questions first? Ask us
                 </a>
@@ -677,7 +679,7 @@ export default function LandingPage() {
                   How the 14-day pilot runs
                 </h3>
               </Reveal>
-              <ol className="mt-5 grid gap-3 sm:grid-cols-2">
+              <ol className="mt-5 grid gap-3 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
                 {PILOT_STEPS.map((step, i) => (
                   <Reveal
                     key={step.title}
@@ -777,7 +779,7 @@ export default function LandingPage() {
                 <Reveal className="mt-6">
                   <a
                     href="/contact"
-                    className="inline-block rounded-md border border-slate-300 px-5 py-2.5 text-[15px] font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
+                    className="inline-block whitespace-nowrap rounded-md border border-slate-300 px-5 py-2.5 text-[15px] font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
                   >
                     Ask a question
                   </a>
@@ -843,13 +845,13 @@ export default function LandingPage() {
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/signup"
-                    className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
+                    className="whitespace-nowrap rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
                   >
                     Start a pilot
                   </Link>
                   <a
                     href="/contact"
-                    className="rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400"
+                    className="whitespace-nowrap rounded-md border border-slate-300 bg-white px-6 py-3 font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400"
                   >
                     Ask a question
                   </a>

@@ -192,6 +192,12 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
   (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
   AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
+- **Mobile pass (2026-12-06):** the signed-in app now has a phone shell (top bar + drawer nav
+  below `md`, sidebar from `md`), the conversation page folds the lead panel into a "Lead details"
+  row below `lg`, Missed calls and the Admin clinic list render as cards below `sm`, the public
+  headers have a `<details>` menu below `lg` (`src/components/site/MobileMenu.tsx`), there is a
+  branded `src/app/not-found.tsx`, and landing scroll scenes start at 1024px (was 768). Form fields
+  are 16px on phones so iOS doesn't zoom. Audit: `/mnt/project-files/website-review/mobile-audit/`.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and

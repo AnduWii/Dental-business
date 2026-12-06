@@ -30,13 +30,13 @@ export default async function InboxPage() {
     <div className="flex h-full flex-col">
       <RealtimeRefresher table="conversations" clinicId={clinic!.id} />
 
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <h1 className="text-xl font-semibold text-brand-900">Inbox</h1>
-        <p className="mt-1 text-sm text-slate-500">Every patient conversation, newest first.</p>
+        <p className="mt-1 text-sm text-slate-500">Every caller conversation, newest first.</p>
       </header>
 
-      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">
-        <div className="mb-6 flex flex-col divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:flex-row sm:divide-x sm:divide-y-0">
+      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-4 py-5 sm:px-8 sm:py-6">
+        <div className="mb-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-slate-200 bg-slate-200 sm:flex sm:gap-0 sm:divide-x sm:divide-slate-200">
           <StatCard label="Need attention" value={needsAttention} tone="alert" />
           <StatCard label="Active" value={active} tone="active" />
           <StatCard label="Leads captured" value={leadsCaptured} />

@@ -156,7 +156,7 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
     "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 disabled:opacity-50";
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-6 py-2 text-xs text-slate-600">
+    <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-4 py-2 text-xs sm:px-6 text-slate-600">
       <span className="mr-1 font-medium text-slate-700">Alerts</span>
       <button type="button" onClick={toggleSound} className={btn} aria-pressed={sound}>
         {sound ? "Sound on" : "Turn on sound"}
