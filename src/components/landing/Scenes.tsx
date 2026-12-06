@@ -29,7 +29,7 @@ function fadeJump(top: number) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return jump();
   const veil = document.createElement("div");
   veil.setAttribute("aria-hidden", "true");
-  veil.style.cssText = `position:fixed;inset:0;z-index:19;pointer-events:none;opacity:0;background:var(--page-bg,#f7f6f3);transition:opacity ${FADE_OUT_MS}ms ease-out`;
+  veil.style.cssText = `position:fixed;inset:0;z-index:19;pointer-events:none;opacity:0;background:var(--page-bg,#f3f5f6);transition:opacity ${FADE_OUT_MS}ms ease-out`;
   document.body.appendChild(veil);
   requestAnimationFrame(() => {
     veil.style.opacity = "1";
@@ -96,9 +96,7 @@ export function Scene({
 
 type Item = {
   el: HTMLElement;
-  variant: string;
   top: number;
-  k: number;
 };
 
 type Seg = {
@@ -119,37 +117,10 @@ type Seg = {
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-function itemStyle(variant: string, q: number): string {
-  const r = 1 - ease(q);
-  switch (variant) {
-    case "swing-right":
-      return `perspective(1200px) translateX(${r * 90}px) rotateY(${r * -32}deg)`;
-    case "swing-left":
-      return `perspective(1200px) translateX(${r * -90}px) rotateY(${r * 32}deg)`;
-    case "tilt-up":
-      return `perspective(1000px) translateY(${r * 70}px) rotateX(${r * 28}deg)`;
-    case "zoom-far":
-      return `perspective(1200px) translateZ(${r * -420}px) translateY(${r * 30}px)`;
-    case "drop":
-      return `perspective(1200px) translateY(${r * -80}px) translateZ(${r * 160}px) rotateX(${r * -18}deg)`;
-    case "card":
-      return `perspective(1400px) translateX(${r * 140}px) rotateY(${r * -38}deg)`;
-    default:
-      return `translateY(${r * 24}px)`;
-  }
-}
-
-const ORIGIN: Record<string, string> = {
-  "swing-right": "right center",
-  "swing-left": "left center",
-  "tilt-up": "center bottom",
-  card: "left center",
-};
-
 // Hairline on the leading edge while a scene comes in, so a white scene
 // moving over a white scene still reads as a panel. Kept to a 1px slate line
 // (docs/15: no blur or glow).
-const EDGE = "rgb(203 213 225)";
+const EDGE = "rgb(195 204 211)";
 
 type Look = { transform: string; opacity: number; edge?: string; flip?: boolean };
 
@@ -264,20 +235,11 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
         const end = settle + dwell + read;
         y = end;
         const items: Item[] = Array.from(
-          el.querySelectorAll<HTMLElement>(
-            "[data-reveal], [data-explore-card]",
-          ),
-        ).map((item, k) => ({
+          el.querySelectorAll<HTMLElement>("[data-reveal]"),
+        ).map((item) => ({
           el: item,
-          variant: item.hasAttribute("data-explore-card")
-            ? "card"
-            : item.dataset.variant || "up",
           top: offsetWithin(item, inner),
-          k,
         }));
-        items.forEach(({ el: item, variant }) => {
-          item.style.transformOrigin = ORIGIN[variant] || "";
-        });
         return {
           el,
           inner,
@@ -297,16 +259,13 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       render();
     };
 
+    // Blocks no longer fade or move in (2026-12-04). The timeline only
+    // marks a block as in view once its scene has settled and the block is
+    // on screen, so its own demo motion (data-notify, data-bubble) plays.
     const setItems = (seg: Seg, p: number, offset: number) => {
       seg.items.forEach((it) => {
-        const stagger = clamp((p - 0.12 - it.k * 0.06) / 0.5);
-        const onScreen = clamp(
-          (view - 10 - (it.top - offset)) / (view * 0.18),
-        );
-        const q = Math.min(stagger, onScreen);
-        it.el.style.opacity = String(q);
-        it.el.style.transform = q >= 1 ? "none" : itemStyle(it.variant, q);
-        it.el.classList.toggle("is-visible", q > 0.6);
+        const onScreen = it.top - offset < view * 0.8;
+        it.el.classList.toggle("is-visible", p >= 0.85 && onScreen);
       });
     };
 

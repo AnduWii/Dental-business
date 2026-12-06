@@ -17,81 +17,57 @@ body {
 }
 
 ::selection {
-  background-color: #dbe5f1; /* brand-100 */
+  background-color: #dcebf1; /* brand-100 */
 }
 
 /* Thin scrollbars for the conversation panes */
 .scroll-area {
   scrollbar-width: thin;
-  scrollbar-color: #d1ccc3 transparent;
+  scrollbar-color: #c3ccd3 transparent;
 }
 
-/* Scroll reveals (marketing pages only, see docs/15-design-system.md).
-   Hidden state applies only when JS is present (html.js, set in layout),
-   so content is never lost without JavaScript. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.55s ease-out,
-    transform 0.55s ease-out;
-}
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal],
-  .js [data-reveal][data-variant] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-/* 3D scroll entrances (Reveal variant). One-time, eased, and fully off
-   under prefers-reduced-motion. */
-.js [data-reveal][data-variant] {
-  transition:
-    opacity 0.8s ease-out,
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: transform, opacity;
-  backface-visibility: hidden;
-}
-.js [data-reveal][data-variant="swing-right"] {
-  transform: perspective(1200px) translateX(90px) rotateY(-32deg);
-  transform-origin: right center;
-}
-.js [data-reveal][data-variant="swing-left"] {
-  transform: perspective(1200px) translateX(-90px) rotateY(32deg);
-  transform-origin: left center;
-}
-.js [data-reveal][data-variant="tilt-up"] {
-  transform: perspective(1000px) translateY(70px) rotateX(28deg);
-  transform-origin: center bottom;
-}
-.js [data-reveal][data-variant="zoom-far"] {
-  transform: perspective(1200px) translateZ(-420px) translateY(30px);
-}
-.js [data-reveal][data-variant="drop"] {
-  transform: perspective(1200px) translateY(-80px) translateZ(160px)
-    rotateX(-18deg);
-  transform-origin: center top;
-}
-.js [data-reveal][data-variant].is-visible {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  html.js [data-reveal][data-variant] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* Landing page motion (docs/15): fades, short rises, line draws. No bounce,
-   no scale-ups, no parallax. Every hidden state is keyed on html.js and is
+/* Marketing motion (2026-12-04, docs/15): blocks do not fade, slide or
+   swing in. Motion is kept only where it shows the product working: the hero
+   conversation, the inbox arrival, missed calls landing like notifications,
+   and texts appearing in order. [data-reveal] only marks "now in view"
+   (src/components/Reveal.tsx). Every hidden state is keyed on html.js and
    switched off under prefers-reduced-motion. */
+
+/* Missed calls stack up the way phone notifications do: each one drops in
+   from just above, a beat after the last (Outnumbered). */
+.js [data-reveal] [data-notify] {
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i, 0) * 420ms + 200ms);
+}
+.js [data-reveal].is-visible [data-notify] {
+  opacity: 1;
+  transform: none;
+}
+/* Texts in the product pictures appear one after another, like a thread
+   filling in (CallerVisual). */
+.js [data-reveal] [data-bubble] {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  transition-delay: calc(var(--i, 0) * 650ms + 250ms);
+}
+.js [data-reveal].is-visible [data-bubble] {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] [data-notify],
+  .js [data-reveal] [data-bubble] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Product demo motion: the hero conversation and the inbox arrival. No
+   bounce, no scale-ups, no parallax. */
 
 /* Hero demo bubbles (ChatPlayback). */
 .js [data-chat] {
@@ -133,7 +109,7 @@ body {
   animation: field-in 0.45s ease-out both;
 }
 
-/* Hairlines and the hero underline draw themselves in once revealed. */
+/* Row hairlines. */
 .draw-row {
   position: relative;
 }
@@ -142,25 +118,8 @@ body {
   position: absolute;
   inset: auto 0 0 0;
   height: 1px;
-  background: #e4e1da; /* slate-200 */
+  background: #dce2e6; /* slate-200 */
 }
-.js .draw-row[data-reveal]::after {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s;
-}
-.js .draw-row[data-reveal].is-visible::after {
-  transform: none;
-}
-.js [data-reveal] .draw-stroke {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 0.9s ease-out 0.6s;
-}
-.js [data-reveal].is-visible .draw-stroke {
-  stroke-dashoffset: 0;
-}
-
 /* Inbox peek: a new lead slides open at the top (InboxArrival). */
 .js [data-arrival] {
   display: grid;
@@ -217,14 +176,6 @@ body {
   .js [data-arrival] {
     grid-template-rows: 1fr;
   }
-  .js .draw-row[data-reveal]::after {
-    transform: none;
-    transition: none;
-  }
-  .js [data-reveal] .draw-stroke {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
   .typing-dot,
   .field-in {
     animation: none;
@@ -237,21 +188,7 @@ body {
   }
 }
 
-/* "Get to know" cards (ExploreCarousel): staggered entrance as the row is
-   revealed, and a short fade for the detail panel. */
-.js [data-reveal] [data-explore-card] {
-  opacity: 0;
-  transform: perspective(1400px) translateX(140px) rotateY(-38deg);
-  transform-origin: left center;
-  transition:
-    opacity 0.7s ease-out,
-    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.15s;
-}
-.js [data-reveal].is-visible [data-explore-card] {
-  opacity: 1;
-  transform: none;
-}
+/* "Get to know" cards (ExploreCarousel): a short fade for the detail panel. */
 /* Let the card row run to the right edge of the window, Apple style, while
    the first card stays aligned with the page content. */
 .explore-bleed {
@@ -290,11 +227,6 @@ body {
   animation: backdrop-in 0.28s ease-out;
 }
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] [data-explore-card] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
   .explore-dialog[open],
   .explore-dialog[open]::backdrop {
     animation: none;
@@ -324,7 +256,7 @@ html.scenes [data-stage][data-moving]::before {
   right: 0;
   top: var(--hdr);
   bottom: 0;
-  background: #1a2b42;
+  background: #0f2238;
   z-index: 0;
 }
 html.scenes [data-scene] {
@@ -349,12 +281,10 @@ html.scenes [data-scene-inner] {
   min-height: calc(100vh - var(--hdr));
   will-change: transform;
 }
-/* The timeline sets these elements' opacity and transform on every scroll
-   frame, so their own timed transitions must stay out of the way. */
-html.scenes [data-scene] [data-reveal],
-html.scenes [data-scene] [data-explore-card] {
+/* The timeline only marks [data-reveal] blocks as in view; their own
+   thematic children (data-notify, data-bubble) carry the motion. */
+html.scenes [data-scene] [data-reveal] {
   transition: none !important;
-  will-change: transform, opacity;
 }
 
 /* Scene frames (2026-12-03): each full-screen scene sits inside a thin
@@ -366,7 +296,7 @@ html.scenes [data-scene-inner]::before {
   content: "";
   position: absolute;
   inset: 16px 18px 18px;
-  border: 1.5px solid rgb(44 82 130 / 0.45);
+  border: 1.5px solid rgb(31 106 134 / 0.45);
   border-radius: 20px;
   box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
   pointer-events: none;
@@ -385,7 +315,7 @@ html.scenes [data-scene][data-label] > [data-scene-inner]::after {
   line-height: 17px;
   letter-spacing: 0.01em;
   color: #fff;
-  background: #2c5282;
+  background: #1f6a86;
   pointer-events: none;
   z-index: 6;
 }
@@ -393,7 +323,7 @@ html.scenes [data-scene].bg-brand-900 > [data-scene-inner]::before {
   border-color: rgb(255 255 255 / 0.35);
 }
 html.scenes [data-scene].bg-brand-900[data-label] > [data-scene-inner]::after {
-  color: #1a2b48;
+  color: #0f2238;
   background: #fff;
 }
 /* Full-width section rules would cut across the frame. */

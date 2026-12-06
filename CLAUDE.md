@@ -14,8 +14,9 @@ new session: read this, then `README.md` and `docs/`.
 > em dashes.
 >
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
-> Warm off-white base, deep navy text, one muted blue accent, clay for status only (2026-12-02), Young Serif headings + Public Sans body + Fragment
-> Mono micro-labels, `rounded-md`
+> Cool chalk base, ink text, logo-teal accent, dispatch amber for status only (2026-12-04), Young
+> Serif headings + Public Sans body, the word "Catchline" is the only accented word, no labels
+> above headings, `rounded-md`
 > for primary buttons, `shadow-sm` max (no blur or glow), zero emojis in the UI, 150ms hover fades,
 > scroll reveals only per the rules in docs/15, no trailing periods on display headings, no
 > AI-slop phrasing, and **never sets of three**
@@ -105,8 +106,8 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   grid), a 6-question FAQ (native accordions), and a mono sign-off strip. Owner removed as
   AI-tells: the recovery-ticker strip, the 4-item included grid, the "See it in action" button,
   the captured-lead ledger row on the demo card, the "Where patients go missing" ink band (giant
-  numerals + note card), heading trailing periods, and colored accent words in headings (one
-  survives: "miss" in the hero). **Demo honesty rule: the AI never offers or books times on the
+  numerals + note card), heading trailing periods, and colored accent words in headings (the
+  hero's "miss" went too on 2026-12-04; only "Catchline" is accented now). **Demo honesty rule: the AI never offers or books times on the
   page, a named staff member does** (matches the Terms).
 - **Brand mark: tooth + house logo (2026-12-03, owner-picked).** A tooth outline with a house
   inside, signal arcs and a teal brush stroke, so it covers dental clinics and home services. Files:
@@ -167,6 +168,12 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
   are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
   and PHIPA. Fix those before a non-dental business goes live.
+- **Frontend-design pass (2026-12-04, owner-approved):** palette from the logo (chalk `#f3f5f6`,
+  ink `#0f2238`, teal `#1f6a86`, amber `#b86e00` for status), the hero "miss" accent removed and
+  only "Catchline" accented (`src/components/landing/Brand.tsx`), eyebrow labels removed, the
+  product and "why choose" rows turned into tick lists, and the per-block fade/slide/3D entrances
+  replaced by product-only motion (chat playback, inbox arrival, missed calls landing like
+  notifications, texts appearing in order). Scroll scenes and carousel kept. Details in docs/15.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on

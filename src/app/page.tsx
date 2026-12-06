@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
 import { Reveal } from "@/components/Reveal";
+import { Brand, accentBrand } from "@/components/landing/Brand";
 import { Scene, SceneStage } from "@/components/landing/Scenes";
 import { Photo } from "@/components/landing/Photo";
 import { DeskPagePhone } from "@/components/landing/PhoneScenes";
@@ -300,43 +301,19 @@ export default function LandingPage() {
           <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
             <div>
               <Reveal>
-                <p className="text-[12px] font-medium text-slate-500">
-                  Text message assistant for businesses that book by phone
-                </p>
-              </Reveal>
-              <Reveal variant="drop" className="mt-6" delay={80}>
                 <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
-                  Book the jobs behind the calls you{" "}
-                  <em className="relative inline-block not-italic text-brand-600">
-                    miss
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 100 14"
-                      preserveAspectRatio="none"
-                      className="absolute -bottom-1.5 left-0 h-3 w-full overflow-visible text-brand-300"
-                    >
-                      <path
-                        d="M3 3 Q 50 15 97 3"
-                        pathLength={1}
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        className="draw-stroke"
-                      />
-                    </svg>
-                  </em>
+                  Book the jobs behind the calls you miss
                 </h1>
               </Reveal>
-              <Reveal variant="tilt-up" className="mt-6" delay={160}>
+              <Reveal className="mt-6">
                 <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
-                  When nobody can pick up, {BRAND.name} texts the caller back
+                  When nobody can pick up, <Brand /> texts the caller back
                   within seconds, finds out what they need, and pages your
                   team, so they book with you instead of the next name on
                   Google.
                 </p>
               </Reveal>
-              <Reveal className="mt-8" delay={240}>
+              <Reveal className="mt-8">
                 <div className="flex flex-wrap gap-3">
                   <Link
                     href="/signup"
@@ -356,7 +333,7 @@ export default function LandingPage() {
 
             {/* Live recovery card: the conversation plays itself out on arrival.
             The AI flags and pages; a person offers the time (it never books). */}
-            <Reveal variant="swing-right" className="relative" delay={160}>
+            <Reveal className="relative">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
@@ -381,29 +358,29 @@ export default function LandingPage() {
         <Scene label="Why we exist" effect="zoom-in" className="bg-slate-50">
           <section className="py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr] [&>*]:min-w-0">
-              <Reveal variant="swing-left">
+              <Reveal>
                 <Photo
                   image={LANDING_IMAGES.catchLine}
                   aspect="aspect-[3/2]"
                 />
               </Reveal>
               <div>
-                <Reveal variant="zoom-far" delay={120}>
+                <Reveal>
                   <h2 className="max-w-[16em] font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px] lg:text-[52px]">
                     &ldquo;A catch line for the customers who slip through the
                     cracks&rdquo;
                   </h2>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-6" delay={200}>
+                <Reveal className="mt-6">
                   <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600 lg:text-[19px]">
                     Every business that books by phone loses callers it never
                     hears about. They ring while you are on a roof or with a
                     client, reach voicemail, and book someone else.
                   </p>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-4" delay={260}>
+                <Reveal className="mt-4">
                   <p className="max-w-[30em] text-[17px] leading-relaxed text-slate-600 lg:text-[19px]">
-                    {BRAND.name} texts them back within seconds and tells your
+                    <Brand /> texts them back within seconds and tells your
                     team who they are and what they need, while they are still
                     deciding who to call.
                   </p>
@@ -419,36 +396,29 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
               <div>
                 <Reveal>
-                  <p className="text-[12px] font-medium text-slate-500">
-                    Who it&apos;s for
-                  </p>
-                </Reveal>
-                <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[42px]">
                     Any business where the person who should answer is busy
                     doing the work
                   </h2>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-5" delay={160}>
+                <Reveal className="mt-5">
                   <p className="text-[16px] leading-relaxed text-slate-600">
                     We started with dental clinics in Ontario. The same problem
                     shows up anywhere work is booked by phone, so we now set up
                     other businesses too, one at a time.
                   </p>
                 </Reveal>
-                <Reveal variant="zoom-far" className="mt-10" delay={220}>
+                <Reveal className="mt-10">
                   <Photo image={LANDING_IMAGES.tradesVan} aspect="aspect-[3/2]" />
                 </Reveal>
-                <Reveal variant="zoom-far" className="mt-4 hidden md:block" delay={280}>
+                <Reveal className="mt-4 hidden md:block">
                   <Photo image={LANDING_IMAGES.vetDesk} aspect="aspect-[3/2]" />
                 </Reveal>
               </div>
               <div className="border-t border-slate-200">
                 {INDUSTRIES.map((row, i) => (
                   <Reveal
-                    variant="tilt-up"
                     key={row.label}
-                    delay={Math.min(i * 80, 240)}
                     className="draw-row grid gap-2 border-b border-slate-200 py-7 sm:grid-cols-[9.5rem_1fr] sm:gap-6"
                   >
                     <p className="text-[17px] font-semibold text-brand-900">{row.label}</p>
@@ -462,7 +432,7 @@ export default function LandingPage() {
                     </div>
                   </Reveal>
                 ))}
-                <Reveal variant="tilt-up" className="mt-8" delay={200}>
+                <Reveal className="mt-8">
                   <p className="text-[15px] leading-relaxed text-slate-500">
                     Not sure?{" "}
                     <a
@@ -488,27 +458,22 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.8fr_1.2fr] [&>*]:min-w-0">
               <div>
                 <Reveal>
-                  <p className="text-[12px] font-medium text-slate-500">
-                    How it works
-                  </p>
-                </Reveal>
-                <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
                     What happens when a call rings out
                   </h2>
                 </Reveal>
-                <Reveal variant="swing-left" className="mt-5" delay={160}>
+                <Reveal className="mt-5">
                   <p className="text-[16px] leading-relaxed text-slate-600">
-                    {BRAND.name} only sees the calls your team could not pick up. Here is one of them, start to finish.
+                    <Brand /> only sees the calls your team could not pick up. Here is one of them, start to finish.
                   </p>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-10" delay={220}>
+                <Reveal className="mt-10">
                   <DeskPagePhone />
                 </Reveal>
               </div>
               <div className="space-y-5">
                 {CALL_STORY.map((para, i) => (
-                  <Reveal variant="tilt-up" key={i} delay={Math.min(i * 80, 240)}>
+                  <Reveal key={i}>
                     <p className="text-[18px] leading-relaxed text-slate-700">{para}</p>
                   </Reveal>
                 ))}
@@ -522,26 +487,26 @@ export default function LandingPage() {
           <section className="border-y border-slate-200 bg-white py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
-                <Reveal variant="zoom-far">
+                <Reveal>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[54px]">
                     The part your team sees
                   </h2>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-5" delay={120}>
+                <Reveal className="mt-5">
                   <p className="text-lg leading-relaxed text-slate-600 lg:text-[20px]">
                     Every caught call lands in one inbox with the caller&apos;s name,
                   reason and urgency already filled in. Open it at the office
                   or on your phone in the truck.
                   </p>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-4" delay={200}>
+                <Reveal className="mt-4">
                   <p className="text-[15px] leading-relaxed text-slate-500 lg:text-[17px]">
                     Urgent calls page your team by text the moment they are
                     flagged.
                   </p>
                 </Reveal>
               </div>
-              <Reveal variant="swing-right" delay={180}>
+              <Reveal>
                 <InboxArrival
                   arrival={
                     <div className="bg-brand-50/40 px-5 py-4 lg:px-7 lg:py-6">
@@ -657,11 +622,11 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20 [&>*]:min-w-0">
             <div>
               <Reveal>
-                <p className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
+                <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-white sm:text-[34px] lg:text-[40px]">
                   See it on your own line first
-                </p>
+                </h2>
               </Reveal>
-              <Reveal variant="zoom-far" className="mt-6" delay={100}>
+              <Reveal className="mt-6">
                 <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
                   <span className="font-display text-[80px] leading-none text-white sm:text-[104px] lg:text-[140px]">
                     $150
@@ -671,7 +636,7 @@ export default function LandingPage() {
                   </span>
                 </div>
               </Reveal>
-              <Reveal variant="tilt-up" className="mt-6" delay={180}>
+              <Reveal className="mt-6">
                 <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">
                   The first 14 days on your real phone number are free. If it
                 brings you bookings, you continue.{" "}
@@ -682,17 +647,15 @@ export default function LandingPage() {
                   No contract, cancel anytime.
                 </p>
               </Reveal>
-              <Reveal variant="tilt-up" className="mt-4" delay={240}>
+              <Reveal className="mt-4">
                 <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">
-                  The price includes your Catchline number (you keep your
+                  The price includes your <Brand onDark /> number (you keep your
                 current one), the text-back and intake, alerts to your team,
                 the inbox and call log, and setup with you on your own line.
                 </p>
               </Reveal>
               <Reveal
-                variant="tilt-up"
                 className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3"
-                delay={200}
               >
                 <Link
                   href="/signup"
@@ -709,17 +672,15 @@ export default function LandingPage() {
               </Reveal>
             </div>
             <div>
-              <Reveal variant="swing-right" delay={160}>
-                <p className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
+              <Reveal>
+                <h3 className="font-display text-[24px] leading-snug text-white lg:text-[28px]">
                   How the 14-day pilot runs
-                </p>
+                </h3>
               </Reveal>
               <ol className="mt-5 grid gap-3 sm:grid-cols-2">
                 {PILOT_STEPS.map((step, i) => (
                   <Reveal
                     key={step.title}
-                    variant="tilt-up"
-                    delay={Math.min(200 + i * 80, 440)}
                     className="rounded-lg bg-white/[0.06] p-5 lg:p-6"
                   >
                     <li className="list-none">
@@ -727,7 +688,7 @@ export default function LandingPage() {
                         {i + 1}
                       </span>
                       <p className="mt-4 text-[17px] font-semibold text-white lg:text-[19px]">{step.title}</p>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300 lg:text-[16px]">{step.body}</p>
+                      <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300 lg:text-[16px]">{accentBrand(step.body, true)}</p>
                     </li>
                   </Reveal>
                 ))}
@@ -743,23 +704,20 @@ export default function LandingPage() {
             <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px] [&>*]:min-w-0">
               <div>
                 <Reveal>
-                  <p className="text-[12px] font-medium text-slate-500">About us</p>
-                </Reveal>
-                <Reveal variant="drop" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px] lg:text-[52px]">
-                    The people behind {BRAND.name}
+                    The people behind <Brand />
                   </h2>
                 </Reveal>
-                <Reveal variant="swing-left" className="mt-5" delay={160}>
+                <Reveal className="mt-5">
                   <p className="text-[16px] leading-relaxed text-slate-600">
-                    {BRAND.name} started with a simple test: call a business at
+                    <Brand /> started with a simple test: call a business at
                     lunch and see if anyone picks up. If nobody does, that
                     caller may already be dialing the next one on the list. We
-                    built {BRAND.name} so that call still gets an answer, by
+                    built <Brand /> so that call still gets an answer, by
                     text, while your team stays in charge of booking.
                   </p>
                 </Reveal>
-                <Reveal variant="swing-left" className="mt-4" delay={220}>
+                <Reveal className="mt-4">
                   <p className="text-[16px] leading-relaxed text-slate-600">
                     We are a four-person team in Ontario. We set up every
                     business ourselves, and you deal with us directly, not a
@@ -770,9 +728,7 @@ export default function LandingPage() {
               <div className="border-t border-slate-200">
                 {TEAM.map((person, i) => (
                   <Reveal
-                    variant="swing-right"
                     key={person.name}
-                    delay={Math.min(i * 80, 240)}
                     className="draw-row flex gap-5 py-6 lg:py-7"
                   >
                     <span
@@ -785,7 +741,7 @@ export default function LandingPage() {
                         .join("")}
                     </span>
                     <div>
-                      <p className="text-[12px] font-medium text-brand-600">
+                      <p className="text-[13px] font-medium text-slate-500">
                         {person.role}
                       </p>
                       <h3 className="mt-1 text-[17px] font-semibold text-brand-900">
@@ -807,18 +763,18 @@ export default function LandingPage() {
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
-                <Reveal variant="drop">
+                <Reveal>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[40px]">
                     Questions
                   </h2>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-5" delay={100}>
+                <Reveal className="mt-5">
                   <p className="max-w-[24em] text-[16px] leading-relaxed text-slate-600">
                     If your question is not here, ask us and a person will
                 answer.
                   </p>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-6" delay={160}>
+                <Reveal className="mt-6">
                   <a
                     href="/contact"
                     className="inline-block rounded-md border border-slate-300 px-5 py-2.5 text-[15px] font-semibold text-brand-900 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-50"
@@ -826,11 +782,11 @@ export default function LandingPage() {
                     Ask a question
                   </a>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-10" delay={220}>
+                <Reveal className="mt-10">
                   <div className="max-w-[24em] border-t border-slate-200 pt-6">
-                    <p className="text-[12px] font-medium text-brand-600">
+                    <h3 className="text-[16px] font-semibold text-brand-900">
                       Phone carrier or setup questions
-                    </p>
+                    </h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-slate-600">
                       We turn on forwarding with you and make a test call on your
                 real line before anything goes live.
@@ -838,7 +794,7 @@ export default function LandingPage() {
                   </div>
                 </Reveal>
               </div>
-              <Reveal variant="tilt-up" delay={120}>
+              <Reveal>
                 {FAQ.map((item) => (
                     <details key={item.q} className="group border-b border-slate-200">
                       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left [&::-webkit-details-marker]:hidden">
@@ -848,7 +804,7 @@ export default function LandingPage() {
                         <Plus className="h-4 w-4 shrink-0 text-slate-400 transition-transform duration-150 group-open:rotate-45" />
                       </summary>
                       <p className="pb-6 pr-8 text-[15px] leading-relaxed text-slate-600">
-                        {item.a}
+                        {accentBrand(item.a)}
                       </p>
                     </details>
                 ))}
@@ -861,7 +817,7 @@ export default function LandingPage() {
         <Scene label="Get in touch" effect="slide-left" className="bg-slate-50" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
-              <Reveal variant="zoom-far">
+              <Reveal>
                 <Photo
                   image={LANDING_IMAGES.calmReception}
                   aspect="aspect-[21/8]"
@@ -870,12 +826,12 @@ export default function LandingPage() {
             </div>
             <div className="mx-auto flex max-w-[1080px] xl:max-w-[1240px] flex-col items-start justify-between gap-8 px-8 md:flex-row md:items-center">
               <div className="max-w-[34em]">
-                <Reveal variant="zoom-far">
+                <Reveal>
                   <h2 className="font-display text-[28px] leading-[1.15] tracking-[-0.01em] text-brand-900 sm:text-[34px]">
                     Talk to the people who set it up
                   </h2>
                 </Reveal>
-                <Reveal variant="tilt-up" className="mt-4" delay={100}>
+                <Reveal className="mt-4">
                   <p className="text-[16px] leading-relaxed text-slate-600">
                     We set up your number, test it on your real line with you,
                   and stay on call through the pilot. Ask us anything, about
@@ -883,7 +839,7 @@ export default function LandingPage() {
                   </p>
                 </Reveal>
               </div>
-              <Reveal variant="swing-right" delay={160}>
+              <Reveal>
                 <div className="flex flex-wrap items-center gap-3">
                   <Link
                     href="/signup"

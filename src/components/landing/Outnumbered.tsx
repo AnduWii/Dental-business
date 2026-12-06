@@ -1,6 +1,5 @@
 import { Reveal } from "@/components/Reveal";
 import { Scene } from "@/components/landing/Scenes";
-import { BRAND } from "@/lib/constants";
 import { Photo } from "@/components/landing/Photo";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 
@@ -31,30 +30,34 @@ export function OutnumberedScene() {
     <Scene label="The missed calls" effect="drop" className="bg-slate-50">
       <section className="py-24">
         <div className="mx-auto max-w-[1080px] px-8 text-center xl:max-w-[1240px]">
-          <Reveal variant="drop">
+          <Reveal>
             <h2 className="mx-auto max-w-[18em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[52px]">
               The phone rings while you&apos;re doing the work
             </h2>
           </Reveal>
-          <Reveal variant="tilt-up" className="mt-6" delay={120}>
+          <Reveal className="mt-6">
             <p className="mx-auto max-w-[34em] text-[17px] leading-relaxed text-slate-600">
               When nobody picks up, each caller decides whether to wait or call someone else.
             </p>
           </Reveal>
           {/* The empty front desk, moved here from the removed "Try this tomorrow" section. */}
-          <Reveal variant="tilt-up" className="mx-auto mt-10 max-w-[34rem] lg:max-w-[44rem]" delay={150}>
+          <Reveal className="mx-auto mt-10 max-w-[34rem] lg:max-w-[44rem]">
             <Photo image={LANDING_IMAGES.emptyDesk} aspect="aspect-[16/9]" />
           </Reveal>
-          <Reveal className="mt-8" delay={180}>
+          <Reveal className="mt-8">
             <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1 text-[13px] font-medium text-brand-900">
               <span className="h-2 w-2 rounded-full bg-signal-500" aria-hidden="true" />
               {WAITING.length} calls this morning
             </span>
           </Reveal>
-          <div className="mx-auto mt-6 max-w-[34rem] space-y-2.5 lg:max-w-[44rem] text-left">
+          {/* The calls land one by one, like phone notifications. */}
+          <Reveal className="mx-auto mt-6 max-w-[34rem] space-y-2.5 lg:max-w-[44rem] text-left">
             {WAITING.map((row, i) => (
-              <Reveal key={row.when} variant="tilt-up" delay={Math.min(200 + i * 70, 480)}>
-                <div className="flex items-center gap-4 rounded-lg border border-slate-200 bg-white px-4 py-3 lg:px-5">
+                <div
+                  key={row.when}
+                  data-notify
+                  style={{ "--i": i } as React.CSSProperties}
+                  className="flex items-center gap-4 rounded-lg border border-slate-200 bg-white px-4 py-3 lg:px-5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand-50 text-brand-600">
                     <PhoneIcon />
                   </span>
@@ -72,10 +75,9 @@ export function OutnumberedScene() {
                     {row.done ? "Texted back" : "Replying"}
                   </span>
                 </div>
-              </Reveal>
             ))}
-          </div>
-          <Reveal variant="tilt-up" className="mt-8" delay={300}>
+          </Reveal>
+          <Reveal className="mt-8">
             <p className="mx-auto max-w-[32em] text-[15px] leading-relaxed text-slate-500">
               Each of these got a text within seconds, and your team got the name and reason without stopping work. Example data.
             </p>
@@ -114,7 +116,7 @@ const LIVE_PANELS: Array<{ title: string; points: string[]; tint: string; visual
   },
 ];
 
-function Tick() {
+export function Tick() {
   return (
     <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 shrink-0 text-brand-600" aria-hidden="true">
       <path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -128,13 +130,13 @@ function CallerVisual() {
     <div className="mx-auto w-full max-w-[300px] rounded-[22px] border border-slate-200 bg-white p-4 shadow-sm">
       <p className="text-center text-[12px] text-slate-500">Northfield Heating</p>
       <div className="mt-3 space-y-2 text-[13px] leading-snug">
-        <p className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
+        <p data-bubble style={{ "--i": 0 } as React.CSSProperties} className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
           Hi, this is Northfield. Sorry we missed your call. How can we help?
         </p>
-        <p className="max-w-[85%] rounded-[14px_14px_14px_4px] bg-slate-100 px-3 py-2 text-brand-900">
+        <p data-bubble style={{ "--i": 1 } as React.CSSProperties} className="max-w-[85%] rounded-[14px_14px_14px_4px] bg-slate-100 px-3 py-2 text-brand-900">
           Furnace is out and the house is getting cold
         </p>
-        <p className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
+        <p data-bubble style={{ "--i": 2 } as React.CSSProperties} className="ml-auto max-w-[85%] rounded-[14px_14px_4px_14px] bg-brand-600 px-3 py-2 text-white">
           Sorry about that. Is someone home this afternoon?
         </p>
       </div>
@@ -173,12 +175,12 @@ export function LiveTodayScene() {
       <section id="features" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
           <div className="text-center">
-            <Reveal variant="drop">
+            <Reveal>
               <h2 className="mx-auto max-w-[20em] font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[48px] lg:text-[60px]">
                 All of this works today
               </h2>
             </Reveal>
-            <Reveal variant="tilt-up" className="mt-5" delay={120}>
+            <Reveal className="mt-5">
               <p className="mx-auto max-w-[34em] text-[16px] leading-relaxed text-slate-600 lg:text-[19px]">
                 Everything here runs on our live phone number now.
               </p>
@@ -186,7 +188,7 @@ export function LiveTodayScene() {
           </div>
           <div className="mx-auto mt-12 max-w-[1040px] space-y-5">
             {LIVE_PANELS.map((panel, i) => (
-              <Reveal key={panel.title} variant="tilt-up" delay={160 + i * 100}>
+              <Reveal key={panel.title}>
                 <div className={`grid items-center gap-8 overflow-hidden rounded-xl border border-slate-200 p-6 sm:p-8 md:grid-cols-2 lg:p-10 ${panel.tint}`}>
                   <div className={i % 2 ? "md:order-2" : ""}>
                     <h3 className="font-display text-[26px] leading-tight text-brand-900 lg:text-[32px]">{panel.title}</h3>

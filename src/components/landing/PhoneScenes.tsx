@@ -35,7 +35,7 @@ export function DeskPagePhone() {
     <PhoneFrame label="A text message to the team phone saying: New lead, Sam Lee, AC tune-up before summer, ready to book">
       <div className="min-h-[25rem] bg-slate-50 px-4 pb-6 pt-6">
         <p className="text-center text-[12px] font-medium text-slate-500">Your phone</p>
-        <p className="mt-1 text-center font-mono text-[10px] text-slate-400">Today 10:14</p>
+        <p className="mt-1 text-center text-[11px] text-slate-400">Today 10:14</p>
         <div className="mt-5 max-w-[92%] rounded-lg rounded-bl-sm border border-slate-200 bg-white px-3.5 py-3 text-[13px] leading-snug text-brand-900">
           <p className="font-semibold">New lead</p>
           <p className="mt-1 text-slate-700">Sam Lee, AC tune-up before summer (ready to book)</p>

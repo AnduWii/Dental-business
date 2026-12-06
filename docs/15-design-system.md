@@ -5,14 +5,21 @@ system we implement against, so the product reads as deliberately designed, not 
 Every UI change must obey these. When a quick fix conflicts with the system, the system wins.
 
 ## Palette
-(2026-12-02, Sir: "a normal mature colour scheme that's easy on the eyes". Replaces the short-lived
-catchline.ai match and the pine/orange trial. Fonts, motion and layout rules below are unchanged.)
-- Base: warm off-white page (`slate-50` = #f7f6f3), white cards, warm greys mapped onto Tailwind's
+(2026-12-04, frontend-design pass, owner-approved: the warm cream base with a muted blue accent is
+the most common AI-built look, so it was replaced with colours taken from the logo. Replaces the
+2026-12-02 cream/navy/clay palette.)
+- Base: cool chalk page (`slate-50` = #f3f5f6), white panels, cool greys mapped onto Tailwind's
   `slate` name in `tailwind.config.ts`.
-- Text and dark bands: deep navy (`brand-900` = #1a2b42).
-- One accent: muted blue (`brand-600` = #2c5282, hover `brand-700`) for primary buttons, links,
-  the hero's "miss" and the text-back bubbles. White on `brand-600` is 8:1.
-- Muted clay (`signal`) is a status colour only: missed call, waiting, replying. Never a button.
+- Text and dark bands: ink (`brand-900` = #0f2238, the logo's navy).
+- One accent: logo teal (`brand-600` = #1f6a86, hover `brand-700` = #16536a) for primary buttons,
+  links and the text-back bubbles. White on `brand-600` passes AA.
+- **The only accented word is "Catchline"** (owner, 2026-12-04). Wherever the name appears in
+  copy it is set in teal via `src/components/landing/Brand.tsx` (`<Brand />`, or
+  `accentBrand(text)` for data strings; `onDark` uses `brand-300` on ink bands). Colour only, never
+  bold or italic. No other word in a heading or sentence gets an accent colour. The header and
+  footer wordmarks next to the logo stay ink.
+- Dispatch amber (`signal`, 500 = #b86e00) is a status colour only: missed call, waiting,
+  replying. Never a button.
 - Semantic tints are allowed in small doses (chips, badges, status): red for emergency, emerald
   for success, amber for missed/warning. Never as section colors or decoration.
 - Ink bands (`brand-900` background) are the page's dark counterpoint: at most one per marketing
@@ -31,9 +38,10 @@ catchline.ai match and the pine/orange trial. Fonts, motion and layout rules bel
     becoming AI-generated-site tells; if Young Serif ever reaches that status, swap again.
   - Body, and all dense app UI (dashboard, forms): `font-sans` (Public Sans).
   - Micro-labels, timestamps, and log-style captions on marketing pages: `font-mono`
-    (Fragment Mono), the "switchboard" voice. Uppercase, small (9 to 12px), tracked, and never
-    bolded (the family ships one weight). Use it for eyebrows, chips, tickers, and annotation
-    lines, not for body text.
+    (Fragment Mono). Since 2026-12-04 it is only used where it imitates a device (the "5G" in the
+    phone status bar). Timestamps and captions are sans.
+- No small labels above headings ("eyebrows"). If a label carries real information, make it the
+  heading.
 - Avoid AI-default fonts entirely: Inter, Fraunces, Newsreader (retired here), and Instrument
   Serif are tells.
 - Build hierarchy with size and weight, not color tricks. Strong, large H1; distinctly smaller
@@ -51,10 +59,14 @@ catchline.ai match and the pine/orange trial. Fonts, motion and layout rules bel
 ## Motion
 - Hover is a simple color fade, about 150ms (`transition-colors duration-150`).
 - No scale-ups, bounces, or spring animations.
-- Scroll reveals are allowed on **marketing pages only** (`src/components/Reveal.tsx`): a one-time
-  fade plus a rise of at most 16px, 400 to 600ms ease-out, staggered by small delays, and fully
-  disabled under `prefers-reduced-motion`. App surfaces (dashboard, forms) stay still.
-- No parallax, no scroll-jacking, no 3D or WebGL effects.
+- **No per-block entrances** (2026-12-04, owner and team approved): content never fades, slides or
+  swings in as you scroll. `src/components/Reveal.tsx` only marks a block as in view.
+- Motion is kept only where it shows the product working: the hero conversation playing out
+  (`ChatPlayback`), a new lead arriving in the inbox (`InboxArrival`), missed calls landing one by
+  one like phone notifications (`data-notify`), and texts appearing in order (`data-bubble`).
+  Every hidden state is keyed on `html.js` and switched off under `prefers-reduced-motion`.
+- The team's scroll-driven scenes (below) stay; they move whole scenes, not individual blocks.
+- No parallax. App surfaces (dashboard, forms) stay still.
 
 ## Layout
 - Avoid perfectly symmetrical, repetitive marketing card grids. No three-card "feature deck."
@@ -88,9 +100,7 @@ catchline.ai match and the pine/orange trial. Fonts, motion and layout rules bel
 - Reference implementation: the landing page, `src/app/page.tsx`.
 
 ## Exceptions requested by the team (2026-11-30, PR #29, pending owner review)
-- **3D scroll entrances** on the landing page only: `Reveal` takes a `variant` (`swing-right`,
-  `swing-left`, `tilt-up`, `zoom-far`, `drop`). One-time, eased, and fully disabled under
-  `prefers-reduced-motion`; hidden states stay keyed on `html.js`.
+- ~~3D scroll entrances~~ removed 2026-12-04 with the team's approval (see Motion).
 - **"Get to know Catchline" card row** (`src/components/landing/ExploreCarousel.tsx`): sliding
   cards that open into detail panels, in place of the long detail sections.
 - If the owner rejects either, revert those commits rather than weakening the rest of this file.

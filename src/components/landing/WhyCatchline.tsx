@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
+import { Brand, accentBrand } from "@/components/landing/Brand";
+import { Tick } from "@/components/landing/Outnumbered";
 import { Scene } from "@/components/landing/Scenes";
-import { BRAND } from "@/lib/constants";
 import { Photo } from "@/components/landing/Photo";
 import { LANDING_IMAGES } from "@/lib/landing-images";
 
@@ -16,16 +17,17 @@ import { LANDING_IMAGES } from "@/lib/landing-images";
 // product, and are hedged because features vary by vendor. Never position
 // Catchline as an AI receptionist: it is a text message assistant.
 
-// What the product does, as annotated rows (docs/15: no icon grids).
-const CAPABILITIES: Array<{ label: string; body: string }> = [
-  { label: "Texts back in seconds", body: "Every forwarded call gets a text from your own business number." },
-  { label: "Asks what they need", body: "Name, reason, urgency and whether they want to book, filled in for you." },
-  { label: "Tells your team", body: "A short summary goes by text to the phone you choose." },
-  { label: "Puts urgent first", body: "Urgent messages are flagged, and emergencies are told to call 911." },
-  { label: "One inbox", body: "Every conversation in one place, and your team can reply from it." },
-  { label: "Logs every call", body: "Each forwarded call is recorded, even landline callers who can't get a text." },
-  { label: "Hands off to a person", body: "If a caller asks for someone, the automated replies stop and your team takes over." },
-  { label: "Respects STOP", body: "Anyone who texts STOP is not texted again." },
+// What the product does, as a tick list of plain sentences (2026-12-04:
+// label-plus-sentence rows read as templated; docs/15: no icon grids).
+const CAPABILITIES: string[] = [
+  "Every forwarded caller gets a text within seconds, from your business number",
+  "It asks for their name, the reason, how urgent it is and whether they want to book",
+  "Your team gets a short summary by text on the phone you choose",
+  "Urgent messages are flagged, and emergencies are told to call 911",
+  "Every conversation sits in one inbox, and your team can reply from it",
+  "Each forwarded call is logged, even landline callers who can't get a text",
+  "If a caller asks for a person, the automated replies stop and your team takes over",
+  "Anyone who texts STOP is never texted again",
 ];
 
 // Category comparison. Left column: what AI voice receptionists commonly do.
@@ -114,8 +116,8 @@ function CheckTable() {
           <th scope="col" className="w-[6.5rem] py-4 pr-3 font-medium text-slate-400 sm:w-[13rem] sm:pr-4 lg:w-[18rem]">
             Typical AI voice receptionist
           </th>
-          <th scope="col" className="w-[5rem] py-4 font-medium text-white sm:w-[10rem] lg:w-[14rem]">
-            {BRAND.name}
+          <th scope="col" className="w-[5rem] py-4 font-medium sm:w-[10rem] lg:w-[14rem]">
+            <Brand onDark />
           </th>
         </tr>
       </thead>
@@ -138,67 +140,30 @@ function CheckTable() {
   );
 }
 
-const MORE_BOOKINGS: Array<{ title: string; body: string }> = [
-  {
-    title: "Reach callers before they move on",
-    body: "A caller who reaches voicemail may try the next name on the list. A text within seconds keeps them with you.",
-  },
-  {
-    title: "Lunch hour and after hours are covered",
-    body: "Calls at your busiest hour and at 9 PM both get an answer.",
-  },
-  {
-    title: "The urgent ones do not wait in a queue",
-    body: "A furnace out in January is flagged right away, so you can fit them in.",
-  },
-  {
-    title: "Landline callers still get a call back",
-    body: "Their number lands in your missed-call log, so you can call back.",
-  },
+const MORE_BOOKINGS: string[] = [
+  "A text within seconds reaches callers before they try the next name on the list",
+  "Calls at lunch and at 9 PM both get an answer",
+  "Urgent jobs, like a furnace out in January, are flagged right away so you can fit them in",
+  "Landline callers land in your missed-call log so you can call them back",
 ];
 
-const EASIER_DAYS: Array<{ title: string; body: string }> = [
-  {
-    title: "No more callback guessing",
-    body: "Your team calls back knowing the name, the reason and how urgent it is.",
-  },
-  {
-    title: "Nothing new to learn or install",
-    body: "Keep your number, phone system and booking software. The only new thing is a dashboard.",
-  },
-  {
-    title: "We do the setup with you",
-    body: "We set up your number and message, turn on forwarding and test it with you.",
-  },
-  {
-    title: "One flat price, and a way out",
-    body: "$150 a month after a free 14-day pilot. If it doesn't help, we turn it off and you owe nothing.",
-  },
+const EASIER_DAYS: string[] = [
+  "Your team calls back already knowing the name, the reason and how urgent it is",
+  "You keep your number, phone system and booking software, and the only new thing is a dashboard",
+  "We set up your number and message, turn on forwarding and test it with you",
+  "$150 a month after a free 14-day pilot, and if it doesn't help we turn it off and you owe nothing",
 ];
 
-function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
+function TickList({ items, className = "space-y-3" }: { items: string[]; className?: string }) {
   return (
-    <p className={`text-[12px] font-medium ${dark ? "text-slate-400" : "text-slate-500"}`}>
-      {children}
-    </p>
-  );
-}
-
-function RowList({ rows }: { rows: Array<{ title: string; body: string }> }) {
-  return (
-    <div className="border-t border-slate-200">
-      {rows.map((row, i) => (
-        <Reveal
-          key={row.title}
-          variant="tilt-up"
-          delay={Math.min(i * 80, 240)}
-          className="draw-row border-b border-slate-200 py-6"
-        >
-          <h4 className="text-[17px] font-semibold text-brand-900">{row.title}</h4>
-          <p className="mt-2 text-[15px] leading-relaxed text-slate-600">{row.body}</p>
-        </Reveal>
+    <ul className={className}>
+      {items.map((item) => (
+        <li key={item} className="flex gap-3 text-[16px] leading-relaxed text-slate-700">
+          <Tick />
+          <span>{item}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
@@ -212,21 +177,18 @@ export function WhyCatchlineScenes() {
             <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
               <div>
                 <Reveal>
-                  <Eyebrow>The product</Eyebrow>
-                </Reveal>
-                <Reveal variant="swing-right" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
                     After the phone rings out
                   </h2>
                 </Reveal>
               </div>
-              <Reveal variant="swing-right" delay={140}>
+              <Reveal>
                 <p className="text-[17px] leading-relaxed text-slate-600">
-                  {BRAND.name} texts the caller back, finds out what they need and passes it to your team.
+                  <Brand /> texts the caller back, finds out what they need and passes it to your team.
                 </p>
               </Reveal>
             </div>
-            <Reveal variant="tilt-up" className="mt-12" delay={120}>
+            <Reveal className="mt-12">
               <div className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
                 <Photo image={LANDING_IMAGES.textAtHome} aspect="aspect-[4/5]" />
                 <div>
@@ -237,7 +199,7 @@ export function WhyCatchlineScenes() {
                     Most people who hang up haven&apos;t given up on you. They&apos;re in the car or at work, and a text reaches them there.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
-                    It comes from your {BRAND.name} number in your own words, then asks the questions you would ask, one at a time.
+                    It comes from your <Brand /> number in your own words, then asks the questions you would ask, one at a time.
                   </p>
                   <p className="mt-4 max-w-[34em] text-[17px] leading-relaxed text-slate-600">
                     When the answers are in, your team gets a summary by text and the full conversation in the inbox.
@@ -245,19 +207,9 @@ export function WhyCatchlineScenes() {
                 </div>
               </div>
             </Reveal>
-            <div className="mt-14 grid gap-x-12 border-t border-slate-200 md:grid-cols-2">
-              {CAPABILITIES.map((row, i) => (
-                <Reveal
-                  key={row.label}
-                  variant="tilt-up"
-                  delay={Math.min((i % 4) * 80, 240)}
-                  className="draw-row grid gap-1.5 border-b border-slate-200 py-5 sm:grid-cols-[12rem_1fr] sm:gap-6"
-                >
-                  <h3 className="text-[17px] font-semibold text-brand-900">{row.label}</h3>
-                  <p className="text-[15px] leading-relaxed text-slate-600">{row.body}</p>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal className="mt-14 border-t border-slate-200 pt-10">
+              <TickList items={CAPABILITIES} className="grid gap-x-12 gap-y-4 md:grid-cols-2" />
+            </Reveal>
           </div>
         </section>
       </Scene>
@@ -269,42 +221,37 @@ export function WhyCatchlineScenes() {
             <div className="grid gap-8 md:grid-cols-[1.1fr_0.9fr] md:items-end">
               <div>
               <Reveal>
-                <Eyebrow dark>Why it is different</Eyebrow>
-              </Reveal>
-              <Reveal variant="zoom-far" className="mt-5" delay={80}>
                 <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-white sm:text-[44px]">
                   A text message assistant, not another AI receptionist
                 </h2>
               </Reveal>
               </div>
-              <Reveal variant="tilt-up" delay={140}>
+              <Reveal>
                 <p className="text-[17px] leading-relaxed text-slate-300">
-                  An AI receptionist puts a voice bot on your phone line. {BRAND.name} leaves the phone to your team. It only steps in once a call
+                  An AI receptionist puts a voice bot on your phone line. <Brand onDark /> leaves the phone to your team. It only steps in once a call
                   has gone unanswered, and it does its work by text, where a caller can reply when
                   it suits them.
                 </p>
               </Reveal>
             </div>
 
-            <Reveal variant="tilt-up" className="mt-12" delay={180}>
+            <Reveal className="mt-12">
               <CheckTable />
             </Reveal>
 
             <div className="mt-16">
-              <p className="mb-2 text-[12px] font-medium text-slate-400">In more detail</p>
+              <h3 className="mb-4 font-display text-[22px] leading-snug text-white">In more detail</h3>
               <div className="hidden grid-cols-[10rem_1fr_1fr] gap-8 border-b border-white/15 pb-4 text-[12px] font-medium md:grid">
                 <span />
                 <span className="text-slate-400">A typical AI voice receptionist</span>
-                <span className="text-white">{BRAND.name}</span>
+                <Brand onDark />
               </div>
-              {CONTRAST.map((row, i) => (
+              {CONTRAST.map((row) => (
                 <Reveal
                   key={row.topic}
-                  variant="tilt-up"
-                  delay={Math.min(i * 80, 240)}
                   className="grid gap-3 border-b border-white/15 py-6 md:grid-cols-[10rem_1fr_1fr] md:gap-8"
                 >
-                  <p className="text-[15px] font-semibold text-brand-200">{row.topic}</p>
+                  <p className="text-[15px] font-semibold text-white">{row.topic}</p>
                   <p className="text-[15px] leading-relaxed text-slate-400">
                     <span className="mb-1 block text-[12px] font-medium text-slate-500 md:hidden">
                       A typical AI voice receptionist
@@ -312,10 +259,10 @@ export function WhyCatchlineScenes() {
                     {row.them}
                   </p>
                   <p className="text-[15px] leading-relaxed text-white">
-                    <span className="mb-1 block text-[12px] font-medium text-slate-400 md:hidden">
-                      {BRAND.name}
+                    <span className="mb-1 block text-[12px] font-medium md:hidden">
+                      <Brand onDark />
                     </span>
-                    {row.us}
+                    {accentBrand(row.us, true)}
                   </p>
                 </Reveal>
               ))}
@@ -334,15 +281,12 @@ export function WhyCatchlineScenes() {
             <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr]">
               <div className="max-w-[44em]">
                 <Reveal>
-                  <Eyebrow>Why businesses choose {BRAND.name}</Eyebrow>
-                </Reveal>
-                <Reveal variant="swing-left" className="mt-5" delay={80}>
                   <h2 className="font-display text-[32px] leading-[1.1] tracking-[-0.01em] text-brand-900 sm:text-[44px]">
                     More bookings from the calls you already get
                   </h2>
                 </Reveal>
               </div>
-              <Reveal variant="swing-right" delay={140}>
+              <Reveal>
                 <Photo image={LANDING_IMAGES.busyDesk} aspect="aspect-[16/10]" />
               </Reveal>
             </div>
@@ -353,9 +297,7 @@ export function WhyCatchlineScenes() {
                     More work on the calendar
                   </h3>
                 </Reveal>
-                <div className="mt-5">
-                  <RowList rows={MORE_BOOKINGS} />
-                </div>
+                <TickList items={MORE_BOOKINGS} className="mt-5 space-y-3" />
               </div>
               <div>
                 <Reveal>
@@ -363,15 +305,13 @@ export function WhyCatchlineScenes() {
                     Less phone tag for your team
                   </h3>
                 </Reveal>
-                <div className="mt-5">
-                  <RowList rows={EASIER_DAYS} />
-                </div>
+                <TickList items={EASIER_DAYS} className="mt-5 space-y-3" />
               </div>
             </div>
-            <Reveal variant="tilt-up" className="mt-14">
+            <Reveal className="mt-14">
               <div className="flex flex-col items-start justify-between gap-6 rounded-md border border-slate-200 bg-white p-8 md:flex-row md:items-center">
                 <p className="max-w-[36em] text-[16px] leading-relaxed text-slate-600">
-                  On day 14 of the pilot we go through every call {BRAND.name} caught on your line, and you decide from your own results.
+                  On day 14 of the pilot we go through every call <Brand /> caught on your line, and you decide from your own results.
                 </p>
                 <Link
                   href="/signup"
