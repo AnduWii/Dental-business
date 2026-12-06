@@ -20,7 +20,7 @@ export default function ContactPage() {
             Ask us anything
           </h1>
           <p className="mt-5 text-[16px] leading-relaxed text-slate-600">
-            Questions about the pilot, pricing, patient privacy or your phone carrier. The people
+            Questions about the pilot, pricing, privacy for your callers or your phone carrier. The people
             who set up your line read every message and reply by email.
           </p>
           <p className="mt-6 text-sm text-slate-500">

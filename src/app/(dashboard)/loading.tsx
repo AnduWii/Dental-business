@@ -6,12 +6,12 @@ import { Skeleton } from "@/components/ui/Skeleton";
 export default function DashboardLoading() {
   return (
     <div className="flex h-full flex-col" role="status">
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <Skeleton className="h-6 w-40" />
         <Skeleton className="mt-3 h-4 w-72" />
       </header>
 
-      <div className="flex-1 overflow-y-auto px-8 py-6">
+      <div className="flex-1 overflow-y-auto px-4 py-5 sm:px-8 sm:py-6">
         <ul className="space-y-2">
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <li key={i} className="rounded-xl border border-slate-200 bg-white p-4">

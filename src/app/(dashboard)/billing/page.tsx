@@ -22,12 +22,12 @@ export default async function BillingPage() {
 
   return (
     <div className="scroll-area h-full overflow-y-auto bg-slate-50">
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <h1 className="text-xl font-semibold text-brand-900">Billing</h1>
         <p className="mt-1 text-sm text-slate-500">Your Catchline plan and payment details.</p>
       </header>
 
-      <div className="mx-auto max-w-2xl px-8 py-8">
+      <div className="mx-auto max-w-2xl px-4 py-6 sm:px-8 sm:py-8">
         <div className="rounded-lg border border-slate-200 bg-white p-6">
           <div className="flex items-center justify-between gap-4">
             <div>

@@ -26,16 +26,16 @@ export default async function NotificationsPage() {
   return (
     <div className="flex h-full flex-col">
       <RealtimeRefresher table="notifications" clinicId={clinic!.id} />
-      <header className="border-b border-slate-200 bg-white px-8 py-5">
+      <header className="border-b border-slate-200 bg-white px-4 py-4 sm:px-8 sm:py-5">
         <h1 className="text-xl font-semibold text-brand-900">Notifications</h1>
         <p className="mt-1 text-sm text-slate-500">Leads, emergencies, and replies as they land.</p>
       </header>
 
-      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">
+      <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-4 py-5 sm:px-8 sm:py-6">
         {list.length === 0 ? (
           <EmptyState
             title="No notifications yet"
-            body="New leads, emergencies, and patient replies show up here."
+            body="New leads, emergencies, and caller replies show up here."
             actionHref="/dashboard"
             actionLabel="Open the inbox"
           />

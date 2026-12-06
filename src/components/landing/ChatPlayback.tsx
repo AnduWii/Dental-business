@@ -80,11 +80,13 @@ export function ChatPlayback({
     setTyping(null);
     setDone(false);
     const froms = fromList.split(",");
-    let t = 500;
+    // The first text-back lands almost at once: on phones a fast scroller
+    // used to see an empty navy card for 1 to 2 seconds (audit 2026-12-06).
+    let t = 100;
     froms.forEach((from, i) => {
       timers.current.push(window.setTimeout(() => setTyping(i), t));
       // Patients "type" a little longer than the instant automated text.
-      t += i === 0 ? 700 : from === "patient" ? 1400 : 1000;
+      t += i === 0 ? 350 : from === "patient" ? 1400 : 1000;
       timers.current.push(
         window.setTimeout(() => {
           setTyping(null);
@@ -185,7 +187,7 @@ export function ChatPlayback({
           <div className="text-[12px] text-slate-400">{phone}</div>
         </div>
         <span
-          className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
+          className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[12px] font-semibold transition-colors duration-300 ${
             urgent ? "bg-red-100 text-red-800" : "bg-signal-100 text-signal-800"
           }`}
         >

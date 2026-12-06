@@ -20,8 +20,8 @@ export function ClinicSettingsForm({
     <form action={action} className="space-y-8">
       <input type="hidden" name="clinic_id" value={clinic.id} />
 
-      <Section title="Clinic">
-        <Field label="Clinic name" name="name" defaultValue={clinic.name} required />
+      <Section title="Business">
+        <Field label="Business name" name="name" defaultValue={clinic.name} required />
         <Field
           label="Timezone"
           name="timezone"
@@ -36,7 +36,7 @@ export function ClinicSettingsForm({
           name="twilio_number"
           defaultValue={clinic.twilio_number ?? ""}
           placeholder="+16475550100"
-          hint="The number missed calls forward to and patients get texts from. Start with +1."
+          hint="The number missed calls forward to and callers get texts from. Start with +1."
         />
         <Field
           label="Messaging Service SID (optional)"
@@ -72,7 +72,7 @@ export function ClinicSettingsForm({
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
           <p className="mt-1 text-xs text-slate-500">
-            Use <code>{"{{clinic}}"}</code> to insert the clinic name.
+            Use <code>{"{{clinic}}"}</code> to insert your business name.
           </p>
         </div>
         <label className="flex items-center gap-3">

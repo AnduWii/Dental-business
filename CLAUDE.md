@@ -175,7 +175,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   replaced by product-only motion (chat playback, inbox arrival, missed calls landing like
   notifications, texts appearing in order). Scroll scenes kept, but since 2026-12-06 every scene
   changes the same calm way (the next one rises over the last, which dims); the mixed 3D swings,
-  flips and zooms are gone (owner). Details in docs/15.
+  flips and zooms are gone (owner) on desktop. Phones and tablets get pinned scenes too (since
+  2026-12-06, Sir): each section holds still until its content has scrolled through, and each
+  scene change uses its own move (10 in rotation: slides from either side, zoom in, zoom out,
+  door, tip-up, deal, page turn, rise, fade; `MOBILE_FX` in Scenes.tsx). Leave the desktop scenes
+  alone. Only reduced motion gets the plain page. Details in docs/15.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
@@ -192,6 +196,12 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
   (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
   AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
+- **Mobile pass (2026-12-06):** the signed-in app now has a phone shell (top bar + drawer nav
+  below `md`, sidebar from `md`), the conversation page folds the lead panel into a "Lead details"
+  row below `lg`, Missed calls and the Admin clinic list render as cards below `sm`, the public
+  headers have a `<details>` menu below `lg` (`src/components/site/MobileMenu.tsx`), there is a
+  branded `src/app/not-found.tsx`, and landing scroll scenes run at every width (phones with their own moves). Form fields
+  are 16px on phones so iOS doesn't zoom. Audit: `/mnt/project-files/website-review/mobile-audit/`.
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
