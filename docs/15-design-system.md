@@ -114,10 +114,11 @@ last one, which dims slightly. Since 2026-12-06 (owner) every scene uses that
 one calm move; the mixed slides, flips and zooms are retired, and the text
 inside no longer comes in piece by piece. Scrolling up runs it backwards. Below 1024px
 (no scene mode) each section after the hero instead comes in with its own
-move as it scrolls into view, cycling fade, zoom in, slide from the right,
-zoom out, slide from the left, rise and tilt (Sir, 2026-12-06, mobile version
-only; the desktop scenes stay as they are). Off under reduced motion and
-without JavaScript; styles under `[data-m-fx]` in globals.css. The hero chat demo and the inbox
+scroll-driven move, ten in rotation so no two in a row match: slide from the
+right, zoom in, door swing, slide from the left, zoom out, tip up, deal, page
+turn, rise, fade (Sir, 2026-12-06, mobile version only; the desktop scenes
+stay as they are). Off under reduced motion and without JavaScript;
+`MOBILE_FX` in Scenes.tsx. The hero chat demo and the inbox
 arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
 in-page links and keyboard focus are mapped onto the timeline, and the mode
 is off without JavaScript or with prefers-reduced-motion. This goes past the

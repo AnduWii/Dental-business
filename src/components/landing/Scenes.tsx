@@ -21,8 +21,36 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 // check on mount, so arriving at "/" through a client-side link gets the
 // scenes too, and removes the class when the page unmounts.
 
-/** Section entrances on phones and tablets, in page order after the hero. */
-const MOBILE_FX = ["fade", "zoom-in", "slide-right", "zoom-out", "slide-left", "rise", "tilt"];
+/** Section entrances on phones and tablets, in page order after the hero.
+ *  `e` runs 0 to 1 (eased) as the section scrolls into view. Ten different
+ *  moves, so no two sections in a row match. No blur or glow (docs/15). */
+type MobileFx = {
+  name: string;
+  origin: string;
+  at: (e: number, vh: number) => { transform: string; opacity: number };
+};
+const MOBILE_FX: MobileFx[] = [
+  // Slides in from the right edge.
+  { name: "slide-right", origin: "center", at: (e) => ({ transform: `translateX(${(1 - e) * 100}%)`, opacity: 1 }) },
+  // Grows out of the middle of the screen.
+  { name: "zoom-in", origin: "center top", at: (e) => ({ transform: `scale(${0.35 + 0.65 * e})`, opacity: Math.min(1, e * 1.6) }) },
+  // Swings open like a door hinged on the left.
+  { name: "door", origin: "left center", at: (e) => ({ transform: `perspective(900px) rotateY(${(1 - e) * 80}deg)`, opacity: Math.min(1, e * 2) }) },
+  // Slides in from the left edge.
+  { name: "slide-left", origin: "center", at: (e) => ({ transform: `translateX(${(1 - e) * -100}%)`, opacity: 1 }) },
+  // Starts far bigger than the screen and settles into place.
+  { name: "zoom-out", origin: "center top", at: (e) => ({ transform: `scale(${1 + 1.2 * (1 - e)})`, opacity: e }) },
+  // Tips up from lying flat, hinged on its bottom edge.
+  { name: "tip-up", origin: "center bottom", at: (e) => ({ transform: `perspective(900px) rotateX(${(1 - e) * 70}deg)`, opacity: Math.min(1, e * 2) }) },
+  // Swings in from the lower left, like a card dealt onto the table.
+  { name: "deal", origin: "left bottom", at: (e) => ({ transform: `translateX(${(1 - e) * -40}%) rotate(${(1 - e) * -14}deg)`, opacity: Math.min(1, e * 1.5) }) },
+  // Turns around its middle like a page.
+  { name: "turn", origin: "center", at: (e) => ({ transform: `perspective(900px) rotateY(${(1 - e) * -90}deg)`, opacity: Math.min(1, e * 2) }) },
+  // Rises from well below while growing slightly.
+  { name: "rise", origin: "center top", at: (e, vh) => ({ transform: `translateY(${(1 - e) * 0.4 * vh}px) scale(${0.85 + 0.15 * e})`, opacity: Math.min(1, e * 1.4) }) },
+  // A plain fade, for contrast.
+  { name: "fade", origin: "center", at: (e) => ({ transform: "", opacity: e }) },
+];
 
 /** Same test as the inline script in src/app/layout.tsx. */
 function wantsScenes(): boolean {
@@ -148,51 +176,63 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
     if (wantsScenes()) document.documentElement.classList.add("scenes");
   }, []);
 
-  // Phones and tablets (no scene mode): each section after the hero comes in
-  // with its own move as it scrolls into view, cycling through a fade, zoom
-  // in, slides from either side, zoom out, a rise and a tilt (Sir,
-  // 2026-12-06: mixed transitions on the mobile version only; the desktop
-  // scenes keep the single rise). A section resets once it is fully off
-  // screen, so it plays again when you scroll back. Skipped under reduced
-  // motion, and the attribute is set from script, so no-JS visitors see
-  // every section as normal. Styles: globals.css, [data-m-fx].
+  // Phones and tablets (no scene mode): every section after the hero comes
+  // in with its own, clearly different move, driven by the scroll position
+  // so it follows your finger and runs backwards when you scroll up (Sir,
+  // 2026-12-06: varied transitions on the mobile version only; the desktop
+  // scenes keep the single rise). Skipped under reduced motion; without JS
+  // nothing is hidden. Moves: see MOBILE_FX.
   useEffect(() => {
     const root = document.documentElement;
     const stage = ref.current;
     if (!stage || root.classList.contains("scenes")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!("IntersectionObserver" in window)) return;
     const scenes = Array.from(
       stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
     ).slice(1);
-    scenes.forEach((el, i) => {
-      el.dataset.mFx = MOBILE_FX[i % MOBILE_FX.length];
-      // Already on screen (e.g. arrived by an anchor link): show it at once.
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) el.classList.add("m-in");
+    const fx = scenes.map((el, i) => {
+      const f = MOBILE_FX[i % MOBILE_FX.length];
+      el.dataset.mFx = f.name;
+      el.style.transformOrigin = f.origin;
+      el.style.willChange = "transform, opacity";
+      return f;
     });
-    const show = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((e) => {
-          if (e.isIntersecting) e.target.classList.add("m-in");
-        }),
-      { rootMargin: "0px 0px -12% 0px" },
-    );
-    const hide = new IntersectionObserver((entries) =>
-      entries.forEach((e) => {
-        if (!e.isIntersecting) e.target.classList.remove("m-in");
-      }),
-    );
-    scenes.forEach((el) => {
-      show.observe(el);
-      hide.observe(el);
-    });
+    let frame = 0;
+    const render = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      scenes.forEach((el, i) => {
+        // 0 when the section's top is at the bottom of the screen, 1 once it
+        // has come 60% of the way up.
+        const top = el.getBoundingClientRect().top;
+        const p = clamp((vh - top) / (vh * 0.6));
+        const e = ease(p);
+        if (p >= 1) {
+          el.style.transform = "";
+          el.style.opacity = "";
+          return;
+        }
+        const { transform, opacity } = fx[i].at(e, vh);
+        el.style.transform = transform;
+        el.style.opacity = String(opacity);
+      });
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(render);
+    };
+    render();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
-      show.disconnect();
-      hide.disconnect();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
       scenes.forEach((el) => {
         delete el.dataset.mFx;
-        el.classList.remove("m-in");
+        el.style.transform = "";
+        el.style.opacity = "";
+        el.style.transformOrigin = "";
+        el.style.willChange = "";
       });
     };
   }, []);
