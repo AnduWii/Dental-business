@@ -27,7 +27,7 @@ function PhoneIcon() {
 
 export function OutnumberedScene() {
   return (
-    <Scene label="The missed calls" effect="fade" className="bg-slate-50">
+    <Scene label="The missed calls" className="bg-slate-50">
       <section className="py-24">
         <div className="mx-auto max-w-[1080px] px-8 text-center xl:max-w-[1240px]">
           <Reveal>
@@ -171,7 +171,7 @@ function TeamVisual() {
 
 export function LiveTodayScene() {
   return (
-    <Scene label="Live today" effect="drop" className="bg-slate-50">
+    <Scene label="Live today" className="bg-slate-50">
       <section id="features" className="scroll-mt-20 py-24">
         <div className="mx-auto max-w-[1080px] px-8 xl:max-w-[1240px]">
           <div className="text-center">

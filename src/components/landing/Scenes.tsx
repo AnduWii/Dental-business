@@ -5,11 +5,9 @@ import { useEffect, useLayoutEffect, useRef } from "react";
 // Scroll-driven "scenes" for the landing page (requested by the team on
 // 2026-11-30). Each section is a full-screen scene. The page keeps native
 // scrolling, but the scroll position no longer moves the page: it drives a
-// timeline. Between two scenes the next one comes in with a 3D move (from
-// either side, from the bottom or top, a half flip, a zoom from the centre,
-// or a zoom down from larger than the screen; mixed across the page since
-// 2026-12-01 at Sir's request, plus a plain fade; restored 2026-12-06 after a
-// one-move version) while the old one recedes, all tied to how far you have
+// timeline. Between two scenes the next one rises over the old one, which
+// dims slightly (one calm move for every scene since 2026-12-06; the mixed
+// 3D swings, flips and zooms were retired), all tied to how far you have
 // scrolled. Scrolling up plays it all
 // backwards. A scene taller than the screen scrolls its own content before
 // the next scene starts.
@@ -57,26 +55,12 @@ function fadeJump(top: number) {
   });
 }
 
-export type SceneEffect =
-  | "rise"
-  | "slide"
-  | "slide-left"
-  | "from-bottom"
-  | "from-top"
-  | "flip"
-  | "zoom-in"
-  | "zoom-out"
-  | "zoom"
-  | "drop"
-  | "fade";
-
 /** One full-screen scene. `dwell` adds scroll room (in screen heights) where
  *  the scene stays put, used to play the chat demo or the inbox arrival.
  *  `dwellAtEnd` puts that room after the scene's own content has scrolled,
  *  so on a phone the demo plays once it is actually on screen. */
 export function Scene({
   children,
-  effect = "rise",
   dwell = 0.3,
   dwellAtEnd = false,
   className = "",
@@ -84,7 +68,6 @@ export function Scene({
   label,
 }: {
   children: React.ReactNode;
-  effect?: SceneEffect;
   dwell?: number;
   dwellAtEnd?: boolean;
   className?: string;
@@ -95,7 +78,6 @@ export function Scene({
   return (
     <div
       data-scene
-      data-effect={effect}
       data-dwell={dwell}
       data-dwell-end={dwellAtEnd ? "" : undefined}
       data-scene-id={id}
@@ -115,7 +97,6 @@ type Item = {
 type Seg = {
   el: HTMLElement;
   inner: HTMLElement;
-  effect: SceneEffect;
   enter: number;
   settle: number;
   readStart: number;
@@ -135,67 +116,11 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 // (docs/15: no blur or glow).
 const EDGE = "rgb(195 204 211)";
 
-type Look = { transform: string; opacity: number; edge?: string; flip?: boolean };
-
-function enterStyle(effect: SceneEffect, p: number, vh: number): Look {
-  const e = ease(p);
-  const r = 1 - e;
-  switch (effect) {
-    case "slide":
-      return {
-        transform: `perspective(1600px) translateX(${r * 100}vw) rotateY(${r * -20}deg)`,
-        opacity: 1,
-        edge: `-1px 0 0 ${EDGE}`,
-      };
-    case "slide-left":
-      return {
-        transform: `perspective(1600px) translateX(${r * -100}vw) rotateY(${r * 20}deg)`,
-        opacity: 1,
-        edge: `1px 0 0 ${EDGE}`,
-      };
-    case "from-bottom":
-      return {
-        transform: `perspective(1600px) translateY(${r * vh}px) rotateX(${r * 24}deg)`,
-        opacity: 1,
-        edge: `0 -1px 0 ${EDGE}`,
-      };
-    case "from-top":
-      return {
-        transform: `perspective(1600px) translateY(${r * -vh}px) rotateX(${r * -24}deg)`,
-        opacity: 1,
-        edge: `0 1px 0 ${EDGE}`,
-      };
-    case "flip":
-      // A half turn around the vertical axis. The back face is hidden, so
-      // the scene appears once it passes edge-on and turns to face you.
-      return {
-        transform: `perspective(1800px) rotateY(${r * -180}deg) scale(${0.85 + 0.15 * e})`,
-        opacity: 1,
-        edge: `0 0 0 1px ${EDGE}`,
-        flip: true,
-      };
-    case "zoom-in":
-      // Grows out of the centre of the screen.
-      return {
-        transform: `scale(${0.08 + 0.92 * e})`,
-        opacity: Math.min(1, e * 3),
-        edge: `0 0 0 1px ${EDGE}`,
-      };
-    case "zoom-out":
-      // Starts far larger than the screen and settles back into view.
-      return { transform: `scale(${1 + 2.5 * r})`, opacity: e };
-    case "zoom":
-      return { transform: `scale(${0.72 + 0.28 * e})`, opacity: e };
-    case "drop":
-      return {
-        transform: `translateY(${r * -0.5 * vh}px) scale(${1 + 0.12 * r})`,
-        opacity: e,
-      };
-    case "fade":
-      return { transform: `translateY(${r * 40}px)`, opacity: e };
-    default:
-      return { transform: `translateY(${r * vh}px)`, opacity: 1 };
-  }
+// Every scene changes the same calm way (owner, 2026-12-06, replacing the
+// mixed swings, flips and zooms): the next scene rises over the current one,
+// which dims slightly and settles back. Nothing rotates or zooms.
+function coverStyle(p: number, vh: number): string {
+  return `translateY(${(1 - ease(p)) * vh}px)`;
 }
 
 /** Offset of `el` from the top of `inner`, ignoring transforms. */
@@ -264,7 +189,6 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
         return {
           el,
           inner,
-          effect: (el.dataset.effect as SceneEffect) || "rise",
           enter,
           settle,
           readStart,
@@ -312,17 +236,15 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
         if (j === i) {
           const p = j === 0 ? 1 : clamp((y - s.enter) / (s.settle - s.enter));
           const offset = clamp(y - s.readStart, 0, s.read);
-          const look = enterStyle(s.effect, p, vh);
           style.visibility = "visible";
-          style.transform = p >= 1 ? "none" : look.transform;
-          style.boxShadow = p < 1 && look.edge ? look.edge : "";
+          style.transform = p >= 1 ? "none" : coverStyle(p, vh);
+          style.boxShadow = p < 1 && j > 0 ? `0 -1px 0 ${EDGE}` : "";
           // While a scene is moving it reads as a card: rounded corners over
           // the dark backdrop (Sir, 2026-12-01: the incoming scene needs
           // contrast with the one it covers).
           style.borderRadius = p < 1 && j > 0 ? "14px" : "";
           stage.toggleAttribute("data-moving", p < 1 && j > 0);
-          style.backfaceVisibility = look.flip && p < 1 ? "hidden" : "";
-          style.opacity = String(look.opacity);
+          style.opacity = "1";
           s.inner.style.transform = `translateY(${-offset}px)`;
           setItems(s, p, offset);
           emit(s, s.dwell ? clamp((y - s.dwellStart) / s.dwell) : 1);
@@ -332,14 +254,9 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           if (prev) {
             if (p < 1) {
               const e = ease(p);
-              const fades =
-                s.effect === "zoom" ||
-                s.effect === "zoom-out" ||
-                s.effect === "fade" ||
-                s.effect === "drop";
               prev.el.style.visibility = "visible";
-              prev.el.style.transform = `scale(${1 - 0.08 * e})`;
-              prev.el.style.opacity = String(fades ? 1 - e : 1 - 0.6 * e);
+              prev.el.style.transform = `scale(${1 - 0.03 * e})`;
+              prev.el.style.opacity = String(1 - 0.35 * e);
               prev.el.style.borderRadius = `${Math.round(14 * e)}px`;
               prev.inner.style.transform = `translateY(${-prev.read}px)`;
               setItems(prev, 1, prev.read);

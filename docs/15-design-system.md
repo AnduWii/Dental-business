@@ -109,13 +109,10 @@ the most common AI-built look, so it was replaced with colours taken from the lo
 
 The team asked for the landing page to stop scrolling like a normal page.
 `src/components/landing/Scenes.tsx` turns each section into a full-screen
-scene: scroll position drives a timeline where the next scene comes in with a
-mixed move (fade, zoom in from the centre, zoom out from larger than the
-screen, slide from either side, rise from the bottom, drop from the top, a
-half flip), set per scene with the `effect` prop. The one-calm-move version of
-2026-12-06 morning was reversed the same day at Sir's request. Blocks inside a
-scene still do not fade or slide in on their own (2026-12-04). Scrolling up
-runs it backwards. The hero chat demo and the inbox
+scene: scroll position drives a timeline where the next scene rises over the
+last one, which dims slightly. Since 2026-12-06 (owner) every scene uses that
+one calm move; the mixed slides, flips and zooms are retired, and the text
+inside no longer comes in piece by piece. Scrolling up runs it backwards. The hero chat demo and the inbox
 arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
 in-page links and keyboard focus are mapped onto the timeline, and the mode
 is off without JavaScript or with prefers-reduced-motion. This goes past the
