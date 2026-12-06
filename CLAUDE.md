@@ -173,9 +173,9 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   only "Catchline" accented (`src/components/landing/Brand.tsx`), eyebrow labels removed, the
   product and "why choose" rows turned into tick lists, and the per-block fade/slide/3D entrances
   replaced by product-only motion (chat playback, inbox arrival, missed calls landing like
-  notifications, texts appearing in order). Scroll scenes kept, but since 2026-12-06 every scene
-  changes the same calm way (the next one rises over the last, which dims); the mixed 3D swings,
-  flips and zooms are gone (owner). Details in docs/15.
+  notifications, texts appearing in order). Scroll scenes kept, with a mixed transition per
+  scene (fade, zoom in, zoom out, slides, rise, drop, flip; restored 2026-12-06 afternoon at Sir's
+  request after a one-calm-move version that morning). Details in docs/15.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
