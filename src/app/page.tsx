@@ -297,7 +297,7 @@ export default function LandingPage() {
 
       <SceneStage>
         {/* Hero */}
-        <Scene effect="rise" className="bg-slate-50" dwell={4.5} dwellAtEnd>
+        <Scene className="bg-slate-50" dwell={4.5} dwellAtEnd>
           <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
             <div>
               <Reveal>
@@ -355,7 +355,7 @@ export default function LandingPage() {
         <OutnumberedScene />
 
         {/* The slogan statement */}
-        <Scene label="Why we exist" effect="zoom-in" className="bg-slate-50">
+        <Scene label="Why we exist" className="bg-slate-50">
           <section className="py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr] [&>*]:min-w-0">
               <Reveal>
@@ -391,7 +391,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Who it is for: the wider market (2026-12) */}
-        <Scene label="Who it's for" effect="from-bottom" className="bg-slate-50">
+        <Scene label="Who it's for" className="bg-slate-50">
           <section id="who" className="scroll-mt-20 border-t border-slate-200 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
               <div>
@@ -450,7 +450,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* How it works: one unanswered call, annotated */}
-        <Scene label="How it works" effect="from-bottom" className="bg-slate-50">
+        <Scene label="How it works" className="bg-slate-50">
           <section
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
@@ -483,7 +483,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The part your team sees */}
-        <Scene label="Your inbox" effect="flip" className="bg-white" dwell={0.8} dwellAtEnd>
+        <Scene label="Your inbox" className="bg-white" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-white py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
@@ -617,7 +617,7 @@ export default function LandingPage() {
         <LiveTodayScene />
 
         {/* The deal: dark pricing band */}
-        <Scene label="Pricing" effect="zoom-in" className="bg-brand-900">
+        <Scene label="Pricing" className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20 [&>*]:min-w-0">
             <div>
@@ -699,7 +699,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* About us */}
-        <Scene label="About us" effect="slide" className="bg-white">
+        <Scene label="About us" className="bg-white">
           <section id="about" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px] [&>*]:min-w-0">
               <div>
@@ -759,7 +759,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* FAQ */}
-        <Scene label="Questions" effect="from-bottom" className="bg-slate-50">
+        <Scene label="Questions" className="bg-slate-50">
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
@@ -814,7 +814,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Closing: talk to a person */}
-        <Scene label="Get in touch" effect="slide-left" className="bg-slate-50" dwell={0}>
+        <Scene label="Get in touch" className="bg-slate-50" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal>
