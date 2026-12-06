@@ -189,8 +189,18 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
     let view = vh;
     let frame = 0;
 
+    // Phones: measure against the large viewport (browser toolbars hidden),
+    // which is the state while scrolling down through a section. Measuring
+    // with the toolbars showing left a strip of empty space at the bottom of
+    // every section once they slid away (Sir, 2026-12-06).
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none";
+    document.body.appendChild(probe);
+
     const measure = () => {
-      vh = window.innerHeight;
+      mobile = window.innerWidth < 1024;
+      vh = mobile ? Math.max(window.innerHeight, probe.offsetHeight) : window.innerHeight;
       const header = document.querySelector<HTMLElement>("[data-site-header]");
       const hdr = header ? header.offsetHeight : 0;
       root.style.setProperty("--hdr", `${hdr}px`);
@@ -200,22 +210,37 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       // take more scroll).
       // Phones get a shorter transition (1.2 screens) so a flick does not
       // feel stuck between sections.
-      mobile = window.innerWidth < 1024;
-      const T = (mobile ? 1.2 : 1.8) * vh;
+      const T = (mobile ? 1.5 : 1.8) * vh;
+      // Phones: a short pause at the end of each section, so it sits still
+      // for a moment once read before the next one starts to come in (Sir,
+      // 2026-12-06: the next page showed before the old one was finished).
+      const hold = mobile ? 0.45 * vh : 0;
       let y = 0;
       const els = Array.from(
         stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
       );
       segs = els.map((el, i) => {
         const inner = el.firstElementChild as HTMLElement;
-        const read = Math.max(0, inner.offsetHeight - view);
+        let read = Math.max(0, inner.offsetHeight - view);
+        if (mobile && read > 0) {
+          // Stop reading where the content ends, not at the bottom of the
+          // section's padding, so the last thing on screen is the content
+          // (the hero demo sits whole at the bottom, no empty strip after
+          // the last line).
+          let bottom = 0;
+          inner.querySelectorAll<HTMLElement>("section *").forEach((n) => {
+            if (!n.offsetParent || n.offsetHeight === 0) return;
+            bottom = Math.max(bottom, offsetWithin(n, inner) + n.offsetHeight);
+          });
+          if (bottom > 0) read = Math.max(0, Math.min(read, bottom + 24 - view));
+        }
         const dwell = Number(el.dataset.dwell || 0) * vh;
         const dwellEnd = el.dataset.dwellEnd !== undefined;
         const enter = y;
         const settle = enter + (i === 0 ? 0 : T);
         const readStart = dwellEnd ? settle : settle + dwell;
         const dwellStart = dwellEnd ? settle + read : settle;
-        const end = settle + dwell + read;
+        const end = settle + dwell + read + (i === els.length - 1 ? 0 : hold);
         y = end;
         const items: Item[] = Array.from(
           el.querySelectorAll<HTMLElement>("[data-reveal]"),
@@ -387,6 +412,7 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
     stage.addEventListener("focusin", onFocus);
     return () => {
       ro.disconnect();
+      probe.remove();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.removeEventListener("click", onClick);
