@@ -67,6 +67,8 @@ export interface Conversation {
   reason: string | null;
   urgency_level: UrgencyLevel;
   booking_intent: BookingIntent;
+  // Added by migration 0006; absent (undefined) until it is applied.
+  preferred_time?: string | null;
   intake_complete: boolean;
   summary: string | null;
   last_message_at: string;

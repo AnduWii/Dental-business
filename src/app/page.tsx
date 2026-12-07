@@ -140,19 +140,19 @@ const DEMO_CHAT: ChatMessage[] = [
     fields: {
       name: "Dave Kowalski",
       reason: "Furnace out, no heat",
-      urgency: "Urgent, flagged",
+      urgency: "Urgent",
     },
   },
   {
     from: "clinic",
-    text: "Thanks, Dave. I've marked this urgent and let the team know. If a tech can make it today, when is someone home?",
+    text: "Thanks, Dave. I've marked this urgent and let the team know. What day and time would work best for a visit? The team will confirm.",
     meta: "Text assistant, team paged",
   },
   {
     from: "patient",
-    text: "We're home all afternoon.",
+    text: "Today if possible, we're home all afternoon.",
     meta: "",
-    fields: { booking: "Yes, today, afternoon" },
+    fields: { booking: "Yes", time: "Today, afternoon" },
   },
   {
     from: "staff",

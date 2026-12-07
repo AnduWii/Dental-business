@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { ConversationView } from "@/components/ConversationView";
+import { LeadBanner } from "@/components/LeadBanner";
 import { UrgencyBadge, StatusBadge, IntentBadge } from "@/components/ui/badges";
 import { formatPhone } from "@/lib/format";
 import type { Conversation, Message, Patient } from "@/lib/types";
@@ -38,6 +39,13 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
           optedOut={patient?.opted_out ?? false}
           initialMode={conversation.mode}
           initialMessages={messages ?? []}
+          banner={
+            <LeadBanner
+              preferredTime={conversation.preferred_time}
+              urgency={conversation.urgency_level}
+              reason={conversation.reason}
+            />
+          }
         />
       </div>
 
@@ -69,6 +77,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
               )}
             </dd>
           </div>
+          <Row label="Preferred time" value={conversation.preferred_time || "-"} />
           <div>
             <dt className="text-slate-500">Status</dt>
             <dd className="mt-1">

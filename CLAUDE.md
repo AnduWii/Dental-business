@@ -60,7 +60,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -201,6 +201,21 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
   (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
   AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
+- **Multilingual intake + preferred time + lead ring (2026-12-07):** the AI replies in the
+  caller's language (prompt LANGUAGE block; stored reason and preferred time stay in English for
+  the team), and once a caller wants to book it asks what day and time suits them (a preference
+  only; staff offer and confirm the slot, so the demo honesty rule holds). "Ask for a person"
+  also works in French, Spanish, Portuguese and Italian, with the confirmation in that language
+  (`src/lib/disclosure.ts`). The scripted fallback and the 911 keyword net stay English. A banner
+  over the thread shows Preferred time, Urgency and Reason, on the dashboard conversation page
+  (`src/components/LeadBanner.tsx`) and the hero demo. **Migration 0006 (`preferred_time`) is NOT
+  YET APPLIED**: until it is, the time is asked and sent in the front-desk page but not saved (the
+  write is separate and its error ignored). **Lead ring:** a caller's FIRST text fires one loud
+  ring (`FIRST_REPLY_TITLE` in `src/lib/alert-level.ts`: three double-rings, a long buzz on
+  Android, an amber banner and flashing tab title on the dashboard, a sticky push alert); later
+  texts and the intake summary only chime. Dashboard sound is now on by default (one click per
+  visit still needed by browsers). iPhones cannot vibrate or play a custom sound from a web app:
+  they get the system notification sound and haptic, and only once push is live (0005 + VAPID).
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and

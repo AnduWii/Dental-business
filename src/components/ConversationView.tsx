@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { formatPhone, formatDateTime } from "@/lib/format";
@@ -13,6 +13,8 @@ interface Props {
   optedOut: boolean;
   initialMode: ConversationMode;
   initialMessages: Message[];
+  /** Lead summary pinned between the header and the thread. */
+  banner?: ReactNode;
 }
 
 export function ConversationView({
@@ -22,6 +24,7 @@ export function ConversationView({
   optedOut,
   initialMode,
   initialMessages,
+  banner,
 }: Props) {
   const router = useRouter();
   const [messages, setMessages] = useState<Message[]>(initialMessages);
@@ -119,6 +122,8 @@ export function ConversationView({
           )}
         </div>
       </div>
+
+      {banner}
 
       {/* Messages */}
       <div className="scroll-area flex-1 space-y-3 overflow-y-auto bg-slate-50 px-6 py-5">

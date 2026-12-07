@@ -13,9 +13,12 @@ interface NotifyArgs {
   type: NotificationType;
   title: string;
   body: string;
+  // false = dashboard + device alerts only, no SMS page (used for the
+  // first-text ring, so the desk isn't texted twice for one lead).
+  sms?: boolean;
 }
 
-export async function notifyClinic({ clinic, conversationId, type, title, body }: NotifyArgs) {
+export async function notifyClinic({ clinic, conversationId, type, title, body, sms = true }: NotifyArgs) {
   const admin = createAdminClient();
 
   // 1) Always record an in-dashboard notification.
@@ -33,7 +36,7 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
   await pushToClinic({ clinicId: clinic.id, type, title, body, conversationId });
 
   // 2) SMS page to the front desk (the core "pager" alert).
-  if (clinic.notify_phone && clinic.twilio_number) {
+  if (sms && clinic.notify_phone && clinic.twilio_number) {
     const smsBody = `${title}\n${body}\n\nOpen: ${env.appUrl()}/conversations/${conversationId}`;
     try {
       await sendSms({

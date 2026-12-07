@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { humanHandoffReply, wantsHuman } from "@/lib/disclosure";
+import { handoffLanguage, humanHandoffReply, wantsHuman } from "@/lib/disclosure";
 
 describe("wantsHuman", () => {
   it.each([
@@ -32,5 +32,34 @@ describe("humanHandoffReply", () => {
     const r = humanHandoffReply("Northfield Heating");
     expect(r).toBe("Got it. Someone from Northfield Heating will text or call you back.");
     expect(r).not.toMatch(/\b(ai|automated|bot|assistant)\b/i);
+  });
+});
+
+describe("handoff in other languages", () => {
+  it.each([
+    ["Je veux parler à une personne", "fr"],
+    ["Êtes-vous un robot ?", "fr"],
+    ["est-ce que je peux parler avec quelqu'un", "fr"],
+    ["Quiero hablar con una persona", "es"],
+    ["¿Eres un robot?", "es"],
+    ["Posso falar com alguém?", "pt"],
+    ["Você é um robô?", "pt"],
+    ["Vorrei parlare con una persona", "it"],
+  ])("hands %j to the team in %s", (msg, lang) => {
+    expect(wantsHuman(msg)).toBe(true);
+    expect(handoffLanguage(msg)).toBe(lang);
+  });
+
+  it.each(["Mi caldaia è rotta", "J'ai mal à une dent", "Tengo dolor de muelas", "Estou com dor"])(
+    "does not trigger on %j",
+    (msg) => expect(wantsHuman(msg)).toBe(false),
+  );
+
+  it("confirms the handoff in the caller's language", () => {
+    expect(humanHandoffReply("Northfield", "fr")).toContain("Northfield");
+    expect(humanHandoffReply("Northfield", "es")).toMatch(/^Entendido/);
+    for (const lang of ["fr", "es", "pt", "it"] as const) {
+      expect(humanHandoffReply("X", lang)).not.toMatch(/\u2014|\b(ia|ai|bot|robot|robô)\b/i);
+    }
   });
 });

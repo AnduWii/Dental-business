@@ -8,14 +8,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { env } from "@/lib/env";
 import type { NotificationType } from "@/lib/types";
 
-export type AlertLevel = "emergency" | "call" | "message";
-
-// How loud each kind of alert should be. Shared with the in-page sounds.
-export function alertLevel(type: NotificationType): AlertLevel {
-  if (type === "emergency") return "emergency";
-  if (type === "new_message") return "message";
-  return "call"; // missed_call, new_lead
-}
+import { alertLevel } from "@/lib/alert-level";
+export { alertLevel, type AlertLevel } from "@/lib/alert-level";
 
 export function pushConfigured(): boolean {
   return Boolean(env.vapidPublicKey() && env.vapidPrivateKey());
@@ -46,7 +40,7 @@ export async function pushToClinic(args: {
       .eq("clinic_id", args.clinicId);
     if (!subs?.length) return;
 
-    const level = alertLevel(args.type);
+    const level = alertLevel(args.type, args.title);
     const payload = JSON.stringify({
       title: args.title,
       body: args.body,
@@ -61,7 +55,7 @@ export async function pushToClinic(args: {
           await webpush.sendNotification(
             { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
             payload,
-            { TTL: 60 * 60, urgency: level === "emergency" ? "high" : "normal" },
+            { TTL: 60 * 60, urgency: level === "emergency" || level === "lead" ? "high" : "normal" },
           );
         } catch (err: unknown) {
           const code = (err as { statusCode?: number }).statusCode;

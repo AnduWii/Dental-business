@@ -22,10 +22,43 @@ const HUMAN_PHRASES = new RegExp(
   "i",
 );
 
-export function wantsHuman(body: string): boolean {
-  return HUMAN_WORDS.test(body) || HUMAN_PHRASES.test(body);
+// The same asks in the most common other languages texted in Ontario.
+// The AI replies in the caller's language; this keeps the handoff working
+// in those languages too (and in the scripted fallback).
+const OTHER_LANGUAGES: Record<Exclude<HandoffLanguage, "en">, RegExp> = {
+  // No \b next to accented letters: JS treats them as non-word characters.
+  fr: /\b(parler|discuter)\s+(à|a|avec)\s+(une?\s+)?(vraie?\s+)?(personne|humain|quelqu'?un|employ)|(êtes|etes)[-\s]vous\s+(un\s+|une\s+)?(robot|bot|humain|personne|ia)|\bvraie\s+personne/i,
+  es: /\bhablar\s+con\s+(una\s+|un\s+)?(persona|humano|alguien|empleado)|\b(eres|es)\s+(un\s+|una\s+)?(robot|bot|humano|persona|ia)\b|\bpersona\s+real\b/i,
+  pt: /\bfalar\s+com\s+(uma\s+|um\s+)?(pessoa|humano|algu|atendente)|(^|\s)(é|e|voc[êe]\s+é)\s+(um\s+)?(rob[ôo]|bot|humano)|\bpessoa\s+real\b/i,
+  it: /\bparlare\s+con\s+(una\s+|un\s+)?(persona|umano|qualcuno|operatore)|\bsei\s+(un\s+)?(robot|bot|umano)\b|\bpersona\s+vera\b/i,
+};
+
+export type HandoffLanguage = "en" | "fr" | "es" | "pt" | "it";
+
+// Which language the ask was in, or null if it isn't a handoff ask.
+export function handoffLanguage(body: string): HandoffLanguage | null {
+  if (HUMAN_WORDS.test(body) || HUMAN_PHRASES.test(body)) return "en";
+  for (const [lang, re] of Object.entries(OTHER_LANGUAGES)) {
+    if (re.test(body)) return lang as HandoffLanguage;
+  }
+  return null;
 }
 
-export function humanHandoffReply(clinicName: string): string {
-  return `Got it. Someone from ${clinicName} will text or call you back.`;
+export function wantsHuman(body: string): boolean {
+  return handoffLanguage(body) !== null;
+}
+
+export function humanHandoffReply(clinicName: string, lang: HandoffLanguage = "en"): string {
+  switch (lang) {
+    case "fr":
+      return `C'est noté. Quelqu'un de ${clinicName} vous écrira ou vous appellera.`;
+    case "es":
+      return `Entendido. Alguien de ${clinicName} le escribirá o le llamará.`;
+    case "pt":
+      return `Entendido. Alguém da ${clinicName} vai mandar mensagem ou ligar para você.`;
+    case "it":
+      return `Ricevuto. Qualcuno di ${clinicName} le scriverà o la chiamerà.`;
+    default:
+      return `Got it. Someone from ${clinicName} will text or call you back.`;
+  }
 }

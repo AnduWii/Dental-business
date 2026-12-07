@@ -6,7 +6,9 @@
 //   2. the reason for calling
 //   3. how urgent it is
 //   4. whether they want to book
-// ...then hand off to the human front desk. This is NOT an AI receptionist:
+//   5. if they want to book, the day and time they'd prefer (a preference
+//      only; a staff member offers and confirms the real slot)
+// ...in whatever language the caller writes in, then hand off to the human front desk. This is NOT an AI receptionist:
 // it never books, never quotes prices, never gives clinical advice.
 //
 // It is provider-agnostic (OpenAI by default, Anthropic optional) and
@@ -30,6 +32,8 @@ export interface IntakeContext {
     reason: string | null;
     urgency_level: UrgencyLevel;
     booking_intent: BookingIntent;
+    // Optional so callers that predate migration 0006 still type-check.
+    preferred_time?: string | null;
   };
 }
 
@@ -40,12 +44,19 @@ export interface IntakeResult {
     reason: string | null;
     urgency_level: UrgencyLevel;
     booking_intent: BookingIntent;
+    preferred_time: string | null;
     intake_complete: boolean;
   };
   emergency: boolean;
 }
 
 const URGENCY_VALUES: UrgencyLevel[] = ["unknown", "low", "medium", "high", "emergency"];
+// Intents where the caller wants an appointment, so we ask when suits them.
+const BOOKING_INTENTS: BookingIntent[] = ["new_patient", "existing_patient", "reschedule"];
+export function wantsBooking(intent: BookingIntent): boolean {
+  return BOOKING_INTENTS.includes(intent);
+}
+
 const INTENT_VALUES: BookingIntent[] = [
   "unknown",
   "new_patient",
@@ -93,7 +104,20 @@ function systemPrompt(clinicName: string): string {
     `  2. the reason they're calling`,
     `  3. how urgent it is`,
     `  4. whether they'd like to book an appointment`,
+    `  5. if they want to book: what day and time would suit them best`,
     `Then tell them a team member will text or call them back shortly.`,
+    ``,
+    `LANGUAGE:`,
+    `- Always reply in the language the caller writes in (for example French, Spanish, Portuguese,`,
+    `  Italian, German, Polish, Russian, Ukrainian, Punjabi, Hindi, Urdu, Gujarati, Tamil, Bengali,`,
+    `  Mandarin, Cantonese, Tagalog, Vietnamese, Korean, Japanese, Arabic, Persian, Turkish, Greek).`,
+    `  If they switch languages, switch with them. Match their script (e.g. Punjabi in Gurmukhi,`,
+    `  Chinese in the characters they use). If a message is too short to tell, keep the language`,
+    `  of the conversation so far, otherwise English.`,
+    `- Use the same tone and rules in every language: short, warm, plain, no em dashes.`,
+    `- The stored fields (caller_name, reason, preferred_time) are read by the team, so write reason`,
+    `  and preferred_time in ENGLISH no matter what language the caller uses. Keep caller_name as`,
+    `  they wrote it.`,
     ``,
     `RULES:`,
     `- You are texting. Keep every reply short (1-2 sentences), friendly and natural.`,
@@ -101,14 +125,21 @@ function systemPrompt(clinicName: string): string {
     `  and never give yourself a name. If asked who or what you are, say a team member will text or call them shortly.`,
     `- Ask ONE thing at a time. Don't interrogate.`,
     `- NEVER give medical or dental advice, diagnose, or suggest treatment.`,
-    `- NEVER quote prices and NEVER confirm a specific appointment date or time. The front desk does that.`,
+    `- NEVER quote prices and NEVER confirm, offer or suggest a specific appointment date or time.`,
+    `  The front desk does that.`,
+    `- Once they say they want to book, ask what day and time would work best for them, and say`,
+    `  the team will confirm. Their answer is only a preference: do not say it is booked, held or`,
+    `  available. Save it in preferred_time as a short English summary, for example`,
+    `  "Today, afternoon", "Tue or Wed morning", "Weekdays after 5pm", "Any time". If they don't`,
+    `  want to book, or it is an emergency, skip this question and leave preferred_time null.`,
     `- If it sounds like a real emergency (severe bleeding that won't stop, facial swelling`,
     `  affecting breathing or swallowing, trauma, a knocked-out tooth, loss of consciousness),`,
     `  tell them to call 911 or go to the nearest emergency room now, and say you're alerting`,
     `  the clinic immediately. Set urgency_level to "emergency".`,
-    `- Once you have name + reason + urgency + booking intent, set intake_complete to true and`,
-    `  send a brief closing message ("Thanks {name}, someone from our team will text or call`,
-    `  you back shortly to get you booked in.").`,
+    `- Once you have name + reason + urgency + booking intent (and, if they want to book, their`,
+    `  preferred day and time), set intake_complete to true and send a brief closing message in`,
+    `  their language ("Thanks {name}, someone from our team will text or call you back shortly`,
+    `  to confirm a time.").`,
     `- Write plainly. Do not use em dashes; use commas, periods, or parentheses instead.`,
     `- Don't repeat questions you already have answers to.`,
   ].join("\n");
@@ -121,8 +152,16 @@ const SCHEMA_FIELDS = {
   reason: "string or null, short summary of why they're calling",
   urgency_level: `one of ${URGENCY_VALUES.join(", ")}`,
   booking_intent: `one of ${INTENT_VALUES.join(", ")}`,
-  intake_complete: "boolean, true once name, reason, urgency and booking intent are known",
+  preferred_time: "string or null, the day and time they'd prefer, a short English summary",
+  intake_complete: "boolean, true once name, reason, urgency, booking intent (and a preferred time if booking) are known",
 };
+
+// A preference, not a booking: keep it short and single-line for the banner.
+function cleanTime(v: unknown): string | null {
+  if (typeof v !== "string") return null;
+  const t = v.replace(/\s+/g, " ").trim().slice(0, 80);
+  return t || null;
+}
 
 function coerce(raw: any, ctx: IntakeContext): IntakeResult {
   const urgency: UrgencyLevel = URGENCY_VALUES.includes(raw?.urgency_level)
@@ -145,6 +184,7 @@ function coerce(raw: any, ctx: IntakeContext): IntakeResult {
       reason: raw?.reason ?? ctx.current.reason,
       urgency_level: emergency ? "emergency" : urgency,
       booking_intent: intent,
+      preferred_time: cleanTime(raw?.preferred_time) ?? ctx.current.preferred_time ?? null,
       intake_complete: Boolean(raw?.intake_complete),
     },
     emergency,
@@ -184,6 +224,7 @@ async function runOpenAI(ctx: IntakeContext, key: string): Promise<IntakeResult>
               reason: { type: ["string", "null"] },
               urgency_level: { type: "string", enum: URGENCY_VALUES },
               booking_intent: { type: "string", enum: INTENT_VALUES },
+              preferred_time: { type: ["string", "null"] },
               intake_complete: { type: "boolean" },
             },
             required: [
@@ -192,6 +233,7 @@ async function runOpenAI(ctx: IntakeContext, key: string): Promise<IntakeResult>
               "reason",
               "urgency_level",
               "booking_intent",
+              "preferred_time",
               "intake_complete",
             ],
           },
@@ -237,6 +279,7 @@ async function runAnthropic(ctx: IntakeContext, key: string): Promise<IntakeResu
               reason: { type: ["string", "null"] },
               urgency_level: { type: "string", enum: URGENCY_VALUES },
               booking_intent: { type: "string", enum: INTENT_VALUES },
+              preferred_time: { type: ["string", "null"] },
               intake_complete: { type: "boolean" },
             },
             required: ["reply", "urgency_level", "booking_intent", "intake_complete"],
@@ -262,27 +305,37 @@ function runFallback(ctx: IntakeContext): IntakeResult {
   const lastText = lastPatient?.body?.trim() || "";
   const emergency = detectEmergencyText(lastText) || current.urgency_level === "emergency";
 
-  const fields = { ...current };
+  const asked = (re: RegExp) => history.some((t) => t.role === "assistant" && re.test(t.body));
+  const askedName = asked(/your name|who do we have/i);
+  const askedReason = asked(/what can we help|reason|calling about/i);
+  const askedBooking = asked(/like us to book/i);
+  const askedTime = asked(/day and time/i);
 
-  // Naive capture: first patient message after we asked their name = name.
-  const askedName = history.some(
-    (t) => t.role === "assistant" && /your name|who do we have/i.test(t.body),
-  );
-  const askedReason = history.some(
-    (t) => t.role === "assistant" && /what can we help|reason|calling about/i.test(t.body),
-  );
+  let caller_name = current.caller_name;
+  let reason = current.reason;
+  let booking_intent = current.booking_intent;
+  let preferred_time = current.preferred_time ?? null;
 
-  let caller_name = fields.caller_name;
-  let reason = fields.reason;
-  if (!caller_name && askedName && lastText && history.length >= 2) caller_name = extractName(lastText);
-  else if (!reason && askedReason && lastText) reason = lastText.slice(0, 280);
+  // Each inbound text answers exactly one question: the one we asked last.
+  if (!caller_name && askedName && lastText && history.length >= 2) {
+    caller_name = extractName(lastText);
+  } else if (caller_name && !reason && askedReason && lastText) {
+    reason = lastText.slice(0, 280);
+  } else if (caller_name && reason && booking_intent === "unknown" && askedBooking && lastText) {
+    if (/\b(yes|yeah|yep|yup|book|appointment|sure|please)\b/i.test(lastText)) booking_intent = "new_patient";
+    else if (/\b(no|nope|not|just|question)\b/i.test(lastText)) booking_intent = "question";
+  } else if (wantsBooking(booking_intent) && !preferred_time && askedTime && lastText) {
+    preferred_time = cleanTime(lastText);
+  }
+
+  const base = { ...current, caller_name, reason, booking_intent, preferred_time };
 
   if (emergency) {
     return {
       reply:
         "This sounds urgent. If it's a medical emergency please call 911 or go to the nearest " +
         "emergency room now. I'm alerting our team right away.",
-      fields: { ...fields, caller_name, reason, urgency_level: "emergency", intake_complete: true },
+      fields: { ...base, urgency_level: "emergency", intake_complete: true },
       emergency: true,
     };
   }
@@ -293,21 +346,18 @@ function runFallback(ctx: IntakeContext): IntakeResult {
     reply = `Thanks for getting back to us! Who do we have the pleasure of texting with?`;
   } else if (!reason) {
     reply = `Thanks, ${caller_name}! What can we help you with today?`;
-  } else if (current.booking_intent === "unknown") {
+  } else if (booking_intent === "unknown") {
     reply = `Got it. Would you like us to book you an appointment? (yes / no)`;
-    if (/\b(yes|yeah|yep|book|appointment|sure)\b/i.test(lastText))
-      fields.booking_intent = "new_patient";
-    else if (/\b(no|not|just|question)\b/i.test(lastText)) fields.booking_intent = "question";
+  } else if (wantsBooking(booking_intent) && !preferred_time) {
+    reply = `Great. What day and time would work best for you? Our team will confirm the exact time.`;
   } else {
-    reply = `Perfect, thanks, ${caller_name}. Someone from our team will text or call you back shortly to help.`;
+    reply = wantsBooking(booking_intent)
+      ? `Perfect, thanks, ${caller_name}. Someone from our team will text or call you back shortly to confirm a time.`
+      : `Perfect, thanks, ${caller_name}. Someone from our team will text or call you back shortly to help.`;
     intake_complete = true;
   }
 
-  return {
-    reply,
-    fields: { ...fields, caller_name, reason, intake_complete },
-    emergency: false,
-  };
+  return { reply, fields: { ...base, intake_complete }, emergency: false };
 }
 
 // ---------------------------------------------------------------------

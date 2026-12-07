@@ -2,19 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { playAlert, unlockAlertSound, type AlertLevel } from "@/lib/alert-sounds";
+import Link from "next/link";
+import { playAlert, unlockAlertSound, vibrateAlert } from "@/lib/alert-sounds";
+import { alertLevel } from "@/lib/alert-level";
 
 // Live alerts for the dashboard: rings when a missed call, lead, emergency or
-// reply lands (sound set by urgency), and lets staff turn on pop-up alerts
-// on this phone or computer. Mounted once in the dashboard layout.
+// reply lands (sound set by src/lib/alert-level.ts; a new lead's first text
+// gets the loud ring), buzzes the device where the browser allows it, shows
+// a banner and flashes the tab title until someone looks. Also lets staff
+// turn on pop-up alerts on this phone or computer. Mounted once in the
+// dashboard layout.
 
 const SOUND_KEY = "catchline:alert-sound";
 
-function levelFor(type: string): AlertLevel {
-  if (type === "emergency") return "emergency";
-  if (type === "new_message") return "message";
-  return "call";
-}
 
 function urlBase64ToUint8Array(base64: string): Uint8Array {
   const padding = "=".repeat((4 - (base64.length % 4)) % 4);
@@ -29,15 +29,16 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
   const [push, setPush] = useState<PushState>("off");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  const [flash, setFlash] = useState<{ title: string; body: string; href: string; urgent: boolean } | null>(null);
   const soundRef = useRef(false);
   soundRef.current = sound;
 
-  // Restore the sound preference. Browsers still need one click per visit
-  // before audio can play, so the first click anywhere unlocks it.
+  // Sound is on unless staff turned it off. Browsers still need one click per
+  // visit before audio can play, so the first click anywhere unlocks it.
   useEffect(() => {
-    let wanted = false;
+    let wanted = true;
     try {
-      wanted = localStorage.getItem(SOUND_KEY) === "on";
+      wanted = localStorage.getItem(SOUND_KEY) !== "off";
     } catch {}
     if (!wanted) return;
     const unlock = async () => {
@@ -75,9 +76,25 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "notifications", filter: `clinic_id=eq.${clinicId}` },
         (payload) => {
-          const row = payload.new as { type?: string; channel?: string };
-          if (row.channel !== "dashboard" || !soundRef.current) return;
-          playAlert(levelFor(row.type || ""));
+          const row = payload.new as {
+            type?: string;
+            channel?: string;
+            title?: string | null;
+            body?: string | null;
+            conversation_id?: string | null;
+          };
+          if (row.channel !== "dashboard") return;
+          const level = alertLevel(row.type || "", row.title);
+          if (soundRef.current) playAlert(level);
+          if (level !== "message") {
+            vibrateAlert(level);
+            setFlash({
+              title: row.title || "New alert",
+              body: row.body || "",
+              href: row.conversation_id ? `/conversations/${row.conversation_id}` : "/notifications",
+              urgent: level === "emergency",
+            });
+          }
         },
       )
       .subscribe();
@@ -86,12 +103,28 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
     };
   }, [clinicId]);
 
+  // Flash the tab title while a loud alert is waiting, so it shows from
+  // another tab too. Stops when the banner is dismissed.
+  useEffect(() => {
+    if (!flash) return;
+    const original = document.title;
+    let on = false;
+    const id = window.setInterval(() => {
+      on = !on;
+      document.title = on ? `(!) ${flash.title}` : original;
+    }, 1000);
+    return () => {
+      window.clearInterval(id);
+      document.title = original;
+    };
+  }, [flash]);
+
   const toggleSound = useCallback(async () => {
     const next = !sound;
     if (next) {
       const ok = await unlockAlertSound();
       if (!ok) return setNote("This browser can't play alert sounds.");
-      playAlert("call");
+      playAlert("lead");
     }
     setSound(next);
     try {
@@ -156,6 +189,32 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
     "rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 disabled:opacity-50";
 
   return (
+    <>
+    {flash && (
+      <div
+        role="alert"
+        className={`flex flex-wrap items-center gap-3 border-b px-6 py-3 text-sm ${
+          flash.urgent ? "border-red-300 bg-red-50 text-red-900" : "border-signal-500/40 bg-amber-50 text-brand-900"
+        }`}
+      >
+        <span className="font-semibold">{flash.title}</span>
+        {flash.body && <span className="min-w-0 flex-1 truncate">{flash.body}</span>}
+        <Link
+          href={flash.href}
+          onClick={() => setFlash(null)}
+          className="rounded-md bg-brand-900 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-brand-700"
+        >
+          Open
+        </Link>
+        <button
+          type="button"
+          onClick={() => setFlash(null)}
+          className="text-xs text-slate-600 underline-offset-2 transition-colors duration-150 hover:underline"
+        >
+          Dismiss
+        </button>
+      </div>
+    )}
     <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-white px-6 py-2 text-xs text-slate-600">
       <span className="mr-1 font-medium text-slate-700">Alerts</span>
       <button type="button" onClick={toggleSound} className={btn} aria-pressed={sound}>
@@ -178,5 +237,6 @@ export function AlertCenter({ clinicId, vapidKey }: { clinicId: string; vapidKey
       {push === "unsupported" && <span>This browser can&apos;t show pop-up alerts.</span>}
       {note && <span className="text-slate-500">{note}</span>}
     </div>
+    </>
   );
 }

@@ -6,14 +6,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 // at a readable pace, each time it comes into view (owner, 2026-12-07: no
 // longer tied to scrolling) (typing dots, then each text with its timestamp and
 // delivery state), and the lead fields the front desk receives fill in as the
-// caller answers. Every bubble keeps its space from the start, so nothing
-// below it jumps.
+// caller answers. A banner over the thread (owner, 2026-12-07) shows the
+// front desk's key facts as they arrive: preferred day and time, urgency,
+// and the reason for calling. Every bubble keeps its space from the start,
+// so nothing below it jumps.
 //
 // Fallbacks (docs/15): without JavaScript the hidden state never applies (it
 // is keyed on html.js), and under prefers-reduced-motion the finished
 // conversation is shown at once with no typing and no transitions.
 
-export type LeadField = "name" | "reason" | "urgency" | "booking";
+export type LeadField = "name" | "reason" | "urgency" | "booking" | "time";
 
 export type ChatMessage = {
   from: "clinic" | "patient" | "staff";
@@ -180,6 +182,32 @@ export function ChatPlayback({
           {urgent ? "Urgent" : "Missed call"}
         </span>
       </div>
+
+      {/* Lead banner: the key facts, over the thread */}
+      <dl className="flex flex-wrap gap-x-5 gap-y-1.5 border-b border-white/10 bg-brand-900 px-4 py-2.5 text-[12px] leading-snug">
+        {(
+          [
+            ["Preferred time", "time"],
+            ["Urgency", "urgency"],
+            ["Reason", "reason"],
+          ] as const
+        ).map(([label, key]) => (
+          <div key={key} className="flex items-baseline gap-1.5">
+            <dt className="text-slate-400">{label}</dt>
+            <dd
+              className={`font-medium transition-colors duration-300 ${
+                fields[key]
+                  ? key === "urgency"
+                    ? "text-red-300"
+                    : "text-white"
+                  : "text-slate-500"
+              }`}
+            >
+              {fields[key] || "Waiting"}
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Thread */}
       <div className="relative flex flex-col gap-3 bg-[#13283d] p-4">

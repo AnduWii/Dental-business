@@ -5,8 +5,10 @@
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
+// Same patterns as VIBRATION in src/lib/alert-sounds.ts.
 const VIBRATE = {
   emergency: [400, 150, 400, 150, 400, 150, 400],
+  lead: [500, 200, 500, 200, 500, 200, 500],
   call: [250, 120, 250],
   message: [120],
 };
@@ -26,8 +28,9 @@ self.addEventListener("push", (event) => {
       badge: "/icon.png",
       tag: data.tag,
       renotify: Boolean(data.tag),
-      // Emergencies stay on screen until someone acts on them.
-      requireInteraction: level === "emergency",
+      // Emergencies and new leads stay on screen until someone taps them.
+      requireInteraction: level === "emergency" || level === "lead",
+      silent: false,
       vibrate: VIBRATE[level] || VIBRATE.call,
       data: { url: data.url || "/notifications" },
     }),
