@@ -112,8 +112,9 @@ The team asked for the landing page to stop scrolling like a normal page.
 scene: scroll position drives a timeline where the next scene rises over the
 last one, which dims slightly. Since 2026-12-06 (owner) every scene uses that
 one calm move; the mixed slides, flips and zooms are retired, and the text
-inside no longer comes in piece by piece. Scrolling up runs it backwards. The hero chat demo and the inbox
-arrival are tied to scroll too. Native scrolling is kept (no wheel hijacking),
+inside no longer comes in piece by piece. Scrolling up runs it backwards. The inbox arrival is tied to scroll.
+The hero chat demo plays on its own at reading pace when it comes into view
+(owner, 2026-12-07), with a Replay link at the end. Native scrolling is kept (no wheel hijacking),
 in-page links and keyboard focus are mapped onto the timeline, and the mode
 is off without JavaScript or with prefers-reduced-motion. This goes past the
 "no scroll-jacking / no parallax" spirit of this document on purpose.

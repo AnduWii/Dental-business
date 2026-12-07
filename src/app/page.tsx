@@ -297,7 +297,7 @@ export default function LandingPage() {
 
       <SceneStage>
         {/* Hero */}
-        <Scene className="bg-slate-50" dwell={4.5} dwellAtEnd>
+        <Scene className="bg-slate-50">
           <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
             <div>
               <Reveal>
