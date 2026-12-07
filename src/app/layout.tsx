@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: BRAND.name,
   },
+  // Google Search Console ownership check (2026-12-07). Public by design;
+  // removing it un-verifies the site in Search Console.
+  verification: { google: "yfWOTHuHj-j-yyCqiPxIw9h5CsVZ2hNgd9b6Mx4AtoI" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
