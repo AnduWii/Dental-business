@@ -84,7 +84,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What if the caller is on a landline?",
-    a: "Landlines cannot receive texts, so the text-back will not reach them. The call still lands in your missed-call log with the number and time, so your team can see it and call back. In practice most people calling a business today are on a cell phone.",
+    a: "Nothing changes on your end. The call still shows up in your missed-call log with the number and time, so your team can call them back the way they would today. The one difference is that a landline can't receive a text, so that caller won't get the text-back.",
   },
   {
     q: "Which phone systems does it work with?",
