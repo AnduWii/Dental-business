@@ -298,15 +298,17 @@ export default function LandingPage() {
       <SceneStage>
         {/* Hero */}
         <Scene className="bg-slate-50">
-          <section className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-16 px-8 pb-20 pt-24 md:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
-            <div>
+          {/* Stacked like withpower.com (owner, 2026-12-12): the pitch is
+          centered on top, the demo plays full width underneath. */}
+          <section className="mx-auto max-w-[1080px] xl:max-w-[1240px] px-8 pb-20 pt-20 sm:pt-24">
+            <div className="mx-auto max-w-[46rem] text-center">
               <Reveal>
-                <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[58px]">
+                <h1 className="font-display text-[44px] leading-[1.04] tracking-[-0.01em] text-brand-900 sm:text-[64px]">
                   Book the jobs behind the calls you miss
                 </h1>
               </Reveal>
               <Reveal className="mt-6">
-                <p className="max-w-[32em] text-lg leading-relaxed text-slate-600">
+                <p className="mx-auto max-w-[34em] text-lg leading-relaxed text-slate-600 sm:text-xl">
                   When nobody can pick up, <Brand /> texts the caller back
                   within seconds, finds out what they need, and pages your
                   team, so they book with you instead of the next name on
@@ -314,7 +316,7 @@ export default function LandingPage() {
                 </p>
               </Reveal>
               <Reveal className="mt-8">
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap justify-center gap-3">
                   <Link
                     href="/signup"
                     className="rounded-md bg-brand-600 px-6 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
@@ -333,7 +335,7 @@ export default function LandingPage() {
 
             {/* Live recovery card: the conversation plays itself out on arrival.
             The AI flags and pages; a person offers the time (it never books). */}
-            <Reveal className="relative">
+            <Reveal className="relative mx-auto mt-14 max-w-[44rem]">
               <div
                 aria-hidden="true"
                 className="absolute inset-0 translate-x-3 translate-y-3 rounded-lg border border-brand-100 bg-brand-50"
@@ -355,7 +357,7 @@ export default function LandingPage() {
         <OutnumberedScene />
 
         {/* The slogan statement */}
-        <Scene label="Why we exist" className="bg-slate-50">
+        <Scene className="bg-slate-50">
           <section className="py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 items-center gap-12 px-8 md:grid-cols-[1.15fr_0.85fr] [&>*]:min-w-0">
               <Reveal>
@@ -391,7 +393,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Who it is for: the wider market (2026-12) */}
-        <Scene label="Who it's for" className="bg-slate-50">
+        <Scene className="bg-slate-50">
           <section id="who" className="scroll-mt-20 border-t border-slate-200 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] [&>*]:min-w-0">
               <div>
@@ -450,7 +452,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* How it works: one unanswered call, annotated */}
-        <Scene label="How it works" className="bg-slate-50">
+        <Scene className="bg-slate-50">
           <section
             id="how-it-works"
             className="scroll-mt-20 border-t border-slate-200 py-24"
@@ -483,7 +485,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* The part your team sees */}
-        <Scene label="Your inbox" className="bg-white" dwell={0.8} dwellAtEnd>
+        <Scene className="bg-white" dwell={0.8} dwellAtEnd>
           <section className="border-y border-slate-200 bg-white py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] items-center gap-14 px-8 md:grid-cols-[0.9fr_1.1fr] lg:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
@@ -617,7 +619,7 @@ export default function LandingPage() {
         <LiveTodayScene />
 
         {/* The deal: dark pricing band */}
-        <Scene label="Pricing" className="bg-brand-900">
+        <Scene className="bg-brand-900">
           <section id="pricing" className="scroll-mt-20 bg-brand-900 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-14 px-8 md:grid-cols-[1.05fr_0.95fr] lg:gap-20 [&>*]:min-w-0">
             <div>
@@ -699,7 +701,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* About us */}
-        <Scene label="About us" className="bg-white">
+        <Scene className="bg-white">
           <section id="about" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] grid-cols-1 gap-14 px-8 md:grid-cols-[0.85fr_1.15fr] xl:max-w-[1240px] [&>*]:min-w-0">
               <div>
@@ -759,7 +761,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* FAQ */}
-        <Scene label="Questions" className="bg-slate-50">
+        <Scene className="bg-slate-50">
           <section id="questions" className="scroll-mt-20 py-24">
             <div className="mx-auto grid max-w-[1080px] xl:max-w-[1240px] gap-12 px-8 md:grid-cols-[0.75fr_1.25fr] [&>*]:min-w-0">
               <div>
@@ -814,7 +816,7 @@ export default function LandingPage() {
         </Scene>
 
         {/* Closing: talk to a person */}
-        <Scene label="Get in touch" className="bg-slate-50" dwell={0}>
+        <Scene className="bg-slate-50" dwell={0}>
           <section className="border-t border-slate-200 bg-slate-50 py-20">
             <div className="mx-auto mb-14 max-w-[1080px] xl:max-w-[1240px] px-8">
               <Reveal>

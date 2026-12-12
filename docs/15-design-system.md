@@ -70,8 +70,10 @@ the most common AI-built look, so it was replaced with colours taken from the lo
 
 ## Layout
 - Avoid perfectly symmetrical, repetitive marketing card grids. No three-card "feature deck."
-- Prefer asymmetric, editorial compositions (a two-column hero, a left-aligned statement, a
+- Prefer asymmetric, editorial compositions below the fold (a left-aligned statement, a
   text-plus-action split).
+- The hero is the exception (owner, 2026-12-12, modelled on withpower.com): headline, line and
+  buttons centered on top, the live chat demo centered underneath at about 44rem wide.
 - Functional product surfaces (for example a dashboard KPI strip) may use a consistent grid; the
   anti-symmetry rule targets marketing and content sections.
 
