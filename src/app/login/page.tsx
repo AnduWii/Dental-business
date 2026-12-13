@@ -1,4 +1,6 @@
 import { AuthForm } from "@/components/AuthForm";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { SiteFooter } from "@/components/site/SiteFooter";
 
 export const dynamic = "force-dynamic";
 
@@ -14,8 +16,12 @@ export default async function LoginPage({
       : "";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-100 px-6 py-12">
-      <AuthForm initialMode="signin" initialError={initialError} />
+    <main className="flex min-h-screen flex-col bg-slate-50">
+      <SiteHeader cta={false} />
+      <div className="flex flex-1 items-start justify-center px-6 py-16 sm:py-20">
+        <AuthForm initialMode="signin" initialError={initialError} />
+      </div>
+      <SiteFooter />
     </main>
   );
 }

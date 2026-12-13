@@ -10,7 +10,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, EMPTY_TWIML } from "@/lib/twilio";
 import { runIntake, type IntakeTurn } from "@/lib/ai/intake";
 import { notifyClinic } from "@/lib/notify";
-import { wantsHuman, humanHandoffReply } from "@/lib/disclosure";
+import { handoffLanguage, humanHandoffReply } from "@/lib/disclosure";
+import { FIRST_REPLY_TITLE } from "@/lib/alert-level";
 import { autoReplyLimitReached } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
@@ -113,6 +114,16 @@ export async function POST(req: NextRequest) {
   // Unique violation => Twilio retried a delivered webhook; stop here.
   if (insertErr && insertErr.code === "23505") return xml(EMPTY_TWIML);
 
+  // Is this the caller's first text in this conversation? That one gets the
+  // loud "new lead" ring on every dashboard and device; later texts don't.
+  const { count: inboundCount } = await admin
+    .from("messages")
+    .select("id", { count: "exact", head: true })
+    .eq("conversation_id", conversation.id)
+    .eq("direction", "inbound");
+  const isFirstReply = inboundCount === 1;
+  const who = conversation.caller_name || patient!.name || from;
+
   // --- if a human took over, just page them; never auto-reply ---
   if (conversation.mode === "human" || !clinic.ai_enabled) {
     await admin
@@ -122,21 +133,22 @@ export async function POST(req: NextRequest) {
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
-      type: "new_message",
-      title: "New patient reply",
-      body: `${conversation.caller_name || patient!.name || from}: ${body.slice(0, 140)}`,
+      type: isFirstReply ? "new_lead" : "new_message",
+      title: isFirstReply ? FIRST_REPLY_TITLE : "New patient reply",
+      body: `${who}: ${body.slice(0, 140)}`,
     });
     return xml(EMPTY_TWIML);
   }
 
   // --- patient asked for a person ("can I talk to someone?"): stop the AI, confirm,
   //     and page the front desk. RCDSO AI guidance, recommendation 14. ---
-  if (wantsHuman(body)) {
+  const handoffLang = handoffLanguage(body);
+  if (handoffLang) {
     await admin
       .from("conversations")
       .update({ status: "needs_attention", mode: "human" })
       .eq("id", conversation.id);
-    const reply = humanHandoffReply(clinic.name);
+    const reply = humanHandoffReply(clinic.name, handoffLang);
     try {
       const msg = await sendSms({
         to: from,
@@ -159,9 +171,9 @@ export async function POST(req: NextRequest) {
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
-      type: "new_message",
-      title: "Patient asked for a person",
-      body: `${conversation.caller_name || patient!.name || from} asked to talk to a person. Please text or call them back.`,
+      type: isFirstReply ? "new_lead" : "new_message",
+      title: isFirstReply ? FIRST_REPLY_TITLE : "Patient asked for a person",
+      body: `${who} asked for a person. Please text or call them back.`,
     });
     return xml(EMPTY_TWIML);
   }
@@ -216,6 +228,8 @@ export async function POST(req: NextRequest) {
       reason: conversation.reason,
       urgency_level: conversation.urgency_level,
       booking_intent: conversation.booking_intent,
+      // undefined until migration 0006 adds the column; intake treats it as null.
+      preferred_time: conversation.preferred_time ?? null,
     },
   });
 
@@ -331,6 +345,16 @@ export async function POST(req: NextRequest) {
     })
     .eq("id", conversation.id);
 
+  // Separate write so the main update above keeps working before migration
+  // 0006 (preferred_time column) is applied. The error is ignored on purpose.
+  if (result.fields.preferred_time && result.fields.preferred_time !== conversation.preferred_time) {
+    const { error: timeErr } = await admin
+      .from("conversations")
+      .update({ preferred_time: result.fields.preferred_time })
+      .eq("id", conversation.id);
+    if (timeErr) console.warn("[sms] preferred_time not saved (apply migration 0006):", timeErr.message);
+  }
+
   if (result.fields.caller_name && !patient!.name) {
     await admin.from("patients").update({ name: result.fields.caller_name }).eq("id", patient!.id);
   }
@@ -344,24 +368,38 @@ export async function POST(req: NextRequest) {
       title: "Possible emergency",
       body: `${result.fields.caller_name || from}: ${result.fields.reason || body.slice(0, 140)}`,
     });
-  } else if (requestedLabel || (result.fields.intake_complete && !wasComplete)) {
-    // The AI is done (or a time was requested): page whoever is on the front
-    // desk now with the full summary.
-    await notifyClinic({
-      clinic,
-      conversationId: conversation.id,
-      type: "new_lead",
-      title: requestedLabel ? "Appointment request" : "New patient lead",
-      body: leadSummary({
-        name: result.fields.caller_name,
-        phone: from,
-        reason: result.fields.reason,
-        urgency: result.fields.urgency_level,
-        intent: result.fields.booking_intent,
-        requestedLabel,
-        email: result.fields.email || patient!.email || null,
-      }),
-    });
+  } else {
+    if (isFirstReply) {
+      // Ring loudly once per lead. No SMS page yet: the desk gets one text,
+      // with the full summary, when the intake finishes (or a time is requested).
+      await notifyClinic({
+        clinic,
+        conversationId: conversation.id,
+        type: "new_lead",
+        title: FIRST_REPLY_TITLE,
+        body: `${who}: ${body.slice(0, 140)}`,
+        sms: false,
+      });
+    }
+    if (requestedLabel || (result.fields.intake_complete && !wasComplete)) {
+      // Page whoever is on the front desk now with the full summary.
+      await notifyClinic({
+        clinic,
+        conversationId: conversation.id,
+        type: "new_lead",
+        title: requestedLabel ? "Appointment request" : "New patient lead",
+        body: leadSummary({
+          name: result.fields.caller_name,
+          phone: from,
+          reason: result.fields.reason,
+          urgency: result.fields.urgency_level,
+          intent: result.fields.booking_intent,
+          preferredTime: result.fields.preferred_time,
+          requestedLabel,
+          email: result.fields.email || patient!.email || null,
+        }),
+      });
+    }
   }
 
   return xml(EMPTY_TWIML);

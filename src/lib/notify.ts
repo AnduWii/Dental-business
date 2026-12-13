@@ -6,6 +6,7 @@ import { sendSms } from "@/lib/twilio";
 import { env } from "@/lib/env";
 import { onDutyContacts, parseRoster } from "@/lib/roster";
 import type { Clinic, NotificationType } from "@/lib/types";
+import { pushToClinic } from "@/lib/push";
 
 interface NotifyArgs {
   clinic: Clinic;
@@ -13,9 +14,12 @@ interface NotifyArgs {
   type: NotificationType;
   title: string;
   body: string;
+  // false = dashboard + device alerts only, no SMS page (used for the
+  // first-text ring, so the desk isn't texted twice for one lead).
+  sms?: boolean;
 }
 
-export async function notifyClinic({ clinic, conversationId, type, title, body }: NotifyArgs) {
+export async function notifyClinic({ clinic, conversationId, type, title, body, sms = true }: NotifyArgs) {
   const admin = createAdminClient();
 
   // 1) Always record an in-dashboard notification.
@@ -29,6 +33,9 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
     status: "sent",
   });
 
+  // 1b) Pop-up alert on every phone/computer that turned alerts on.
+  await pushToClinic({ clinicId: clinic.id, type, title, body, conversationId });
+
   // Who is on the front desk right now (schedule in Settings), else the default contact.
   const contacts = onDutyContacts(parseRoster(clinic.notify_schedule), clinic.timezone, new Date(), {
     phone: clinic.notify_phone,
@@ -37,7 +44,7 @@ export async function notifyClinic({ clinic, conversationId, type, title, body }
 
   // 2) SMS page to the front desk (the core "pager" alert).
   for (const { phone } of contacts) {
-    if (!phone || !clinic.twilio_number) continue;
+    if (!sms || !phone || !clinic.twilio_number) continue;
     const smsBody = `${title}\n${body}\n\nOpen: ${env.appUrl()}/conversations/${conversationId}`;
     try {
       await sendSms({

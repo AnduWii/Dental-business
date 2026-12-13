@@ -24,7 +24,7 @@ import {
 import type { Appointment, Clinic, Patient } from "@/lib/types";
 
 // Appointment-request + front-desk schedule settings from the shared settings form. Saved in a
-// separate update so the rest of the form still saves before migration 0005
+// separate update so the rest of the form still saves before migration 0007
 // is applied (the columns won't exist yet and this update just fails).
 async function saveBookingSettings(
   admin: ReturnType<typeof createAdminClient>,
@@ -59,7 +59,7 @@ async function saveBookingSettings(
       ),
     })
     .eq("id", clinicId);
-  if (error) console.error("[settings] booking settings not saved (migration 0005?):", error.message);
+  if (error) console.error("[settings] booking settings not saved (migration 0007?):", error.message);
 }
 
 // Create the clinic + owner profile during onboarding.

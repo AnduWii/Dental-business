@@ -5,17 +5,43 @@ import { useEffect, useRef } from "react";
 // Scroll-driven "scenes" for the landing page (requested by the team on
 // 2026-11-30). Each section is a full-screen scene. The page keeps native
 // scrolling, but the scroll position no longer moves the page: it drives a
-// timeline. Between two scenes the next one comes in (slide, rise, zoom or
-// fade) while the old one recedes, and the text inside comes in piece by
-// piece, all tied to how far you have scrolled. Scrolling up plays it all
+// timeline. Between two scenes the next one rises over the old one, which
+// dims slightly (one calm move for every scene since 2026-12-06; the mixed
+// 3D swings, flips and zooms were retired), all tied to how far you have
+// scrolled. Scrolling up plays it all
 // backwards. A scene taller than the screen scrolls its own content before
 // the next scene starts.
 //
 // Fallbacks: the scene mode only turns on when <html> has the `scenes` class,
-// which the inline script in the layout adds only on "/" with JavaScript and
-// without prefers-reduced-motion. Everyone else gets the normal page.
+// which the inline script in the layout adds only on "/" with JavaScript,
+// without prefers-reduced-motion, and on screens at least 768px wide.
+// Everyone else (including phones) gets the normal scrolling page.
 
-export type SceneEffect = "rise" | "slide" | "zoom" | "drop" | "fade";
+
+// Header links used to smooth-scroll through every pinned scene in between,
+// which flashed them all past in under a second. Instead: fade the page out
+// quickly, jump, and fade back in at the new section. The header stays on top.
+const FADE_OUT_MS = 140;
+const FADE_IN_MS = 240;
+function fadeJump(top: number) {
+  const jump = () => window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return jump();
+  const veil = document.createElement("div");
+  veil.setAttribute("aria-hidden", "true");
+  veil.style.cssText = `position:fixed;inset:0;z-index:19;pointer-events:none;opacity:0;background:var(--page-bg,#f3f5f6);transition:opacity ${FADE_OUT_MS}ms ease-out`;
+  document.body.appendChild(veil);
+  requestAnimationFrame(() => {
+    veil.style.opacity = "1";
+    window.setTimeout(() => {
+      jump();
+      requestAnimationFrame(() => {
+        veil.style.transition = `opacity ${FADE_IN_MS}ms ease-in`;
+        veil.style.opacity = "0";
+        window.setTimeout(() => veil.remove(), FADE_IN_MS + 40);
+      });
+    }, FADE_OUT_MS);
+  });
+}
 
 /** One full-screen scene. `dwell` adds scroll room (in screen heights) where
  *  the scene stays put, used to play the chat demo or the inbox arrival.
@@ -23,14 +49,12 @@ export type SceneEffect = "rise" | "slide" | "zoom" | "drop" | "fade";
  *  so on a phone the demo plays once it is actually on screen. */
 export function Scene({
   children,
-  effect = "rise",
   dwell = 0.3,
   dwellAtEnd = false,
   className = "",
   id,
 }: {
   children: React.ReactNode;
-  effect?: SceneEffect;
   dwell?: number;
   dwellAtEnd?: boolean;
   className?: string;
@@ -39,7 +63,6 @@ export function Scene({
   return (
     <div
       data-scene
-      data-effect={effect}
       data-dwell={dwell}
       data-dwell-end={dwellAtEnd ? "" : undefined}
       data-scene-id={id}
@@ -52,15 +75,12 @@ export function Scene({
 
 type Item = {
   el: HTMLElement;
-  variant: string;
   top: number;
-  k: number;
 };
 
 type Seg = {
   el: HTMLElement;
   inner: HTMLElement;
-  effect: SceneEffect;
   enter: number;
   settle: number;
   readStart: number;
@@ -75,54 +95,16 @@ type Seg = {
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => 1 - Math.pow(1 - t, 3);
 
-function itemStyle(variant: string, q: number): string {
-  const r = 1 - ease(q);
-  switch (variant) {
-    case "swing-right":
-      return `perspective(1200px) translateX(${r * 90}px) rotateY(${r * -32}deg)`;
-    case "swing-left":
-      return `perspective(1200px) translateX(${r * -90}px) rotateY(${r * 32}deg)`;
-    case "tilt-up":
-      return `perspective(1000px) translateY(${r * 70}px) rotateX(${r * 28}deg)`;
-    case "zoom-far":
-      return `perspective(1200px) translateZ(${r * -420}px) translateY(${r * 30}px)`;
-    case "drop":
-      return `perspective(1200px) translateY(${r * -80}px) translateZ(${r * 160}px) rotateX(${r * -18}deg)`;
-    case "card":
-      return `perspective(1400px) translateX(${r * 140}px) rotateY(${r * -38}deg)`;
-    default:
-      return `translateY(${r * 24}px)`;
-  }
-}
+// Hairline on the leading edge while a scene comes in, so a white scene
+// moving over a white scene still reads as a panel. Kept to a 1px slate line
+// (docs/15: no blur or glow).
+const EDGE = "rgb(195 204 211)";
 
-const ORIGIN: Record<string, string> = {
-  "swing-right": "right center",
-  "swing-left": "left center",
-  "tilt-up": "center bottom",
-  card: "left center",
-};
-
-function enterStyle(effect: SceneEffect, p: number, vh: number) {
-  const e = ease(p);
-  const r = 1 - e;
-  switch (effect) {
-    case "slide":
-      return {
-        transform: `perspective(1600px) translateX(${r * 100}vw) rotateY(${r * -20}deg)`,
-        opacity: 1,
-      };
-    case "zoom":
-      return { transform: `scale(${0.72 + 0.28 * e})`, opacity: e };
-    case "drop":
-      return {
-        transform: `translateY(${r * -0.5 * vh}px) scale(${1 + 0.12 * r})`,
-        opacity: e,
-      };
-    case "fade":
-      return { transform: `translateY(${r * 40}px)`, opacity: e };
-    default:
-      return { transform: `translateY(${r * vh}px)`, opacity: 1 };
-  }
+// Every scene changes the same calm way (owner, 2026-12-06, replacing the
+// mixed swings, flips and zooms): the next scene rises over the current one,
+// which dims slightly and settles back. Nothing rotates or zooms.
+function coverStyle(p: number, vh: number): string {
+  return `translateY(${(1 - ease(p)) * vh}px)`;
 }
 
 /** Offset of `el` from the top of `inner`, ignoring transforms. */
@@ -155,7 +137,10 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       const hdr = header ? header.offsetHeight : 0;
       root.style.setProperty("--hdr", `${hdr}px`);
       view = vh - hdr;
-      const T = 0.9 * vh;
+      // Scroll distance for one scene-to-scene transition. Doubled from 0.9
+      // to 1.8 screen heights on 2026-12-01 (Sir: slower transitions that
+      // take more scroll).
+      const T = 1.8 * vh;
       let y = 0;
       const els = Array.from(
         stage.querySelectorAll<HTMLElement>(":scope > [data-scene]"),
@@ -172,24 +157,14 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
         const end = settle + dwell + read;
         y = end;
         const items: Item[] = Array.from(
-          el.querySelectorAll<HTMLElement>(
-            "[data-reveal], [data-explore-card]",
-          ),
-        ).map((item, k) => ({
+          el.querySelectorAll<HTMLElement>("[data-reveal]"),
+        ).map((item) => ({
           el: item,
-          variant: item.hasAttribute("data-explore-card")
-            ? "card"
-            : item.dataset.variant || "up",
           top: offsetWithin(item, inner),
-          k,
         }));
-        items.forEach(({ el: item, variant }) => {
-          item.style.transformOrigin = ORIGIN[variant] || "";
-        });
         return {
           el,
           inner,
-          effect: (el.dataset.effect as SceneEffect) || "rise",
           enter,
           settle,
           readStart,
@@ -205,16 +180,13 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       render();
     };
 
+    // Blocks no longer fade or move in (2026-12-04). The timeline only
+    // marks a block as in view once its scene has settled and the block is
+    // on screen, so its own demo motion (data-notify, data-bubble) plays.
     const setItems = (seg: Seg, p: number, offset: number) => {
       seg.items.forEach((it) => {
-        const stagger = clamp((p - 0.12 - it.k * 0.06) / 0.5);
-        const onScreen = clamp(
-          (view - 10 - (it.top - offset)) / (view * 0.18),
-        );
-        const q = Math.min(stagger, onScreen);
-        it.el.style.opacity = String(q);
-        it.el.style.transform = q >= 1 ? "none" : itemStyle(it.variant, q);
-        it.el.classList.toggle("is-visible", q > 0.6);
+        const onScreen = it.top - offset < view * 0.8;
+        it.el.classList.toggle("is-visible", p >= 0.85 && onScreen);
       });
     };
 
@@ -240,10 +212,15 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
         if (j === i) {
           const p = j === 0 ? 1 : clamp((y - s.enter) / (s.settle - s.enter));
           const offset = clamp(y - s.readStart, 0, s.read);
-          const look = enterStyle(s.effect, p, vh);
           style.visibility = "visible";
-          style.transform = p >= 1 ? "none" : look.transform;
-          style.opacity = String(look.opacity);
+          style.transform = p >= 1 ? "none" : coverStyle(p, vh);
+          style.boxShadow = p < 1 && j > 0 ? `0 -1px 0 ${EDGE}` : "";
+          // While a scene is moving it reads as a card: rounded corners over
+          // the dark backdrop (Sir, 2026-12-01: the incoming scene needs
+          // contrast with the one it covers).
+          style.borderRadius = p < 1 && j > 0 ? "14px" : "";
+          stage.toggleAttribute("data-moving", p < 1 && j > 0);
+          style.opacity = "1";
           s.inner.style.transform = `translateY(${-offset}px)`;
           setItems(s, p, offset);
           emit(s, s.dwell ? clamp((y - s.dwellStart) / s.dwell) : 1);
@@ -253,17 +230,15 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
           if (prev) {
             if (p < 1) {
               const e = ease(p);
-              const fades =
-                s.effect === "zoom" ||
-                s.effect === "fade" ||
-                s.effect === "drop";
               prev.el.style.visibility = "visible";
-              prev.el.style.transform = `scale(${1 - 0.08 * e})`;
-              prev.el.style.opacity = String(fades ? 1 - e : 1 - 0.5 * e);
+              prev.el.style.transform = `scale(${1 - 0.03 * e})`;
+              prev.el.style.opacity = String(1 - 0.35 * e);
+              prev.el.style.borderRadius = `${Math.round(14 * e)}px`;
               prev.inner.style.transform = `translateY(${-prev.read}px)`;
               setItems(prev, 1, prev.read);
             } else {
               prev.el.style.visibility = "hidden";
+              prev.el.style.borderRadius = "";
             }
           }
         } else if (j !== i - 1) {
@@ -294,8 +269,8 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
       );
       if (!seg) return;
       e.preventDefault();
-      window.scrollTo({ top: seg.settle + 1, behavior: "smooth" });
       history.replaceState(null, "", `#${id}`);
+      fadeJump(seg.settle + 1);
     };
 
     // Keep keyboard focus on screen: tabbing to something further down a

@@ -17,6 +17,7 @@ export function leadSummary(lead: {
   reason: string | null;
   urgency: UrgencyLevel;
   intent: BookingIntent;
+  preferredTime?: string | null;
   requestedLabel?: string | null;
   email?: string | null;
 }): string {
@@ -27,6 +28,7 @@ export function leadSummary(lead: {
     `Urgency: ${lead.urgency === "unknown" ? "not given" : lead.urgency}`,
     `Wants: ${INTENT_LABEL[lead.intent]}`,
   ];
+  if (lead.preferredTime && !lead.requestedLabel) lines.push(`Prefers: ${lead.preferredTime}`);
   if (lead.requestedLabel) {
     lines.push(`Requested time: ${lead.requestedLabel} (pending, confirm or decline in Catchline)`);
   }

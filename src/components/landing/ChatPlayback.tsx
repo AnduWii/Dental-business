@@ -1,19 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { onSceneProgress } from "./Scenes";
 
-// The hero demo, drawn as a live console: the conversation plays each time it
-// scrolls into view (typing dots, then each text with its timestamp and
+// The hero demo, drawn as a live console: the conversation plays on its own,
+// at a readable pace, each time it comes into view (owner, 2026-12-07: no
+// longer tied to scrolling) (typing dots, then each text with its timestamp and
 // delivery state), and the lead fields the front desk receives fill in as the
-// caller answers. Every bubble keeps its space from the start, so nothing
-// below it jumps.
+// caller answers. A banner over the thread (owner, 2026-12-07) shows the
+// front desk's key facts as they arrive: preferred day and time, urgency,
+// and the reason for calling. Every bubble keeps its space from the start,
+// so nothing below it jumps.
 //
 // Fallbacks (docs/15): without JavaScript the hidden state never applies (it
 // is keyed on html.js), and under prefers-reduced-motion the finished
 // conversation is shown at once with no typing and no transitions.
 
-export type LeadField = "name" | "reason" | "urgency" | "booking";
+export type LeadField = "name" | "reason" | "urgency" | "booking" | "time";
 
 export type ChatMessage = {
   from: "clinic" | "patient" | "staff";
@@ -67,10 +69,17 @@ export function ChatPlayback({
   // False until playback starts: the server render, no-JS and reduced motion
   // all show the finished lead fields.
   const [started, setStarted] = useState(false);
-  // True when the page's scroll timeline drives the conversation.
-  const [scrubbed, setScrubbed] = useState(false);
   const count = messages.length;
-  const fromList = messages.map((m) => m.from).join(",");
+  // Pace: typing dots for a moment, then the text, then time to read it
+  // (about 0.18 seconds a word, 1.4 to 3.5 seconds) before the next one.
+  const timing = messages
+    .map((m) => {
+      const words = m.text.split(/\s+/).length;
+      const typingMs = m.from === "patient" ? 1300 : 1000;
+      const readMs = Math.min(3500, Math.max(1400, words * 180));
+      return `${typingMs}:${readMs}`;
+    })
+    .join(",");
 
   const play = useCallback(() => {
     timers.current.forEach(window.clearTimeout);
@@ -79,40 +88,26 @@ export function ChatPlayback({
     setShown(-1);
     setTyping(null);
     setDone(false);
-    const froms = fromList.split(",");
-    let t = 500;
-    froms.forEach((from, i) => {
+    const steps = timing.split(",").map((x) => x.split(":").map(Number));
+    let t = 900;
+    steps.forEach(([typingMs, readMs], i) => {
       timers.current.push(window.setTimeout(() => setTyping(i), t));
-      // Patients "type" a little longer than the instant automated text.
-      t += i === 0 ? 700 : from === "patient" ? 1400 : 1000;
+      // The first text-back is instant in real life, so its dots are short.
+      t += i === 0 ? 800 : typingMs;
       timers.current.push(
         window.setTimeout(() => {
           setTyping(null);
           setShown(i);
         }, t),
       );
-      t += 500;
+      t += readMs;
     });
-    timers.current.push(window.setTimeout(() => setDone(true), t + 150));
-  }, [fromList]);
+    timers.current.push(window.setTimeout(() => setDone(true), t - 900));
+  }, [timing]);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    // Scene mode: each bit of scroll plays the next part of the conversation,
-    // and scrolling back up takes it back.
-    const off = onSceneProgress(el, (progress) => {
-      const steps = progress * count;
-      const whole = Math.floor(steps);
-      setStarted(true);
-      setShown(Math.min(count - 1, whole - 1));
-      setTyping(whole < count && steps - whole > 0.35 ? whole : null);
-      setDone(progress >= 1);
-    });
-    if (off) {
-      setScrubbed(true);
-      return off;
-    }
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setShown(count - 1);
       setDone(true);
@@ -165,7 +160,7 @@ export function ChatPlayback({
     >
       {/* Line header */}
       <div className="text-[12px] font-medium flex items-center justify-between border-b border-white/10 px-4 py-2.5 text-slate-500">
-        <span>Catchline · Text assistant</span>
+        <span>Catchline: text assistant</span>
         <span>Missed call {missedAt}</span>
       </div>
       <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3">
@@ -177,24 +172,45 @@ export function ChatPlayback({
         </span>
         <div className="leading-tight">
           <div className="text-sm font-semibold text-white">{caller}</div>
-          <div className="font-mono text-[11px] text-slate-400">{phone}</div>
+          <div className="text-[12px] text-slate-400">{phone}</div>
         </div>
         <span
           className={`ml-auto inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors duration-300 ${
-            urgent ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-800"
+            urgent ? "bg-red-100 text-red-800" : "bg-signal-100 text-signal-800"
           }`}
         >
-          {urgent ? "Emergency" : "Missed call"}
+          {urgent ? "Urgent" : "Missed call"}
         </span>
       </div>
 
+      {/* Lead banner: the key facts, over the thread */}
+      <dl className="flex flex-wrap gap-x-5 gap-y-1.5 border-b border-white/10 bg-brand-900 px-4 py-2.5 text-[12px] leading-snug">
+        {(
+          [
+            ["Preferred time", "time"],
+            ["Urgency", "urgency"],
+            ["Reason", "reason"],
+          ] as const
+        ).map(([label, key]) => (
+          <div key={key} className="flex items-baseline gap-1.5">
+            <dt className="text-slate-400">{label}</dt>
+            <dd
+              className={`font-medium transition-colors duration-300 ${
+                fields[key]
+                  ? key === "urgency"
+                    ? "text-red-300"
+                    : "text-white"
+                  : "text-slate-500"
+              }`}
+            >
+              {fields[key] || "Waiting"}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
       {/* Thread */}
-      <div className="relative flex flex-col gap-3 bg-[#18242f] p-4">
-        {scrubbed && shown < 0 && typing === null && (
-          <p className="text-[12px] font-medium absolute inset-x-0 top-1/2 -translate-y-1/2 text-center text-slate-500">
-            Scroll to play the conversation
-          </p>
-        )}
+      <div className="relative flex flex-col gap-3 bg-[#13283d] p-4">
         {messages.map((m, i) => (
           <div
             key={i}
@@ -249,7 +265,7 @@ export function ChatPlayback({
           type="button"
           onClick={play}
           className={`text-[12px] font-medium text-brand-300 transition-colors duration-150 hover:text-white motion-reduce:hidden ${
-            done && !scrubbed ? "" : "pointer-events-none invisible"
+            done ? "" : "pointer-events-none invisible"
           }`}
         >
           Replay

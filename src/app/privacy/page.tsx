@@ -3,12 +3,12 @@ import { BRAND } from "@/lib/constants";
 import { LegalPage, type LegalSection } from "@/components/LegalPage";
 
 export const metadata: Metadata = {
-  title: `Privacy Policy · ${BRAND.name}`,
+  title: `${BRAND.name}: Privacy Policy`,
   description:
     "How Catchline collects, uses, stores, and protects information when it recovers missed calls for dental clinics.",
 };
 
-const UPDATED = "June 21, 2026";
+const UPDATED = "November 26, 2026";
 
 const sections: LegalSection[] = [
   {
@@ -212,7 +212,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       updated={UPDATED}
-      intro="Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep it in Canada, and we never sell it. Here is exactly what we handle and the choices you have."
+      intro="Catchline recovers missed calls for dental clinics. We hold the minimum information needed to do that, we keep our database in Canada, and we never sell it. Here is exactly what we handle and the choices you have."
       sections={sections}
     />
   );

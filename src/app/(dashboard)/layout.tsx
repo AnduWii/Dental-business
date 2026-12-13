@@ -2,6 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getDashboardContext } from "@/lib/auth";
 import { Sidebar } from "@/components/Sidebar";
+import { AlertCenter } from "@/components/AlertCenter";
+import { env } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +19,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     <div className="flex h-screen overflow-hidden">
       <Sidebar clinicName={clinic.name} isAdmin={isAdmin} />
       <main className="flex flex-1 flex-col overflow-hidden">
+        <AlertCenter clinicId={clinic.id} vapidKey={env.vapidPublicKey()} />
         {needsBilling ? (
           <Link
             href="/billing"

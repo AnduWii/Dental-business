@@ -176,13 +176,13 @@ export default async function AdminPage() {
                   <li key={i} className="py-3 text-sm">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
                       <span className="font-medium text-slate-900">
-                        {m.name} {m.clinic ? <span className="text-slate-500">· {m.clinic}</span> : null}
+                        {m.name} {m.clinic ? <span className="text-slate-500">, {m.clinic}</span> : null}
                       </span>
                       <span className="text-xs text-slate-500">{formatDateTime(r.created_at)}</span>
                     </div>
                     <div className="text-xs text-slate-500">
                       <a href={`mailto:${m.email}`} className="underline">{m.email}</a>
-                      {m.phone ? ` · ${m.phone}` : ""} · {m.topic}
+                      {m.phone ? `, ${m.phone}` : ""}, {m.topic}
                     </div>
                     <p className="mt-1 whitespace-pre-wrap text-slate-700">{m.message}</p>
                   </li>

@@ -19,8 +19,9 @@ new session: read this, then `README.md` and `docs/`.
 > automated conversation is by text ("automated text assistant"). Landing page updated last.
 >
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
-> Steel-blue accent on a near-monochrome base, Young Serif headings + Public Sans body + Fragment
-> Mono micro-labels, `rounded-md`
+> Cool chalk base, ink text, logo-teal accent, dispatch amber for status only (2026-12-04), Young
+> Serif headings + Public Sans body, the word "Catchline" is the only accented word, no labels
+> above headings, `rounded-md`
 > for primary buttons, `shadow-sm` max (no blur or glow), zero emojis in the UI, 150ms hover fades,
 > scroll reveals only per the rules in docs/15, no trailing periods on display headings, no
 > AI-slop phrasing, and **never sets of three**
@@ -64,7 +65,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink, 0005 appointment requests + front-desk schedule
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time NOT YET APPLIED, 0007 appointment requests + front-desk schedule
 NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
@@ -111,13 +112,18 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   grid), a 6-question FAQ (native accordions), and a mono sign-off strip. Owner removed as
   AI-tells: the recovery-ticker strip, the 4-item included grid, the "See it in action" button,
   the captured-lead ledger row on the demo card, the "Where patients go missing" ink band (giant
-  numerals + note card), heading trailing periods, and colored accent words in headings (one
-  survives: "miss" in the hero). **Demo honesty rule: the AI never offers or books times on the
+  numerals + note card), heading trailing periods, and colored accent words in headings (the
+  hero's "miss" went too on 2026-12-04; only "Catchline" is accented now). **Demo honesty rule: the AI never offers or books times on the
   page, a named staff member does** (matches the Terms).
-- **Brand mark: original logo retained.** The "catch line" Wordmark B (two points + sagging
-  stroke) was implemented, then reverted at the owner's request; the original image logo
-  (`public/logo.png` / `public/icon.png` / favicon `src/app/icon.png`) is back everywhere.
-  Wordmark B stays on file as a candidate for the stylized trademark filing (docs/16). Empty
+- **Brand mark: tooth + house logo (2026-12-03, owner-picked).** A tooth outline with a house
+  inside, signal arcs and a teal brush stroke, so it covers dental clinics and home services. Files:
+  `public/brand/catchline-mark-2026-12.png` (header, sidebar, onboarding; a NEW file name on purpose:
+  `/icon.png` is served `immutable` for a year, so browsers kept the old logo. Change the file name
+  again if the mark ever changes), `public/logo.png` (mark + "Catchline" lockup for
+  decks/social), `public/logo-white.png` (one colour, for dark backgrounds), `src/app/icon.png`
+  (192px, Google-compliant), `src/app/favicon.ico`, `src/app/apple-icon.png`. Cut from an AI-made
+  raster image: get a designer to redraw it as a vector before print or a trademark filing. The old
+  tooth logo is archived in `docs/brand/`. Empty
   states follow one-message-one-next-step (`src/components/ui/EmptyState.tsx`).
 - **Auth works:** sign up / sign in (password + magic link) + platform-admin allow-list
   (`andrewbirdie777@gmail.com` → `/admin`). Configured via `src/lib/constants.ts` / `ADMIN_EMAILS`.
@@ -147,7 +153,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   a voicemail-only greeting. ⏳ Still to do before relying on it: a "this call may be recorded"
   notice in the greeting and Privacy Policy/DPA coverage of recordings + transcripts (counsel).
 - **Appointment requests + calendar + front-desk schedule (2026-11-30, same branch, migration
-  `0005_booking.sql` NOT YET APPLIED; everything below is inert until it is, and booking is off
+  `0007_booking.sql` NOT YET APPLIED; everything below is inert until it is, and booking is off
   per clinic until Settings > Appointment requests is ticked):** the AI offers up to 3 open
   times from the clinic's hours minus busy times on its calendar (any private iCal feed: Google,
   Outlook/365, iCloud, PMS exports; `src/lib/calendar.ts`, only start/end are read) minus times
@@ -171,16 +177,17 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the end-of-intake page is a full summary (`src/lib/summary.ts`). Terms updated 2026-11-30
   (app + `docs/legal/`): Catchline doesn't book on its own, it reserves times for staff approval.
   ⚠️ Before enabling for a real clinic: counsel re-review of that Terms change, and the Privacy
-  Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing demo
-  still says the AI never offers times; owner says update it last (not live yet).
-- **Ask for a person (2026-11-30; changed 2026-12-01, RCDSO AI guidance recs 11 and 14):** the
-  owner removed both the "Reply HUMAN" keyword and the automated first-text notice ("This is an
-  automated text assistant.") on 2026-12-01, so the text-back is sent exactly as the clinic wrote
-  it. ⚠️ RCDSO rec 11 says patients should be told they're talking to AI; get counsel's view
-  before a real clinic goes live. A patient who asks for a person in plain words ("can I talk to
-  a person?", `wantsHuman` in `src/lib/disclosure.ts`) flips the thread to human mode, gets a
-  confirmation, and the front desk is paged. The intake prompt still forbids claiming to be a
-  person and says it's automated if asked.
+  Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing FAQ
+  still says the assistant never books or promises availability (true with appointment requests
+  off, the default); owner says update the landing page last. With appointment requests ON, the
+  free-text preferred-time question (0006) still runs, then the AI offers real open times.
+- **No AI disclosure in texts (owner decision, 2026-12-03); handoff on request stays.** The first
+  text-back and the landing demo no longer say "This is an automated assistant" (that line was added
+  2026-11-30 for RCDSO AI guidance rec 11 and removed at the owner's request). Fixed rules, do not
+  change: the intake prompt never claims to be a person or uses a human name, and
+  `src/lib/disclosure.ts` `wantsHuman()` hands the thread to staff (human mode, confirmation text,
+  desk paged) when a caller asks for a person OR asks whether they are talking to a bot/AI/person.
+  Risk to raise with dental clinics: RCDSO recommends disclosure to patients.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
   to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
   Vercel project moved to the `catchlineservices` team). Use the `www` address for
@@ -195,6 +202,33 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   approved text edits on top: uppercase letter-spaced mono labels are now sentence case, the demo's
   per-second timestamps are short captions, the hero "Keep your number..." strip and the demo's
   "Captured for your front desk" box are removed. **Ask the owner before removing any feature.**
+- **Wider-market overhaul (2026-12-02):** the landing page now sells to any business that books by
+  phone (Ontario home services first, plus clinics, salons, restaurants), with a "Who it's for"
+  section, a home-services hero demo, a waiting-callers section and a "Live today" grid, and a
+  calm navy + muted blue palette on warm off-white (docs/15; a catchline.ai colour match was tried
+  and dropped the same day).
+  **catchline.ai is a different company using the name "Catchline"** (AI front desk for car
+  dealers): a bigger trademark conflict than docs/16 lists; get counsel before filing or ad spend. Product code
+  is still dental-specific: the AI intake prompt says "a dental clinic", the emergency keywords
+  are dental, the front-desk page says "New patient lead", and Terms/Privacy/DPA name dental clinics
+  and PHIPA. Fix those before a non-dental business goes live.
+- **Frontend-design pass (2026-12-04, owner-approved):** palette from the logo (chalk `#f3f5f6`,
+  ink `#0f2238`, teal `#1f6a86`, amber `#b86e00` for status), the hero "miss" accent removed and
+  only "Catchline" accented (`src/components/landing/Brand.tsx`), eyebrow labels removed, the
+  product and "why choose" rows turned into tick lists, and the per-block fade/slide/3D entrances
+  replaced by product-only motion (chat playback, inbox arrival, missed calls landing like
+  notifications, texts appearing in order). Scroll scenes kept, but since 2026-12-06 every scene
+  changes the same calm way (the next one rises over the last, which dims); the mixed 3D swings,
+  flips and zooms are gone (owner). Details in docs/15.
+- **Legal hygiene (2026-12-06):** fonts are self-hosted with `next/font` (no Google Fonts request,
+  so visitor IPs never go to Google); signup requires an "18 or older and allowed to sign up for
+  this business" checkbox, saved in the account metadata (`confirmed_adult_and_authorised`,
+  `confirmed_at`, `terms_version`), and the magic link no longer creates accounts from the Sign in
+  tab; Terms add "at least 18" (updated December 6, 2026; include in the counsel re-review). Public
+  phone (647) 241-2616, email and "Ontario, Canada" are in both footers and on `/contact`
+  (`BRAND.phone`). No analytics or session-replay scripts exist; keep it that way unless counsel
+  approves a consent banner. Marketing emails (none yet) must follow CASL: consent, sender name,
+  a mailing address and a working unsubscribe link.
 - **Website contact form (2026-12-01):** `/contact` (`src/components/ContactForm.tsx`) posts to
   `/api/contact` (`src/lib/contact.ts` validates; honeypot + 5-per-10-min IP throttle). Every
   submission is saved to `audit_log` (action `contact.submit`, shown under "Website messages" on
@@ -202,6 +236,30 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   `CONTACT_FROM_EMAIL`, default `onboarding@resend.dev`, which only delivers to the Resend
   account's own email, so register Resend with team.catchlineservices@gmail.com or verify the
   domain). The homepage's three mailto links now point to `/contact`.
+- **Dashboard alerts (2026-12-02):** `src/components/AlertCenter.tsx` (bar at the top of every
+  dashboard page) rings on each new dashboard notification via Supabase realtime, tone by urgency
+  (`src/lib/alert-sounds.ts`: emergency alarm, phone-style ring for missed calls and leads, soft chime
+  for replies; Web Audio, no files; staff click "Turn on sound" once per browser). **Device pop-ups
+  (Web Push):** "Get alerts on this device" registers `public/sw.js` and saves the device in
+  `push_subscriptions`; `src/lib/push.ts` sends from `notifyClinic()` and the voice webhook. No app
+  needed: Android Chrome works in the browser; iPhone needs iOS 16.4+ and Add to Home Screen
+  (`src/app/manifest.ts`). Off until `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` are in Vercel
+  AND **migration 0005 (push_subscriptions) is applied (NOT YET APPLIED)**.
+- **Multilingual intake + preferred time + lead ring (2026-12-07):** the AI replies in the
+  caller's language (prompt LANGUAGE block; stored reason and preferred time stay in English for
+  the team), and once a caller wants to book it asks what day and time suits them (a preference
+  only; staff offer and confirm the slot, so the demo honesty rule holds). "Ask for a person"
+  also works in French, Spanish, Portuguese and Italian, with the confirmation in that language
+  (`src/lib/disclosure.ts`). The scripted fallback and the 911 keyword net stay English. A banner
+  over the thread shows Preferred time, Urgency and Reason, on the dashboard conversation page
+  (`src/components/LeadBanner.tsx`) and the hero demo. **Migration 0006 (`preferred_time`) is NOT
+  YET APPLIED**: until it is, the time is asked and sent in the front-desk page but not saved (the
+  write is separate and its error ignored). **Lead ring:** a caller's FIRST text fires one loud
+  ring (`FIRST_REPLY_TITLE` in `src/lib/alert-level.ts`: three double-rings, a long buzz on
+  Android, an amber banner and flashing tab title on the dashboard, a sticky push alert); later
+  texts and the intake summary only chime. Dashboard sound is now on by default (one click per
+  visit still needed by browsers). iPhones cannot vibrate or play a custom sound from a web app:
+  they get the system notification sound and haptic, and only once push is live (0005 + VAPID).
 - **Admin clinic management:** each clinic row in `/admin` has a 3-dot menu with a guarded delete
   (`deleteClinicAsAdmin` returns `{ ok, error }` and surfaces failures as an alert instead of
   crashing). Migration **0004 applied in production**, which unblocked clinic deletes and
@@ -218,7 +276,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 88 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 113 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -288,7 +346,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 88 unit tests (Vitest)
+npm run test       # 113 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

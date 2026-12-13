@@ -35,7 +35,7 @@ export interface Clinic {
   stripe_customer_id: string | null;
   stripe_subscription_id: string | null;
   current_period_end: string | null;
-  // Appointment requests (migration 0005; undefined until it is applied).
+  // Appointment requests (migration 0007; undefined until it is applied).
   booking_enabled?: boolean;
   booking_hours?: unknown;
   slot_minutes?: number;
@@ -59,7 +59,7 @@ export interface Patient {
   phone: string;
   name: string | null;
   opted_out: boolean;
-  email?: string | null; // migration 0005
+  email?: string | null; // migration 0007
   first_seen_at: string;
   last_contact_at: string;
 }
@@ -74,6 +74,8 @@ export interface Conversation {
   reason: string | null;
   urgency_level: UrgencyLevel;
   booking_intent: BookingIntent;
+  // Added by migration 0006; absent (undefined) until it is applied.
+  preferred_time?: string | null;
   intake_complete: boolean;
   summary: string | null;
   last_message_at: string;

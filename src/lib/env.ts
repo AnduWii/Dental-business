@@ -46,6 +46,12 @@ export const env = {
   openaiKey: () => optional("OPENAI_API_KEY"),
   anthropicKey: () => optional("ANTHROPIC_API_KEY"),
 
+  // Web Push for phone/desktop pop-up alerts (optional). Generate a pair with
+  // `npx web-push generate-vapid-keys`. The public key is safe to expose.
+  vapidPublicKey: () => process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY || null,
+  vapidPrivateKey: () => process.env.VAPID_PRIVATE_KEY || null,
+  vapidSubject: () => process.env.VAPID_SUBJECT || "mailto:team.catchlineservices@gmail.com",
+
   // Email (optional)
   resendKey: () => optional("RESEND_API_KEY"),
   notifyFromEmail: () => process.env.NOTIFY_FROM_EMAIL || "alerts@trycatchline.com",

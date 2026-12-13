@@ -1,5 +1,5 @@
 -- =====================================================================
--- 0005 · Appointment requests + front-desk schedule
+-- 0007 · Appointment requests + front-desk schedule
 --
 -- The AI can offer open times (the clinic's weekly hours, minus times busy
 -- on its connected calendar feed and times already requested) and record the patient's pick as a PENDING request.

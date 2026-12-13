@@ -1,7 +1,7 @@
 // Server-side: builds the booking context the AI gets for one conversation
 // (open slots + any pending request), from the clinic's hours, its calendar
 // feed, and requests already held. Returns null when booking is off or the
-// 0005 migration isn't applied, so the intake behaves exactly as before.
+// 0007 migration isn't applied, so the intake behaves exactly as before.
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { DEFAULT_HOURS, formatSlot, openSlots, parseHours, type Slot } from "@/lib/booking";
 import { fetchBusy } from "@/lib/calendar";
@@ -42,7 +42,7 @@ export async function loadBookingContext(
     .gte("start_at", now.toISOString())
     .returns<Appointment[]>();
   if (error) {
-    console.error("[booking] appointments unavailable (is migration 0005 applied?):", error.message);
+    console.error("[booking] appointments unavailable (is migration 0007 applied?):", error.message);
     return null;
   }
   // A freed time offered to a waitlisted patient is held for them until their
