@@ -3,6 +3,20 @@
 // is passed in; a hidden clinic_id lets the admin action target a specific
 // clinic (the owner action ignores it and uses the session).
 import type { Clinic } from "@/lib/types";
+import { DEFAULT_HOURS, WEEKDAYS, parseHours } from "@/lib/booking";
+import { parseRoster, ROSTER_ROWS } from "@/lib/roster";
+
+const DAY_LABEL: Record<(typeof WEEKDAYS)[number], string> = {
+  sun: "Sun",
+  mon: "Mon",
+  tue: "Tue",
+  wed: "Wed",
+  thu: "Thu",
+  fri: "Fri",
+  sat: "Sat",
+};
+const INPUT =
+  "mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500";
 
 export function ClinicSettingsForm({
   clinic,
@@ -15,6 +29,8 @@ export function ClinicSettingsForm({
 }) {
   const voiceUrl = `${appUrl}/api/twilio/voice`;
   const smsUrl = `${appUrl}/api/twilio/sms`;
+  const hours = clinic.booking_hours ? parseHours(clinic.booking_hours) : DEFAULT_HOURS;
+  const roster = parseRoster(clinic.notify_schedule);
 
   return (
     <form action={action} className="space-y-8">
@@ -60,6 +76,106 @@ export function ClinicSettingsForm({
           type="email"
           defaultValue={clinic.notify_email ?? ""}
         />
+      </Section>
+
+      <input type="hidden" name="booking_form" value="1" />
+      <Section title="Front-desk schedule">
+        <p className="text-sm text-slate-600">
+          Page whoever is on the front desk at the time. When nobody listed here is on, the
+          front-desk mobile and email above are used. A shift that ends before it starts runs past
+          midnight.
+        </p>
+        {Array.from({ length: ROSTER_ROWS }, (_, i) => {
+          const r = roster[i];
+          return (
+            <fieldset key={i} className="space-y-3 rounded-lg border border-slate-200 p-4">
+              <legend className="px-1 font-mono text-xs uppercase tracking-wide text-slate-500">
+                Shift {i + 1}
+              </legend>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="text-sm text-slate-700">
+                  Name
+                  <input name={`roster_${i}_name`} defaultValue={r?.name ?? ""} className={INPUT} />
+                </label>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="text-sm text-slate-700">
+                    From
+                    <input type="time" name={`roster_${i}_start`} defaultValue={r?.start ?? ""} className={INPUT} />
+                  </label>
+                  <label className="text-sm text-slate-700">
+                    To
+                    <input type="time" name={`roster_${i}_end`} defaultValue={r?.end ?? ""} className={INPUT} />
+                  </label>
+                </div>
+                <label className="text-sm text-slate-700">
+                  Mobile
+                  <input name={`roster_${i}_phone`} defaultValue={r?.phone ?? ""} placeholder="+16475551234" className={INPUT} />
+                </label>
+                <label className="text-sm text-slate-700">
+                  Email
+                  <input type="email" name={`roster_${i}_email`} defaultValue={r?.email ?? ""} className={INPUT} />
+                </label>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {WEEKDAYS.map((d) => (
+                  <label key={d} className="flex items-center gap-1.5 text-sm text-slate-700">
+                    <input
+                      type="checkbox"
+                      name={`roster_${i}_${d}`}
+                      defaultChecked={r?.days.includes(d) ?? false}
+                      className="h-4 w-4 rounded border-slate-300"
+                    />
+                    {DAY_LABEL[d]}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          );
+        })}
+      </Section>
+
+      <Section title="Appointment requests">
+        <label className="flex items-center gap-3">
+          <input
+            type="checkbox"
+            name="booking_enabled"
+            defaultChecked={clinic.booking_enabled ?? false}
+            className="h-4 w-4 rounded border-slate-300"
+          />
+          <span className="text-sm text-slate-700">
+            Let autopilot offer open times and take appointment requests
+          </span>
+        </label>
+        <p className="text-sm text-slate-600">
+          Requests stay pending until your team confirms them. The patient then gets a confirmation
+          text, and an email if they gave one.
+        </p>
+        <Field
+          label="Calendar feed (iCal address)"
+          name="calendar_ics_url"
+          defaultValue={clinic.calendar_ics_url ?? ""}
+          placeholder="https://calendar.google.com/calendar/ical/.../basic.ics"
+          hint="Your calendar's private iCal link, so only free times are offered. Google Calendar: Settings, your calendar, Secret address in iCal format. Outlook: Settings, Calendar, Shared calendars, Publish a calendar, ICS link. Keep it private."
+        />
+        <Field
+          label="Appointment length (minutes)"
+          name="slot_minutes"
+          type="number"
+          defaultValue={String(clinic.slot_minutes ?? 60)}
+        />
+        <div>
+          <p className="text-sm font-medium text-slate-700">Hours to offer</p>
+          <p className="mt-1 text-xs text-slate-500">Leave a day blank to never offer it.</p>
+          <div className="mt-2 space-y-2">
+            {WEEKDAYS.map((d) => (
+              <div key={d} className="grid grid-cols-[3rem_1fr_1fr] items-center gap-2">
+                <span className="text-sm text-slate-700">{DAY_LABEL[d]}</span>
+                <input type="time" name={`hours_${d}_open`} defaultValue={hours[d]?.[0] ?? ""} aria-label={`${DAY_LABEL[d]} opens`} className={INPUT} />
+                <input type="time" name={`hours_${d}_close`} defaultValue={hours[d]?.[1] ?? ""} aria-label={`${DAY_LABEL[d]} closes`} className={INPUT} />
+              </div>
+            ))}
+          </div>
+        </div>
       </Section>
 
       <Section title="Conversation">

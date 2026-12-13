@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/api/", "/admin", "/dashboard", "/conversations", "/missed-calls", "/notifications", "/settings", "/billing", "/onboarding"],
+      disallow: ["/api/", "/admin", "/dashboard", "/conversations", "/missed-calls", "/appointments", "/notifications", "/settings", "/billing", "/onboarding"],
     },
     sitemap: "https://www.catchlineservices.com/sitemap.xml",
   };

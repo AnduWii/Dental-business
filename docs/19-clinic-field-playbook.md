@@ -109,8 +109,8 @@ They sign up at `https://www.catchlineservices.com/signup`, or we do it for them
 In their settings:
 - **Catchline phone number** = the new number as `+1XXXXXXXXXX` (exact; one clinic per number).
 - **Front-desk mobile** and **notification email** from Step 1.
-- **First text-back message**: check the clinic name reads right. The "This is an automated
-  assistant." line is added automatically.
+- **First text-back message**: check the clinic name reads right. Nothing is added to it
+  automatically.
 - **Autopilot on.** Save.
 
 ### Step 5 · Check the wiring (30 seconds)

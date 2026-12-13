@@ -131,8 +131,8 @@ npm run lint        # next lint
 ```
 
 ## Safety & compliance notes
-- The AI is an **intake assistant, not a receptionist**, it never books, prices, or gives
-  clinical advice. Suspected emergencies are escalated (call 911 / go to ER) and page the clinic.
+- The AI is a **text message intake assistant, not a receptionist** (no AI ever answers or talks on calls). It never books on its own (it can only reserve a
+  time for staff to approve), never quotes prices, and never gives clinical advice. Suspected emergencies are escalated (call 911 / go to ER) and page the clinic.
 - STOP/START/HELP opt-out is honoured (CASL/TCPA). Opted-out patients are never texted.
 - Twilio webhook signatures are validated in production.
 - All tenant data is isolated with Postgres Row Level Security.

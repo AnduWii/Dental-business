@@ -13,6 +13,7 @@ const PROTECTED = [
   "/settings",
   "/notifications",
   "/missed-calls",
+  "/appointments",
   "/onboarding",
   "/admin",
 ];

@@ -13,6 +13,11 @@ new session: read this, then `README.md` and `docs/`.
 > periods, or parentheses instead. The AI intake prompt enforces this too. Keep the repo at zero
 > em dashes.
 >
+> **Positioning rule (applies to all copy, SMS, voice, legal, docs, pitch): Catchline is a text
+> message assistant, NOT an AI receptionist.** Nothing may say or imply that an AI answers,
+> takes, or talks on phone calls. The call leg is only a short pre-set greeting + voicemail; all
+> automated conversation is by text ("automated text assistant"). Landing page updated last.
+>
 > **Design-system rule (applies to all UI): follow [`docs/15-design-system.md`](docs/15-design-system.md).**
 > Cool chalk base, ink text, logo-teal accent, dispatch amber for status only (2026-12-04), Young
 > Serif headings + Public Sans body, the word "Catchline" is the only accented word, no labels
@@ -60,7 +65,8 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time NOT YET APPLIED). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time NOT YET APPLIED, 0007 appointment requests + front-desk schedule
+NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -137,6 +143,44 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
 - **First pilot in progress: Emerald Park Dental** (owner's relative, free 14-day pilot). Clinic
   configured, internal tests passed; blocked only on conditional forwarding on their Rogers
   business landline (see "Immediate next steps").
+- **Voicemail capture (2026-11-30, branch `claude/project-thread-44bzi8`):** the forwarded call
+  now plays a greeting ("we've just texted you, or leave a message after the tone"), records up
+  to 2 minutes, and Twilio posts the transcript to `POST /api/twilio/recording`. The transcript
+  is stored as an inbound "Voicemail: ..." message on the conversation, run through the intake
+  extractor (name/reason/urgency, reply discarded, never texted), the call is marked
+  `voicemail`, and the front desk is paged ("New voicemail", or emergency). No migration (uses the
+  existing `voicemail` call status and `messages`). Hidden caller IDs skip the text-back and hear
+  a voicemail-only greeting. ⏳ Still to do before relying on it: a "this call may be recorded"
+  notice in the greeting and Privacy Policy/DPA coverage of recordings + transcripts (counsel).
+- **Appointment requests + calendar + front-desk schedule (2026-11-30, same branch, migration
+  `0007_booking.sql` NOT YET APPLIED; everything below is inert until it is, and booking is off
+  per clinic until Settings > Appointment requests is ticked):** the AI offers up to 3 open
+  times from the clinic's hours minus busy times on its calendar (any private iCal feed: Google,
+  Outlook/365, iCloud, PMS exports; `src/lib/calendar.ts`, only start/end are read) minus times
+  already held. If the feed is set but unreadable, no times are offered. The patient's pick is
+  RESERVED as a PENDING `appointments` row and the AI says it is not booked until the clinic
+  approves. First come, first served (unique index, one live hold per slot): a later patient who
+  asks for a reserved time is told it's likely unavailable and put on that time's waitlist; when
+  it frees up (staff decline, staff move it, or the first patient switches times) the
+  longest-waiting patient is texted/emailed that it opened up, with a reply-by time (about 2h,
+  rounded up to the hour, pushed to 10 AM if overnight, at least 2h before the appointment).
+  The time is held for them until then; Vercel Cron hits `/api/cron/waitlist` every 10 min
+  (needs `CRON_SECRET` in Vercel, else the route returns 503 and offers never expire) to expire
+  unanswered offers and pass the time to the next person (`src/lib/waitlist.ts`). A "no"
+  (the AI's `decline_offer`), or picking a different time, releases the offer immediately. If staff move a
+  request to a time someone else holds, it isn't double-booked: the request is canceled, the
+  patient is texted (and emailed) that the time is unavailable and can rebook by replying (the
+  conversation is put back on autopilot) or by calling. Staff confirm (optionally changing the time) or
+  decline on the conversation page or `/appointments`; confirm texts the patient and emails them
+  if they gave an email (needs Resend). Front-desk pages now go to whoever is on shift
+  (Settings > Front-desk schedule, `src/lib/roster.ts`), falling back to notify_phone/email, and
+  the end-of-intake page is a full summary (`src/lib/summary.ts`). Terms updated 2026-11-30
+  (app + `docs/legal/`): Catchline doesn't book on its own, it reserves times for staff approval.
+  ⚠️ Before enabling for a real clinic: counsel re-review of that Terms change, and the Privacy
+  Policy/DPA still don't cover patient emails or reading the clinic's calendar. The landing FAQ
+  still says the assistant never books or promises availability (true with appointment requests
+  off, the default); owner says update the landing page last. With appointment requests ON, the
+  free-text preferred-time question (0006) still runs, then the AI offers real open times.
 - **No AI disclosure in texts (owner decision, 2026-12-03); handoff on request stays.** The first
   text-back and the landing demo no longer say "This is an automated assistant" (that line was added
   2026-11-30 for RCDSO AI guidance rec 11 and removed at the owner's request). Fixed rules, do not
@@ -232,7 +276,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 75 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 118 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -302,7 +346,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 75 unit tests (Vitest)
+npm run test       # 118 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

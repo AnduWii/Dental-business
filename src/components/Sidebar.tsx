@@ -7,6 +7,7 @@ import { BRAND } from "@/lib/constants";
 const NAV = [
   { href: "/dashboard", label: "Inbox", Icon: InboxIcon },
   { href: "/missed-calls", label: "Missed calls", Icon: PhoneIcon },
+  { href: "/appointments", label: "Appointments", Icon: CalendarIcon },
   { href: "/notifications", label: "Notifications", Icon: BellIcon },
   { href: "/billing", label: "Billing", Icon: CardIcon },
   { href: "/settings", label: "Settings", Icon: GearIcon },
@@ -89,6 +90,14 @@ function PhoneIcon({ className }: { className?: string }) {
     <Svg className={className}>
       <path d="M14.5 4.5 19 9M19 4.5 14.5 9" />
       <path d="M3 5.5a2 2 0 0 1 2-2h2.3a1 1 0 0 1 1 .76l.9 3.6a1 1 0 0 1-.5 1.1L8 10a14 14 0 0 0 6 6l1-1.1a1 1 0 0 1 1.1-.3l3.6.9a1 1 0 0 1 .76 1V20a2 2 0 0 1-2 2A17 17 0 0 1 3 5.5z" />
+    </Svg>
+  );
+}
+function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <Svg className={className}>
+      <rect x="3.5" y="5" width="17" height="15.5" rx="2" />
+      <path d="M3.5 10h17M8 3v4M16 3v4" />
     </Svg>
   );
 }

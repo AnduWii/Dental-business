@@ -4,7 +4,8 @@ import { ConversationView } from "@/components/ConversationView";
 import { LeadBanner } from "@/components/LeadBanner";
 import { UrgencyBadge, StatusBadge, IntentBadge } from "@/components/ui/badges";
 import { formatPhone } from "@/lib/format";
-import type { Conversation, Message, Patient } from "@/lib/types";
+import { AppointmentPanel } from "@/components/AppointmentPanel";
+import type { Appointment, Clinic, Conversation, Message, Patient } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +29,25 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
     .returns<Message[]>();
 
   const patient = conversation.patient;
+
+  // Current appointment request (table exists once migration 0007 is applied):
+  // a live reservation first, else the most recent waitlist/other row.
+  const { data: appts } = await supabase
+    .from("appointments")
+    .select("*")
+    .eq("conversation_id", id)
+    .order("created_at", { ascending: false })
+    .limit(10)
+    .returns<Appointment[]>();
+  const appointment =
+    (appts ?? []).find((a) => a.status === "pending" || a.status === "confirmed") ??
+    (appts ?? [])[0] ??
+    null;
+  const { data: clinic } = await supabase
+    .from("clinics")
+    .select("timezone")
+    .eq("id", conversation.clinic_id)
+    .maybeSingle<Pick<Clinic, "timezone">>();
 
   return (
     <div className="flex h-full">
@@ -89,6 +109,13 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             value={conversation.intake_complete ? "Complete" : "In progress"}
           />
         </dl>
+        {appointment && (
+          <AppointmentPanel
+            appointment={appointment}
+            timezone={clinic?.timezone || "America/Toronto"}
+            patientEmail={patient?.email ?? null}
+          />
+        )}
       </aside>
     </div>
   );
