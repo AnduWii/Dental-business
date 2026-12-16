@@ -65,8 +65,8 @@ public URL Twilio calls, or signature validation 403s every webhook.
 
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
-billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time NOT YET APPLIED, 0007 appointment requests + front-desk schedule
-NOT YET APPLIED). `audit_log` is append-only via triggers and its
+billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time APPLIED 2026-12-16, 0007 appointment requests + front-desk schedule
+APPLIED 2026-12-16). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -153,7 +153,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   a voicemail-only greeting. ⏳ Still to do before relying on it: a "this call may be recorded"
   notice in the greeting and Privacy Policy/DPA coverage of recordings + transcripts (counsel).
 - **Appointment requests + calendar + front-desk schedule (2026-11-30, same branch, migration
-  `0007_booking.sql` NOT YET APPLIED; everything below is inert until it is, and booking is off
+  `0007_booking.sql` APPLIED 2026-12-16 and `CRON_SECRET` set in Vercel the same day; booking is off
   per clinic until Settings > Appointment requests is ticked):** the AI offers up to 3 open
   times from the clinic's hours minus busy times on its calendar (any private iCal feed: Google,
   Outlook/365, iCloud, PMS exports; `src/lib/calendar.ts`, only start/end are read) minus times
@@ -252,9 +252,8 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   also works in French, Spanish, Portuguese and Italian, with the confirmation in that language
   (`src/lib/disclosure.ts`). The scripted fallback and the 911 keyword net stay English. A banner
   over the thread shows Preferred time, Urgency and Reason, on the dashboard conversation page
-  (`src/components/LeadBanner.tsx`) and the hero demo. **Migration 0006 (`preferred_time`) is NOT
-  YET APPLIED**: until it is, the time is asked and sent in the front-desk page but not saved (the
-  write is separate and its error ignored). **Lead ring:** a caller's FIRST text fires one loud
+  (`src/components/LeadBanner.tsx`) and the hero demo. **Migration 0006 (`preferred_time`) applied
+  2026-12-16**, so the time is now saved and shown in the banner. **Lead ring:** a caller's FIRST text fires one loud
   ring (`FIRST_REPLY_TITLE` in `src/lib/alert-level.ts`: three double-rings, a long buzz on
   Android, an amber banner and flashing tab title on the dashboard, a sticky push alert); later
   texts and the intake summary only chime. Dashboard sound is now on by default (one click per
