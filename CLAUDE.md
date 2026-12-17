@@ -193,6 +193,13 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   after 24 hours with no messages or staff changes (`AUTOPILOT_RESET_HOURS` in
   `src/lib/autopilot.ts`, applied in both Twilio webhooks). Before this, a returning caller got
   the text-back and then silence. Clinics with autopilot switched off are never reset.
+- **Texts after a confirmed appointment get answered (2026-12-17):** the assistant now knows the
+  patient's confirmed time (`confirmedLabel` in `src/lib/availability.ts` + `bookingRules`), so
+  "can I move it to 3?" offers open times and reserves the new one as a change request; the old
+  confirmed time stays until staff confirm the new one, then it is canceled and released to the
+  waitlist (`confirmAppointment`). Any other text about a confirmed appointment pages the desk.
+  The 20-per-hour auto-reply cap now counts only replies since the last staff text, and when it
+  trips the caller gets one holding text instead of silence (`LIMIT_HOLDING_REPLY`).
 - **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
   conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
   `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes
@@ -285,7 +292,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 126 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 127 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -355,7 +362,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 126 unit tests (Vitest)
+npm run test       # 127 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit

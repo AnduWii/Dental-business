@@ -12,7 +12,7 @@ import { runIntake, type IntakeTurn } from "@/lib/ai/intake";
 import { notifyClinic } from "@/lib/notify";
 import { handoffLanguage, humanHandoffReply } from "@/lib/disclosure";
 import { FIRST_REPLY_TITLE } from "@/lib/alert-level";
-import { autoReplyLimitReached } from "@/lib/ratelimit";
+import { autoReplyLimitReached, LIMIT_HOLDING_REPLY } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
 import { loadBookingContext } from "@/lib/availability";
@@ -195,6 +195,27 @@ export async function POST(req: NextRequest) {
       .from("conversations")
       .update({ status: "needs_attention", mode: "human" })
       .eq("id", conversation.id);
+    // One last holding text so the caller isn't left on read. The thread is in
+    // human mode now, so this can't repeat.
+    try {
+      const msg = await sendSms({
+        to: from,
+        from: clinic.twilio_number!,
+        messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
+        body: LIMIT_HOLDING_REPLY,
+      });
+      await admin.from("messages").insert({
+        clinic_id: clinic.id,
+        conversation_id: conversation.id,
+        direction: "outbound",
+        sender: "system",
+        body: LIMIT_HOLDING_REPLY,
+        twilio_sid: msg.sid,
+        status: msg.status,
+      });
+    } catch (err) {
+      console.error("[sms] limit holding reply failed:", err);
+    }
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
@@ -228,6 +249,7 @@ export async function POST(req: NextRequest) {
       ? {
           slots: booking.slots,
           pendingLabel: booking.pendingLabel,
+          confirmedLabel: booking.confirmedLabel,
           hasEmail: Boolean(patient!.email),
           requestedByOthers: booking.requestedByOthers,
           offeredLabel: booking.offeredLabel,
@@ -338,8 +360,11 @@ export async function POST(req: NextRequest) {
 
   // --- persist captured lead fields ---
   const wasComplete = conversation.intake_complete;
+  // A text after staff confirmed an appointment (change, cancel, running late)
+  // always needs a person to see it.
+  const aboutConfirmed = Boolean(booking?.confirmed) && !requestedLabel && !result.emergency;
   const newStatus =
-    result.emergency || result.fields.intake_complete || requestedLabel
+    result.emergency || result.fields.intake_complete || requestedLabel || aboutConfirmed
       ? "needs_attention"
       : "active";
 
@@ -391,13 +416,26 @@ export async function POST(req: NextRequest) {
         sms: false,
       });
     }
+    if (aboutConfirmed) {
+      await notifyClinic({
+        clinic,
+        conversationId: conversation.id,
+        type: "new_message",
+        title: `About the ${booking!.confirmedLabel} appointment`,
+        body: `${who}: ${body.slice(0, 140)}`,
+      });
+    }
     if (requestedLabel || (result.fields.intake_complete && !wasComplete)) {
       // Page whoever is on the front desk now with the full summary.
       await notifyClinic({
         clinic,
         conversationId: conversation.id,
         type: "new_lead",
-        title: requestedLabel ? "Appointment request" : "New patient lead",
+        title: requestedLabel
+          ? booking?.confirmedLabel
+            ? `Change request (now ${booking.confirmedLabel})`
+            : "Appointment request"
+          : "New patient lead",
         body: leadSummary({
           name: result.fields.caller_name,
           phone: from,

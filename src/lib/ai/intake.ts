@@ -41,6 +41,7 @@ export interface IntakeContext {
   booking?: {
     slots: Slot[]; // open times the AI may offer (nothing else)
     pendingLabel: string | null; // a request already waiting on the clinic
+    confirmedLabel?: string | null; // an appointment the clinic already confirmed
     hasEmail: boolean; // patient already gave an email
     requestedByOthers?: Slot[]; // reserved first by someone else (waitlist if picked)
     offeredLabel?: string | null; // a waitlisted time that just opened up for them
@@ -131,6 +132,16 @@ export function bookingRules(booking: NonNullable<IntakeContext["booking"]>): st
     );
   } else {
     lines.push(`- We already have their email. Set email to null unless they give a new one.`);
+  }
+  if (booking.confirmedLabel) {
+    lines.push(
+      `- The clinic already CONFIRMED their appointment for ${booking.confirmedLabel}. If they want to`,
+      `  change it, offer times from AVAILABLE TIMES that match what they ask for (that confirmed`,
+      `  time itself is not on the list). When they pick one, set requested_slot to it and tell them`,
+      `  you've sent the change to the clinic, their ${booking.confirmedLabel} appointment stays as it`,
+      `  is until the clinic confirms the new time by text. If they want to cancel, tell them you've`,
+      `  let the team know and they will confirm the cancellation. Never say it is changed or canceled.`,
+    );
   }
   if (booking.pendingLabel) {
     lines.push(

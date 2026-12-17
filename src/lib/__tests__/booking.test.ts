@@ -326,4 +326,16 @@ describe("assistant's list of open times", () => {
     expect(lines).toContain("Fri, Dec 18:\n- 2:30 PM = 2026-12-18T19:30:00.000Z\n- 4:30 PM = 2026-12-18T21:30:00.000Z\nSat, Dec 19:");
     expect(lines).toContain("Never call a time the latest if a later one is listed.");
   });
+
+  it("tells the assistant about a confirmed appointment so a change request gets an answer", () => {
+    const lines = bookingRules({
+      slots: [{ iso: "2026-12-19T20:00:00.000Z", label: "Sat, Dec 19, 3:00 PM" }],
+      pendingLabel: null,
+      confirmedLabel: "Sat, Dec 19, 4:00 PM",
+      hasEmail: true,
+    }).join("\n");
+    expect(lines).toContain("already CONFIRMED their appointment for Sat, Dec 19, 4:00 PM");
+    expect(lines).toContain("stays as it\n  is until the clinic confirms the new time");
+    expect(lines).toContain("- 3:00 PM = 2026-12-19T20:00:00.000Z");
+  });
 });

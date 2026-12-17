@@ -11,6 +11,10 @@ export interface BookingContext {
   slots: Slot[];
   pending: Appointment | null;
   pendingLabel: string | null;
+  // This patient's next CONFIRMED appointment, so the assistant can handle
+  // "can I change it?" after staff confirmed (the confirmation text invites it).
+  confirmed: Appointment | null;
+  confirmedLabel: string | null;
   // Times another patient reserved first (pending). Asking for one puts this
   // patient on its waitlist.
   requestedByOthers: Slot[];
@@ -92,6 +96,11 @@ export async function loadBookingContext(
   const pending =
     held.find((a) => a.conversation_id === conversationId && a.status === "pending") ?? null;
 
+  const confirmed =
+    held
+      .filter((a) => a.conversation_id === conversationId && a.status === "confirmed")
+      .sort((x, y) => x.start_at.localeCompare(y.start_at))[0] ?? null;
+
   const seen = new Set<string>();
   const requestedByOthers: Slot[] = [];
   for (const a of held || []) {
@@ -108,6 +117,8 @@ export async function loadBookingContext(
     slots,
     pending,
     pendingLabel: pending ? formatSlot(pending.start_at, clinic.timezone) : null,
+    confirmed,
+    confirmedLabel: confirmed ? formatSlot(confirmed.start_at, clinic.timezone) : null,
     requestedByOthers,
     offer: offeredIso && slots.some((s) => s.iso === offeredIso) ? ownOffer : null,
     offeredLabel:

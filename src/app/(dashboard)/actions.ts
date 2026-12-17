@@ -397,6 +397,20 @@ export async function confirmAppointment(formData: FormData) {
     await releaseSlot(admin, clinic, appt.start_at);
   }
 
+  // This was a change to an appointment already confirmed on this thread:
+  // the old time is replaced, so cancel it and free it for the waitlist.
+  if (appt.conversation_id) {
+    const { data: replaced } = await admin
+      .from("appointments")
+      .update({ status: "canceled" })
+      .eq("conversation_id", appt.conversation_id)
+      .eq("status", "confirmed")
+      .neq("id", appt.id)
+      .gte("start_at", new Date().toISOString())
+      .select("start_at");
+    for (const r of replaced || []) await releaseSlot(admin, clinic, r.start_at);
+  }
+
   const label = formatSlot(startAt, clinic.timezone);
   const text = confirmationText(clinic.name, label);
   await textPatient(ctx, text);
