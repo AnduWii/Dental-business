@@ -17,6 +17,7 @@ import { sanitizeText, LIMITS } from "@/lib/validation";
 import { env } from "@/lib/env";
 import { loadBookingContext } from "@/lib/availability";
 import { formatSlot, waitlistedText } from "@/lib/booking";
+import { shouldResumeAutopilot } from "@/lib/autopilot";
 import { clearOwnWaitlist, joinWaitlist, releaseSlot } from "@/lib/waitlist";
 import { leadSummary } from "@/lib/summary";
 import type { Clinic, Conversation, Message } from "@/lib/types";
@@ -87,6 +88,15 @@ export async function POST(req: NextRequest) {
 
   if (openConvo) {
     conversation = openConvo;
+    // Staff took this thread over a while ago and it has gone quiet: the
+    // patient is back, so autopilot answers again (src/lib/autopilot.ts).
+    if (shouldResumeAutopilot(openConvo, clinic.ai_enabled)) {
+      await admin
+        .from("conversations")
+        .update({ mode: "ai", status: "active" })
+        .eq("id", openConvo.id);
+      conversation = { ...openConvo, mode: "ai", status: "active" };
+    }
   } else {
     const { data: created } = await admin
       .from("conversations")

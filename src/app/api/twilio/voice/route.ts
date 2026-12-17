@@ -13,6 +13,7 @@ import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } fro
 import { isValidE164 } from "@/lib/validation";
 import { pushToClinic } from "@/lib/push";
 import { env } from "@/lib/env";
+import { shouldResumeAutopilot } from "@/lib/autopilot";
 
 export const dynamic = "force-dynamic";
 
@@ -74,7 +75,7 @@ export async function POST(req: NextRequest) {
   let conversationId: string | null = null;
   const { data: openConvo } = await admin
     .from("conversations")
-    .select("id")
+    .select("id, mode, last_message_at, updated_at")
     .eq("clinic_id", clinic.id)
     .eq("patient_id", patient!.id)
     .in("status", ["active", "needs_attention"])
@@ -84,6 +85,14 @@ export async function POST(req: NextRequest) {
 
   if (openConvo) {
     conversationId = openConvo.id;
+    // A thread staff took over long ago goes back to autopilot, so the
+    // patient's reply to this text-back gets answered (src/lib/autopilot.ts).
+    if (shouldResumeAutopilot(openConvo, clinic.ai_enabled)) {
+      await admin
+        .from("conversations")
+        .update({ mode: "ai", status: "active" })
+        .eq("id", openConvo.id);
+    }
   } else {
     const { data: convo } = await admin
       .from("conversations")

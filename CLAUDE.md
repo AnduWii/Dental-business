@@ -188,6 +188,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   `src/lib/disclosure.ts` `wantsHuman()` hands the thread to staff (human mode, confirmation text,
   desk paged) when a caller asks for a person OR asks whether they are talking to a bot/AI/person.
   Risk to raise with dental clinics: RCDSO recommends disclosure to patients.
+- **Autopilot resets after a quiet day (2026-12-17):** a thread in human mode (staff took over,
+  or the caller asked for a person) goes back to autopilot when the patient calls or texts again
+  after 24 hours with no messages or staff changes (`AUTOPILOT_RESET_HOURS` in
+  `src/lib/autopilot.ts`, applied in both Twilio webhooks). Before this, a returning caller got
+  the text-back and then silence. Clinics with autopilot switched off are never reset.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
   to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
   Vercel project moved to the `catchlineservices` team). Use the `www` address for
@@ -275,7 +280,7 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   the entity exists; keep a backup name in mind.
 - **Data residency:** Supabase **`ca-central-1` (Montreal)** for Canadian/PHIPA comfort.
 - **Hardening done:** input validation, security headers, append-only audit log, abuse/cost cap,
-  RLS multi-tenancy, Twilio signature checks, 118 unit tests + CI + Dependabot + secret scanning.
+  RLS multi-tenancy, Twilio signature checks, 124 unit tests + CI + Dependabot + secret scanning.
   MFA enabled on Google/Vercel/Supabase/Twilio (owner task, done 2026-07).
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
@@ -345,7 +350,7 @@ run the launch checklist"*).
 ```bash
 npm run dev        # local dev
 npm run build      # production build (also runs ESLint; the real pre-push gate)
-npm run test       # 118 unit tests (Vitest)
+npm run test       # 124 unit tests (Vitest)
 npx vitest run src/lib/__tests__/intake.test.ts   # one test file
 npx vitest run -t "captures the name"             # one test by name
 npm run typecheck  # tsc --noEmit
