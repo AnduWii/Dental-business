@@ -152,7 +152,7 @@ const EASIER_DAYS: string[] = [
   "Your team calls back already knowing the name, the reason and how urgent it is",
   "You keep your number, phone system and booking software, and the only new thing is a dashboard",
   "We set up your number and message, turn on forwarding and test it with you",
-  "$150 a month after a free 14-day pilot, and if it doesn't help we turn it off and you owe nothing",
+  "Pricing from about $150 a month, agreed with you after a free 14-day pilot, and if it doesn't help we turn it off and you owe nothing",
 ];
 
 function TickList({ items, className = "space-y-3" }: { items: string[]; className?: string }) {
