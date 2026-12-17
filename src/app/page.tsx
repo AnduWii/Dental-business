@@ -100,7 +100,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What does it cost, and is there a contract?",
-    a: "The first 14 days on your real line are free. After that it is $150 CAD a month for one business number, which covers your Catchline number, the text-back and intake, alerts to your team, the inbox and missed-call log, and setup with you. There is no contract and no setup fee. You can cancel at any time and we turn forwarding off with you.",
+    a: "The first 14 days on your real line are free. After that, pricing starts at about $150 CAD a month for one business number and is open to discussion: we agree a price that fits your business with you before you continue. It covers your Catchline number, the text-back and intake, alerts to your team, the inbox and missed-call log, and setup with you. There is no contract and no setup fee. You can cancel at any time and we turn forwarding off with you.",
   },
   {
     q: "We have more than one location. How does that work?",
@@ -214,7 +214,7 @@ const PILOT_STEPS: Array<{ title: string; body: string }> = [
   { title: "We set it up", body: "Your Catchline number, your text-back message and who gets the alerts." },
   { title: "We test it with you", body: "Call forwarding goes on and we make a test call on your real line." },
   { title: "Two weeks on your line", body: "Every call that rings out gets a text back and lands in your log." },
-  { title: "You decide", body: "We go through what it caught. Keep it for $150 a month, or we switch it off and you owe nothing." },
+  { title: "You decide", body: "We go through what it caught and agree a price that fits, or we switch it off and you owe nothing." },
 ];
 
 // About us. Names, roles and one-line bios only (as written in the team
@@ -638,7 +638,7 @@ export default function LandingPage() {
                     $150
                   </span>
                   <span className="text-[12px] font-medium text-slate-400 lg:text-[15px]">
-                    CAD per month, after the free 14-day pilot
+                    CAD a month as a starting point, open to discussion
                   </span>
                 </div>
               </Reveal>
@@ -651,6 +651,13 @@ export default function LandingPage() {
                     nothing.
                   </strong>{" "}
                   No contract, cancel anytime.
+                </p>
+              </Reveal>
+              <Reveal className="mt-4">
+                <p className="max-w-[44em] text-[16px] leading-relaxed text-slate-300 lg:text-[19px]">
+                  The price is not fixed. Every business is different, so we
+                agree the final monthly price with you after the pilot, based
+                on your call volume and what you need.
                 </p>
               </Reveal>
               <Reveal className="mt-4">
