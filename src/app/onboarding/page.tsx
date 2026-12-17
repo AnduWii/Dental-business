@@ -5,9 +5,11 @@ import { createClinic } from "@/app/(dashboard)/actions";
 export const dynamic = "force-dynamic";
 
 export default async function OnboardingPage() {
-  const { userId, clinic } = await getDashboardContext();
+  const { userId, email, isAdmin, clinic } = await getDashboardContext();
   if (!userId) redirect("/login");
   if (clinic) redirect("/dashboard");
+  // Platform admins manage clinics from /admin; never make them a new clinic.
+  if (isAdmin) redirect("/admin");
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 py-12">
@@ -51,6 +53,18 @@ export default async function OnboardingPage() {
             className="mt-1 w-full rounded-md bg-brand-600 px-4 py-3 font-semibold text-white transition-colors duration-150 hover:bg-brand-700"
           >
             Create my dashboard
+          </button>
+        </form>
+
+        {/* Someone who clicked "Sign in" while already signed in to an account
+            with no clinic lands here; show which account it is and a way out. */}
+        <form action="/auth/signout" method="post" className="mt-5 text-center text-sm text-slate-500">
+          Signed in as <span className="font-medium text-slate-700">{email}</span>. Not you?{" "}
+          <button
+            type="submit"
+            className="font-medium text-brand-600 underline-offset-2 transition-colors duration-150 hover:text-brand-700 hover:underline"
+          >
+            Sign out
           </button>
         </form>
       </div>
