@@ -297,9 +297,12 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
 - **Review fixes (2026-07):** missed-call notification only claims "Text-back sent" when true;
   Missed-calls "today" counts in the clinic's timezone; OpenGraph metadata with a crash-safe
   `metadataBase` (a malformed `NEXT_PUBLIC_APP_URL` can no longer break deploys).
-- **Stack: Next 15.5.22** (React 18), Vitest 4, `npm audit` 0 vulnerabilities (the 2026-10
-  advisory wave was patched: Next/eslint-config-next 15.5.19 → 15.5.22, postcss floor 8.5.23,
-  `sharp` >=0.35 override, transitive fixes). ⚠️ The `main`
+- **Stack: Next 15.5.31** (React 18), Vitest 4. `npm audit --omit=dev` 0 vulnerabilities
+  (2026-12-17: Next/eslint-config-next 15.5.22 → 15.5.31 closed the critical Next advisories,
+  incl. image-optimizer RCE and cache poisoning; Twilio's axios/follow-redirects/qs and sharp
+  bumped). 3 dev-only advisories remain (Vitest mocker, brace-expansion, glob): they need
+  Vitest 5, a major bump, and never ship. npm 10 crashes on `audit fix` (`edgesOut`); use
+  `npx npm@11 audit fix`. ⚠️ The `main`
   **branch ruleset is DISABLED** (it blocked deploy automation), re-enable with a bypass once a
   collaborator is added.
 - **Legal pages live, lawyer-reviewed (scored 8.5-9/10):** Privacy Policy (`/privacy`), Terms
