@@ -5,6 +5,8 @@
 import type { Clinic } from "@/lib/types";
 import { DEFAULT_HOURS, WEEKDAYS, parseHours } from "@/lib/booking";
 import { parseRoster, ROSTER_ROWS } from "@/lib/roster";
+import type { SaveResult } from "@/app/(dashboard)/actions";
+import { SaveSettingsButton, SettingsFormShell } from "@/components/SettingsFormShell";
 
 const DAY_LABEL: Record<(typeof WEEKDAYS)[number], string> = {
   sun: "Sun",
@@ -24,7 +26,7 @@ export function ClinicSettingsForm({
   appUrl,
 }: {
   clinic: Clinic;
-  action: (formData: FormData) => Promise<void>;
+  action: (formData: FormData) => Promise<SaveResult>;
   appUrl: string;
 }) {
   const voiceUrl = `${appUrl}/api/twilio/voice`;
@@ -33,7 +35,7 @@ export function ClinicSettingsForm({
   const roster = parseRoster(clinic.notify_schedule);
 
   return (
-    <form action={action} className="space-y-8">
+    <SettingsFormShell action={action} className="space-y-8">
       <input type="hidden" name="clinic_id" value={clinic.id} />
 
       <Section title="Clinic">
@@ -204,12 +206,7 @@ export function ClinicSettingsForm({
         </label>
       </Section>
 
-      <button
-        type="submit"
-        className="rounded-md bg-brand-600 px-6 py-3 font-medium text-white transition-colors duration-150 hover:bg-brand-700"
-      >
-        Save settings
-      </button>
+      <SaveSettingsButton />
 
       <Section title="Connect the phone (one-time setup)">
         <ol className="list-decimal space-y-2 pl-5 text-sm text-slate-600">
@@ -231,7 +228,7 @@ export function ClinicSettingsForm({
           Subscription: <span className="font-medium capitalize">{clinic.subscription_status}</span>
         </p>
       </Section>
-    </form>
+    </SettingsFormShell>
   );
 }
 

@@ -30,8 +30,8 @@ async function saveBookingSettings(
   admin: ReturnType<typeof createAdminClient>,
   clinicId: string,
   formData: FormData,
-) {
-  if (formData.get("booking_form") !== "1") return;
+): Promise<string | null> {
+  if (formData.get("booking_form") !== "1") return null;
   const hours: Record<string, [string, string]> = {};
   for (const day of WEEKDAYS) {
     const open = String(formData.get(`hours_${day}_open`) || "");
@@ -40,13 +40,14 @@ async function saveBookingSettings(
   }
   const slot = Number(formData.get("slot_minutes"));
   const rawUrl = String(formData.get("calendar_ics_url") || "").trim();
+  const calendarUrl = rawUrl ? normalizeCalendarUrl(rawUrl) : null;
   const { error } = await admin
     .from("clinics")
     .update({
       booking_enabled: formData.get("booking_enabled") === "on",
       booking_hours: parseHours(hours),
       slot_minutes: Number.isFinite(slot) && slot >= 15 && slot <= 240 ? Math.round(slot) : 60,
-      calendar_ics_url: rawUrl ? normalizeCalendarUrl(rawUrl) : null,
+      calendar_ics_url: calendarUrl,
       notify_schedule: parseRoster(
         Array.from({ length: ROSTER_ROWS }, (_, i) => ({
           name: sanitizeText(formData.get(`roster_${i}_name`), 60),
@@ -59,7 +60,28 @@ async function saveBookingSettings(
       ),
     })
     .eq("id", clinicId);
-  if (error) console.error("[settings] booking settings not saved (migration 0007?):", error.message);
+  if (error) {
+    console.error("[settings] booking settings not saved (migration 0007?):", error.message);
+    return "Appointment settings were not saved. Please try again.";
+  }
+  if (rawUrl && !calendarUrl) {
+    return "Everything else was saved, but the calendar link was not. Paste the private https or webcal address.";
+  }
+  return null;
+}
+
+// What the settings form shows next to its Save button.
+export type SaveResult = { ok: true; warning?: string } | { ok: false; error: string };
+
+function settingsResult(
+  mainError: { message: string } | null,
+  bookingProblem: string | null,
+): SaveResult {
+  if (mainError) {
+    console.error("[settings] clinic settings not saved:", mainError.message);
+    return { ok: false, error: "Settings were not saved. Please try again." };
+  }
+  return bookingProblem ? { ok: true, warning: bookingProblem } : { ok: true };
 }
 
 // Create the clinic + owner profile during onboarding.
@@ -106,7 +128,7 @@ export async function createClinic(formData: FormData) {
 }
 
 // Update clinic settings.
-export async function updateSettings(formData: FormData) {
+export async function updateSettings(formData: FormData): Promise<SaveResult> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -123,7 +145,7 @@ export async function updateSettings(formData: FormData) {
 
   const notifyEmailRaw = String(formData.get("notify_email") || "");
 
-  await admin
+  const { error: mainError } = await admin
     .from("clinics")
     .update({
       name: sanitizeText(formData.get("name"), LIMITS.clinicName),
@@ -136,7 +158,7 @@ export async function updateSettings(formData: FormData) {
       timezone: sanitizeText(formData.get("timezone"), 64) || "America/Toronto",
     })
     .eq("id", profile.clinic_id);
-  await saveBookingSettings(admin, profile.clinic_id, formData);
+  const bookingProblem = mainError ? null : await saveBookingSettings(admin, profile.clinic_id, formData);
 
   await logAudit({
     clinicId: profile.clinic_id,
@@ -147,11 +169,12 @@ export async function updateSettings(formData: FormData) {
 
   revalidatePath("/settings");
   revalidatePath("/dashboard");
+  return settingsResult(mainError, bookingProblem);
 }
 
 // Admin edits ANY clinic's settings (hybrid model: you do "free setup" for a
 // clinic that owns its own dashboard). Gated to platform admins.
-export async function updateClinicAsAdmin(formData: FormData) {
+export async function updateClinicAsAdmin(formData: FormData): Promise<SaveResult> {
   const supabase = await createClient();
   const {
     data: { user },
@@ -159,12 +182,12 @@ export async function updateClinicAsAdmin(formData: FormData) {
   if (!user || !isAdminEmail(user.email)) redirect("/login");
 
   const clinicId = String(formData.get("clinic_id") || "");
-  if (!clinicId) return;
+  if (!clinicId) return { ok: false, error: "No clinic selected." };
 
   const admin = createAdminClient();
   const notifyEmailRaw = String(formData.get("notify_email") || "");
 
-  await admin
+  const { error: mainError } = await admin
     .from("clinics")
     .update({
       name: sanitizeText(formData.get("name"), LIMITS.clinicName),
@@ -177,7 +200,7 @@ export async function updateClinicAsAdmin(formData: FormData) {
       timezone: sanitizeText(formData.get("timezone"), 64) || "America/Toronto",
     })
     .eq("id", clinicId);
-  await saveBookingSettings(admin, clinicId, formData);
+  const bookingProblem = mainError ? null : await saveBookingSettings(admin, clinicId, formData);
 
   await logAudit({
     clinicId,
@@ -187,6 +210,7 @@ export async function updateClinicAsAdmin(formData: FormData) {
   });
 
   revalidatePath(`/admin/clinics/${clinicId}`);
+  return settingsResult(mainError, bookingProblem);
 }
 
 // Admin deletes a clinic (used to clean up test/duplicate clinics). The schema
