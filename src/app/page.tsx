@@ -59,6 +59,10 @@ const FAQ: Array<{ q: string; a: string }> = [
     a: "A text from your Catchline number that opens with your business name, in words you approve before anything goes live. A typical first message thanks them for calling, says you missed them and asks what they need. Replies stay short and plain, one question at a time, so they read like a quick note from your office rather than a form.",
   },
   {
+    q: "What if the caller doesn't text in English?",
+    a: "Replies come back in whatever language the caller writes in, whether that is French, Spanish, Punjabi, Mandarin, Tagalog or another language, and switch if they switch. The first text-back is the message you set, so it goes out in that language. Your team always gets the summary in English.",
+  },
+  {
     q: "Can we change what the text says?",
     a: "Yes. We write the first version with you during setup, using the way you already talk to customers. After that you can edit the text-back message yourself in settings at any time, and the change applies to the next missed call. If you want help rewording it, send us what you have and we will suggest a version.",
   },

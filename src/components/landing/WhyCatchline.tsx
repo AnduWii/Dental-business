@@ -22,6 +22,7 @@ import { LANDING_IMAGES } from "@/lib/landing-images";
 const CAPABILITIES: string[] = [
   "Every forwarded caller gets a text within seconds, from your business number",
   "It asks for their name, the reason, how urgent it is and whether they want to book",
+  "It replies in whatever language the caller texts in, and your team's summary stays in English",
   "Your team gets a short summary by text on the phone you choose",
   "Urgent messages are flagged, and emergencies are told to call 911",
   "Every conversation sits in one inbox, and your team can reply from it",
