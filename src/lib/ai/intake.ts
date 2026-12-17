@@ -107,12 +107,17 @@ export function extractName(text: string): string | null {
   return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").slice(0, 60) || null;
 }
 
-function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] {
+export function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] {
   const lines = [
     ``,
     `APPOINTMENT REQUESTS (this clinic lets you take requests):`,
     `- If they want an appointment, ask what day and time suits them, then offer up to 3 times`,
     `  from AVAILABLE TIMES below that best match. Never offer or accept a time not on the list.`,
+    `  Morning means before 12 PM, afternoon 12 PM to 5 PM, evening after 5 PM.`,
+    `- If they ask for other, later or earlier times, or another day, read the WHOLE list again`,
+    `  and offer the next best matches you have not offered yet (for "later", times after the`,
+    `  ones you offered on that day, then the next days). Only say nothing else is open when no`,
+    `  listed time fits what they asked for. Never call a time the latest if a later one is listed.`,
     `- When they pick one, set requested_slot to that time's exact ISO value and tell them you've`,
     `  sent the request to the clinic and it is NOT booked until the clinic confirms it by text.`,
     `  Never say an appointment is booked or confirmed.`,
@@ -144,9 +149,20 @@ function bookingRules(booking: NonNullable<IntakeContext["booking"]>): string[] 
       `  do decline, thank them and ask if another time would work.`,
     );
   }
-  lines.push(``, `AVAILABLE TIMES (label = ISO value):`);
+  lines.push(``, `AVAILABLE TIMES, every open time for the next week, grouped by day (time = ISO value):`);
   if (booking.slots.length === 0) lines.push(`(none in the next week)`);
-  for (const s of booking.slots) lines.push(`- ${s.label} = ${s.iso}`);
+  let day = "";
+  for (const s of booking.slots) {
+    // Labels look like "Fri, Dec 18, 2:30 PM": the day is everything before the last comma.
+    const cut = s.label.lastIndexOf(", ");
+    const slotDay = cut > 0 ? s.label.slice(0, cut) : s.label;
+    const time = cut > 0 ? s.label.slice(cut + 2) : s.label;
+    if (slotDay !== day) {
+      day = slotDay;
+      lines.push(`${day}:`);
+    }
+    lines.push(`- ${time} = ${s.iso}`);
+  }
   const others = booking.requestedByOthers ?? [];
   if (others.length) {
     lines.push(

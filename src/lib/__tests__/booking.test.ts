@@ -18,6 +18,7 @@ import {
 import { busyFromIcs, normalizeCalendarUrl } from "@/lib/calendar";
 import { onDutyContacts, parseRoster } from "@/lib/roster";
 import { leadSummary } from "@/lib/summary";
+import { bookingRules } from "@/lib/ai/intake";
 import { runIntake } from "@/lib/ai/intake";
 
 const TZ = "America/Toronto";
@@ -291,5 +292,38 @@ describe("intake booking fields", () => {
     const res = await runIntake(ctx);
     expect(res.fields.requested_slot).toBeNull();
     expect(res.fields.email).toBeNull();
+  });
+});
+
+describe("assistant's list of open times", () => {
+  it("covers the whole week, not just the first 40 times", () => {
+    const d: [string, string] = ["09:00", "17:00"];
+    const slots = openSlots({
+      hours: { mon: d, tue: d, wed: d, thu: d, fri: d, sat: d },
+      slotMinutes: 30,
+      tz: "America/Toronto",
+      now: new Date("2026-12-17T00:41:00Z"), // Wed, Dec 16, 7:41 PM in Toronto
+      taken: [],
+      days: 7,
+      max: 400,
+    });
+    expect(slots.length).toBeGreaterThan(40);
+    expect(slots.some((s) => s.label.startsWith("Wed, Dec 23"))).toBe(true);
+  });
+
+  it("groups times by day and tells the assistant to offer later ones when asked", () => {
+    const lines = bookingRules({
+      slots: [
+        { iso: "2026-12-18T19:30:00.000Z", label: "Fri, Dec 18, 2:30 PM" },
+        { iso: "2026-12-18T21:30:00.000Z", label: "Fri, Dec 18, 4:30 PM" },
+        { iso: "2026-12-19T17:00:00.000Z", label: "Sat, Dec 19, 12:00 PM" },
+      ],
+      pendingLabel: null,
+      hasEmail: false,
+      requestedByOthers: [],
+      offeredLabel: null,
+    }).join("\n");
+    expect(lines).toContain("Fri, Dec 18:\n- 2:30 PM = 2026-12-18T19:30:00.000Z\n- 4:30 PM = 2026-12-18T21:30:00.000Z\nSat, Dec 19:");
+    expect(lines).toContain("Never call a time the latest if a later one is listed.");
   });
 });

@@ -22,6 +22,7 @@ export interface BookingContext {
 }
 
 const DAYS_AHEAD = 7;
+const MAX_SLOTS = 400;
 
 export async function loadBookingContext(
   admin: SupabaseClient,
@@ -83,6 +84,9 @@ export async function loadBookingContext(
         taken: held.map((a) => a.start_at),
         busy,
         days: DAYS_AHEAD,
+        // The whole week, so the assistant never tells a caller a later day is
+        // full just because the list was cut short (it used to stop at 40).
+        max: MAX_SLOTS,
       });
 
   const pending =
