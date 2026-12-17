@@ -12,6 +12,7 @@ import { emailPatient } from "@/lib/notify";
 import { normalizeCalendarUrl } from "@/lib/calendar";
 import { parseRoster, ROSTER_ROWS } from "@/lib/roster";
 import { releaseSlot } from "@/lib/waitlist";
+import { requireClinicMember } from "@/lib/auth";
 import {
   WEEKDAYS,
   confirmationText,
@@ -434,4 +435,57 @@ export async function declineAppointment(formData: FormData) {
   });
   if (appt.conversation_id) revalidatePath(`/conversations/${appt.conversation_id}`);
   revalidatePath("/appointments");
+}
+
+// Clinic staff permanently delete one conversation: its messages, appointment
+// requests and alerts go with it. The patient's contact record and the missed
+// call log stay (the call log just loses its link to the thread). Any live
+// appointment hold is released, so a patient waiting for that time is offered it.
+export async function deleteConversation(
+  conversationId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return { ok: false, error: "Please sign in again." };
+
+  const admin = createAdminClient();
+  const member = await requireClinicMember(admin, user.id, String(conversationId || ""));
+  if (!member) return { ok: false, error: "This conversation was not found." };
+  const { clinic, conversation } = member;
+
+  const { data: live } = await admin
+    .from("appointments")
+    .select("start_at")
+    .eq("conversation_id", conversation.id)
+    .in("status", ["pending", "confirmed", "offered"]);
+
+  // Alerts quote the patient's messages, so they go too (they would otherwise
+  // survive with their link to the conversation cleared).
+  await admin.from("notifications").delete().eq("conversation_id", conversation.id);
+
+  const { error } = await admin
+    .from("conversations")
+    .delete()
+    .eq("id", conversation.id)
+    .eq("clinic_id", clinic.id);
+  if (error) {
+    console.error("[conversations] delete failed:", error.message);
+    return { ok: false, error: "The conversation could not be deleted. Please try again." };
+  }
+
+  for (const a of live ?? []) await releaseSlot(admin, clinic, a.start_at);
+
+  await logAudit({
+    clinicId: clinic.id,
+    actorEmail: user.email,
+    action: "conversation.delete",
+    target: conversation.id,
+  });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/appointments");
+  revalidatePath("/notifications");
+  return { ok: true };
 }

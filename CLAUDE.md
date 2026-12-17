@@ -193,6 +193,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   after 24 hours with no messages or staff changes (`AUTOPILOT_RESET_HOURS` in
   `src/lib/autopilot.ts`, applied in both Twilio webhooks). Before this, a returning caller got
   the text-back and then silence. Clinics with autopilot switched off are never reset.
+- **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
+  conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
+  `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes
+  the thread's messages, appointment requests and alerts; live holds are released to the
+  waitlist; the patient record and missed-call log stay; `conversation.delete` is audit-logged.
 - **Domain moved to `https://www.catchlineservices.com` (2026-11-30).** The bare domain 308-redirects
   to `www`, and the old `dental-business-dusky.vercel.app` URL is DEAD (DEPLOYMENT_NOT_FOUND; the
   Vercel project moved to the `catchlineservices` team). Use the `www` address for

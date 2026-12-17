@@ -5,6 +5,7 @@ import { LeadBanner } from "@/components/LeadBanner";
 import { UrgencyBadge, StatusBadge, IntentBadge } from "@/components/ui/badges";
 import { formatPhone } from "@/lib/format";
 import { AppointmentPanel } from "@/components/AppointmentPanel";
+import { DeleteConversationButton } from "@/components/DeleteConversationButton";
 import type { Appointment, Clinic, Conversation, Message, Patient } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -116,6 +117,10 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             patientEmail={patient?.email ?? null}
           />
         )}
+        <DeleteConversationButton
+          conversationId={conversation.id}
+          who={conversation.caller_name || patient?.name || formatPhone(patient?.phone) || "this caller"}
+        />
       </aside>
     </div>
   );
