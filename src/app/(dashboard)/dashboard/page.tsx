@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getDashboardContext } from "@/lib/auth";
 import { RealtimeRefresher } from "@/components/RealtimeRefresher";
 import { UrgencyBadge, StatusBadge, ModeBadge, IntentBadge } from "@/components/ui/badges";
-import { StatCard } from "@/components/ui/StatCard";
+import { KeyFigure } from "@/components/ui/KeyFigure";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { formatPhone, timeAgo } from "@/lib/format";
 import type { ConversationWithPatient } from "@/lib/types";
@@ -14,13 +14,15 @@ export default async function InboxPage() {
   const { clinic } = await getDashboardContext();
   const supabase = await createClient();
 
-  const { data: conversations } = await supabase
+  const { data: conversations, error } = await supabase
     .from("conversations")
     .select("*, patient:patients(*)")
     .order("last_message_at", { ascending: false })
     .limit(100)
     .returns<ConversationWithPatient[]>();
 
+  // An outage must not look like an empty inbox: show the error page instead.
+  if (error) throw new Error(`inbox load failed: ${error.message}`);
   const list = conversations ?? [];
   const needsAttention = list.filter((c) => c.status === "needs_attention").length;
   const active = list.filter((c) => c.status === "active").length;
@@ -32,16 +34,29 @@ export default async function InboxPage() {
 
       <header className="border-b border-slate-200 bg-white px-8 py-5">
         <h1 className="text-xl font-semibold text-brand-900">Inbox</h1>
-        <p className="mt-1 text-sm text-slate-500">Every patient conversation, newest first.</p>
+        {list.length > 0 ? (
+          <div className="mt-4">
+            <KeyFigure
+              value={needsAttention}
+              tone={needsAttention > 0 ? "attention" : "quiet"}
+              caption={
+                needsAttention === 0
+                  ? "conversations waiting on your team"
+                  : needsAttention === 1
+                    ? "conversation needs your team"
+                    : "conversations need your team"
+              }
+            >
+              {active} still with autopilot. {leadsCaptured} of the {list.length}{" "}
+              {list.length === 100 ? "latest " : ""}conversations became leads.
+            </KeyFigure>
+          </div>
+        ) : (
+          <p className="mt-1 text-sm text-slate-500">Every caller conversation, newest first.</p>
+        )}
       </header>
 
       <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">
-        <div className="mb-6 flex flex-col divide-y divide-slate-200 overflow-hidden rounded-lg border border-slate-200 bg-white sm:flex-row sm:divide-x sm:divide-y-0">
-          <StatCard label="Need attention" value={needsAttention} tone="alert" />
-          <StatCard label="Active" value={active} tone="active" />
-          <StatCard label="Leads captured" value={leadsCaptured} />
-          <StatCard label="Total" value={list.length} />
-        </div>
         {list.length === 0 ? (
           <EmptyState
             title="No conversations yet"

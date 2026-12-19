@@ -13,7 +13,7 @@ export default async function NotificationsPage() {
   const supabase = await createClient();
 
   // Dashboard-channel rows are the user-facing feed (sms/email rows are send logs).
-  const { data: notifications } = await supabase
+  const { data: notifications, error } = await supabase
     .from("notifications")
     .select("*")
     .eq("channel", "dashboard")
@@ -21,6 +21,7 @@ export default async function NotificationsPage() {
     .limit(100)
     .returns<Notification[]>();
 
+  if (error) throw new Error(`notifications load failed: ${error.message}`);
   const list = notifications ?? [];
 
   return (

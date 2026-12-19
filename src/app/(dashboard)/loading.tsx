@@ -8,6 +8,7 @@ export default function DashboardLoading() {
     <div className="flex h-full flex-col" role="status">
       <header className="border-b border-slate-200 bg-white px-8 py-5">
         <Skeleton className="h-6 w-40" />
+        <Skeleton className="mt-4 h-10 w-56" />
         <Skeleton className="mt-3 h-4 w-72" />
       </header>
 

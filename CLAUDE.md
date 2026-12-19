@@ -200,6 +200,13 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   waitlist (`confirmAppointment`). Any other text about a confirmed appointment pages the desk.
   The 20-per-hour auto-reply cap now counts only replies since the last staff text, and when it
   trips the caller gets one holding text instead of silence (`LIMIT_HOLDING_REPLY`).
+- **Key numbers + empty/loading/error states (2026-12-19, owner):** Inbox, Missed calls,
+  Appointments and /admin lead with one big number (`KeyFigure`) instead of equal stat cards. A
+  failed database read now throws to `error.tsx` (`ErrorState`, Try again) instead of showing an
+  empty inbox, and `getDashboardContext` throws instead of returning "no clinic" (which used to
+  redirect a signed-in clinic to onboarding during an outage). Deleted conversations and unknown
+  URLs get real not-found pages; Confirm/Decline show "Confirming..." and surface failures. Rules
+  in docs/15.
 - **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
   conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
   `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes

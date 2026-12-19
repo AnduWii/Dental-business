@@ -7,6 +7,7 @@ import { formatDateTime } from "@/lib/format";
 import { BRAND } from "@/lib/constants";
 import { ClinicRowMenu } from "@/components/ClinicRowMenu";
 import { WebhookPanel } from "@/components/WebhookPanel";
+import { KeyFigure } from "@/components/ui/KeyFigure";
 import type { Clinic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +20,9 @@ async function countFor(
 ) {
   let q = admin.from(table).select("*", { count: "exact", head: true }).eq("clinic_id", clinicId);
   if (extra) q = extra(q);
-  const { count } = await q;
+  const { count, error } = await q;
+  // A failed count must not read as 0 leads.
+  if (error) throw new Error(`${table} count failed: ${error.message}`);
   return count ?? 0;
 }
 
@@ -34,11 +37,12 @@ export default async function AdminPage() {
 
   // Cross-tenant read via the service role (RLS bypassed, admins only).
   const admin = createAdminClient();
-  const { data: clinics } = await admin
+  const { data: clinics, error: clinicsErr } = await admin
     .from("clinics")
     .select("*")
     .order("created_at", { ascending: false })
     .returns<Clinic[]>();
+  if (clinicsErr) throw new Error(`clinics load failed: ${clinicsErr.message}`);
 
   const rows = await Promise.all(
     (clinics ?? []).map(async (c) => ({
@@ -50,12 +54,13 @@ export default async function AdminPage() {
   );
 
   // Website contact-form messages (saved to the audit log by /api/contact).
-  const { data: contactRows } = await admin
+  const { data: contactRows, error: contactErr } = await admin
     .from("audit_log")
     .select("created_at, metadata")
     .eq("action", "contact.submit")
     .order("created_at", { ascending: false })
     .limit(25);
+  if (contactErr) throw new Error(`website messages load failed: ${contactErr.message}`);
 
   const totals = rows.reduce(
     (a, r) => ({
@@ -92,12 +97,17 @@ export default async function AdminPage() {
         <h1 className="text-xl font-semibold text-slate-900">Platform overview</h1>
         <p className="mt-1 text-sm text-slate-500">Signed in as {user.email}</p>
 
-        {/* Totals */}
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <Stat label="Clinics" value={totals.clinics} />
-          <Stat label="Conversations" value={totals.conversations} />
-          <Stat label="Leads captured" value={totals.leads} />
-          <Stat label="Missed calls" value={totals.missed} />
+        {/* Totals: one number leads (docs/15) */}
+        <div className="mt-6 rounded-lg border border-slate-200 bg-white px-6 py-5">
+          <KeyFigure
+            value={totals.leads}
+            tone={totals.leads > 0 ? "default" : "quiet"}
+            caption={totals.leads === 1 ? "lead captured for clinics" : "leads captured for clinics"}
+          >
+            From {totals.missed} missed {totals.missed === 1 ? "call" : "calls"} and{" "}
+            {totals.conversations} {totals.conversations === 1 ? "conversation" : "conversations"}{" "}
+            across {totals.clinics} {totals.clinics === 1 ? "clinic" : "clinics"}.
+          </KeyFigure>
         </div>
 
         {/* Clinics table */}
@@ -196,11 +206,3 @@ export default async function AdminPage() {
   );
 }
 
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
-      <p className="text-2xl font-semibold text-slate-900">{value}</p>
-      <p className="mt-1 text-sm text-slate-500">{label}</p>
-    </div>
-  );
-}

@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getDashboardContext } from "@/lib/auth";
 import { RealtimeRefresher } from "@/components/RealtimeRefresher";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { KeyFigure } from "@/components/ui/KeyFigure";
 import { formatPhone, formatDateTime } from "@/lib/format";
 import type { CallEvent, Patient } from "@/lib/types";
 
@@ -14,28 +15,40 @@ export default async function MissedCallsPage() {
   const { clinic } = await getDashboardContext();
   const supabase = await createClient();
 
-  const { data: calls } = await supabase
+  const { data: calls, error } = await supabase
     .from("call_events")
     .select("*, patient:patients(*)")
     .order("occurred_at", { ascending: false })
     .limit(200)
     .returns<Row[]>();
 
+  if (error) throw new Error(`missed calls load failed: ${error.message}`);
   const list = calls ?? [];
   // Count "today" in the clinic's timezone, not the server's (Vercel runs UTC,
   // so late-evening calls would otherwise roll into tomorrow).
   const tz = clinic!.timezone || "America/Toronto";
   const dayInTz = (d: string | number) => new Date(d).toLocaleDateString("en-CA", { timeZone: tz });
   const today = list.filter((c) => dayInTz(c.occurred_at) === dayInTz(Date.now())).length;
+  const textedBack = list.filter((c) => c.textback_sent).length;
 
   return (
     <div className="flex h-full flex-col">
       <RealtimeRefresher table="conversations" clinicId={clinic!.id} />
       <header className="border-b border-slate-200 bg-white px-8 py-5">
         <h1 className="text-xl font-semibold text-brand-900">Missed calls</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          <strong>{today}</strong> today, <strong>{list.length}</strong> recorded.
-        </p>
+        {list.length > 0 ? (
+          <div className="mt-4">
+            <KeyFigure
+              value={today}
+              tone={today > 0 ? "default" : "quiet"}
+              caption={today === 1 ? "missed call today" : "missed calls today"}
+            >
+              {textedBack} of the {list.length} in the log got a text-back.
+            </KeyFigure>
+          </div>
+        ) : (
+          <p className="mt-1 text-sm text-slate-500">Every unanswered call, and whether it was texted back.</p>
+        )}
       </header>
 
       <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">

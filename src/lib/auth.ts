@@ -23,19 +23,24 @@ export async function getDashboardContext(): Promise<{
   } = await supabase.auth.getUser();
   if (!user) return { userId: null, email: null, isAdmin: false, profile: null, clinic: null };
 
-  const { data: profile } = await supabase
+  // A failed read throws (to the error page with Retry) instead of returning
+  // null: "no clinic" would send a signed-in clinic to onboarding to set up a
+  // second clinic whenever the database blips.
+  const { data: profile, error: profileErr } = await supabase
     .from("profiles")
     .select("*")
     .eq("user_id", user.id)
     .maybeSingle<Profile>();
+  if (profileErr) throw new Error(`profile load failed: ${profileErr.message}`);
 
   let clinic: Clinic | null = null;
   if (profile?.clinic_id) {
-    const { data } = await supabase
+    const { data, error: clinicErr } = await supabase
       .from("clinics")
       .select("*")
       .eq("id", profile.clinic_id)
       .maybeSingle<Clinic>();
+    if (clinicErr) throw new Error(`clinic load failed: ${clinicErr.message}`);
     clinic = data;
   }
 

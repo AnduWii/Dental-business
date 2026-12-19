@@ -74,8 +74,14 @@ the most common AI-built look, so it was replaced with colours taken from the lo
   text-plus-action split).
 - The hero is the exception (owner, 2026-12-12, modelled on withpower.com): headline, line and
   buttons centered on top, the live chat demo centered underneath at about 44rem wide.
-- Functional product surfaces (for example a dashboard KPI strip) may use a consistent grid; the
-  anti-symmetry rule targets marketing and content sections.
+- **One key number leads (2026-12-19, owner).** No rows of equal stat cards (same size, same grey,
+  nothing leads the eye). A page with numbers picks the one that asks for action and shows it big
+  with its meaning beside it, and the rest as a quieter sentence underneath
+  (`src/components/ui/KeyFigure.tsx`): Inbox leads with conversations that need the team, Missed
+  calls with today's count, Appointments with requests to confirm, /admin with leads captured.
+  The landing page does the same with the $150 price.
+- **Each section gets its own shape (2026-12-19, owner).** Never repeat one header template (label,
+  centred title, grey subtitle) down a page; let the content decide the layout.
 
 ## Copy
 - Display headings never end in a period. The short declarative headline with a trailing full
@@ -92,9 +98,17 @@ the most common AI-built look, so it was replaced with colours taken from the lo
   `docs/brand/`. The "catch line" Wordmark B (two points, one sagging stroke) was tried and
   reverted by the owner; it remains a candidate for the stylized trademark filing only (docs/16).
 
-## Empty states
-- One quiet message and one next step (`src/components/ui/EmptyState.tsx`). No illustrations, no
-  mascots, no emoji.
+## Empty, loading and error states (design all three, 2026-12-19)
+- Empty: one quiet message and one next step (`src/components/ui/EmptyState.tsx`). No
+  illustrations, no mascots, no emoji.
+- Loading: a skeleton shaped like the real page (`loading.tsx` + `src/components/ui/Skeleton.tsx`),
+  and buttons that say what they are doing while a server action runs
+  (`src/components/ui/SubmitButton.tsx`, e.g. "Confirming...").
+- Error: a failed database read throws to an `error.tsx` boundary that shows
+  `src/components/ui/ErrorState.tsx` (plain words, Try again, a reference for the logs). Never
+  treat a failed read as empty data: an outage must not look like "No conversations yet", a
+  deleted conversation gets its own not-found page, and a failed clinic lookup must never send a
+  signed-in clinic to onboarding. Never show a raw exception.
 
 ## Where this is wired
 - Fonts load in `src/app/layout.tsx`; `font-display` is mapped in `tailwind.config.ts`.

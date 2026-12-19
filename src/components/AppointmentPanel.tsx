@@ -1,6 +1,7 @@
 // Pending/confirmed appointment request on a conversation, with confirm and
 // decline for staff. Server component: the forms post to server actions.
 import { confirmAppointment, declineAppointment } from "@/app/(dashboard)/actions";
+import { SubmitButton } from "@/components/ui/SubmitButton";
 import { formatSlot, toLocalInputValue } from "@/lib/booking";
 import type { Appointment } from "@/lib/types";
 
@@ -46,21 +47,21 @@ export function AppointmentPanel({
                 className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
               />
             </label>
-            <button
-              type="submit"
+            <SubmitButton
+              pendingLabel="Confirming..."
               className="w-full rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-brand-700"
             >
               Confirm and notify patient
-            </button>
+            </SubmitButton>
           </form>
           <form action={declineAppointment}>
             <input type="hidden" name="appointment_id" value={appointment.id} />
-            <button
-              type="submit"
+            <SubmitButton
+              pendingLabel="Declining..."
               className="w-full rounded-md border border-slate-300 px-4 py-2 text-sm text-slate-700 transition-colors duration-150 hover:bg-slate-50"
             >
               Decline, ask for another time
-            </button>
+            </SubmitButton>
           </form>
         </div>
       )}

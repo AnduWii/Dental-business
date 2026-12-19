@@ -14,20 +14,23 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const { id } = await params;
   const supabase = await createClient();
 
-  const { data: conversation } = await supabase
+  const { data: conversation, error: convoErr } = await supabase
     .from("conversations")
     .select("*, patient:patients(*)")
     .eq("id", id)
     .maybeSingle<Conversation & { patient: Patient | null }>();
 
+  // A failed read is an outage (error page with Retry), not "deleted".
+  if (convoErr) throw new Error(`conversation load failed: ${convoErr.message}`);
   if (!conversation) notFound();
 
-  const { data: messages } = await supabase
+  const { data: messages, error: messagesErr } = await supabase
     .from("messages")
     .select("*")
     .eq("conversation_id", id)
     .order("created_at", { ascending: true })
     .returns<Message[]>();
+  if (messagesErr) throw new Error(`messages load failed: ${messagesErr.message}`);
 
   const patient = conversation.patient;
 

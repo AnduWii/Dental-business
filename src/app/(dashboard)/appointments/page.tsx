@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getDashboardContext } from "@/lib/auth";
 import { RealtimeRefresher } from "@/components/RealtimeRefresher";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { KeyFigure } from "@/components/ui/KeyFigure";
 import { formatPhone } from "@/lib/format";
 import { formatSlot } from "@/lib/booking";
 import type { Appointment, Patient } from "@/lib/types";
@@ -16,7 +17,7 @@ export default async function AppointmentsPage() {
   const supabase = await createClient();
   const tz = clinic!.timezone || "America/Toronto";
 
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("appointments")
     .select("*, patient:patients(*)")
     .in("status", ["pending", "confirmed", "waitlisted"])
@@ -25,6 +26,7 @@ export default async function AppointmentsPage() {
     .limit(200)
     .returns<Row[]>();
 
+  if (error) throw new Error(`appointments load failed: ${error.message}`);
   const list = data ?? [];
   const pending = list.filter((a) => a.status === "pending").length;
   const waiting = list.filter((a) => a.status === "waitlisted").length;
@@ -34,10 +36,21 @@ export default async function AppointmentsPage() {
       <RealtimeRefresher table="appointments" clinicId={clinic!.id} />
       <header className="border-b border-slate-200 bg-white px-8 py-5">
         <h1 className="text-xl font-semibold text-brand-900">Appointment requests</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          <strong>{pending}</strong> waiting for you to confirm · <strong>{waiting}</strong> on a
-          waitlist for a time someone else reserved first.
-        </p>
+        {list.length > 0 ? (
+          <div className="mt-4">
+            <KeyFigure
+              value={pending}
+              tone={pending > 0 ? "attention" : "quiet"}
+              caption={pending === 1 ? "request waiting for you to confirm" : "requests waiting for you to confirm"}
+            >
+              {waiting > 0
+                ? `${waiting} more ${waiting === 1 ? "caller is" : "callers are"} on a waitlist for a time someone else reserved first.`
+                : null}
+            </KeyFigure>
+          </div>
+        ) : (
+          <p className="mt-1 text-sm text-slate-500">Times callers asked for, until your team confirms them.</p>
+        )}
       </header>
 
       <div className="scroll-area flex-1 overflow-y-auto bg-slate-50 px-8 py-6">

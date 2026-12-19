@@ -364,8 +364,8 @@ export async function confirmAppointment(formData: FormData) {
         .eq("id", appt.id);
   if (error) {
     if (error.code !== "23505") {
-      console.error("[appointments] confirm failed:", error.message);
-      return;
+      // Throw so staff see the error page with Retry, not a button that did nothing.
+      throw new Error(`Couldn't confirm the appointment: ${error.message}`);
     }
     await admin.from("appointments").update({ status: "declined" }).eq("id", appt.id);
     const text = movedTimeUnavailableText(clinic.name, formatSlot(startAt, clinic.timezone));
@@ -436,7 +436,12 @@ export async function declineAppointment(formData: FormData) {
   if (!ctx || ctx.appt.status !== "pending") return;
   const { admin, user, appt, clinic } = ctx;
 
-  await admin.from("appointments").update({ status: "declined" }).eq("id", appt.id);
+  const { error: declineErr } = await admin
+    .from("appointments")
+    .update({ status: "declined" })
+    .eq("id", appt.id);
+  // Never text "we can't do that time" when the decline didn't save.
+  if (declineErr) throw new Error(`Couldn't decline the appointment: ${declineErr.message}`);
   await textPatient(ctx, declinedText(clinic.name, formatSlot(appt.start_at, clinic.timezone)));
   // The time is free again: offer it to the first patient waiting for it.
   await releaseSlot(admin, clinic, appt.start_at);
