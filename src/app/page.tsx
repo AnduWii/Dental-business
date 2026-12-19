@@ -210,13 +210,6 @@ const INDUSTRIES: Array<{ label: string; moment: string; catch: string }> = [
 // The pilot, in order. Mirrors the onboarding playbook (docs/18).
 // The pilot is a real sequence, so it gets numbered steps (Power-style
 // number badges, 2026-12-04). One short heading and one sentence each.
-const PILOT_STEPS: Array<{ title: string; body: string }> = [
-  { title: "We set it up", body: "Your Catchline number, your text-back message and who gets the alerts." },
-  { title: "We test it with you", body: "Call forwarding goes on and we make a test call on your real line." },
-  { title: "Two weeks on your line", body: "Every call that rings out gets a text back and lands in your log." },
-  { title: "You decide", body: "We go through what it caught and agree a price that fits, or we switch it off and you owe nothing." },
-];
-
 // About us. Names, roles and one-line bios only (as written in the team
 // report); initials instead of photos (team decision, 2026-12-01).
 const TEAM: Array<{ name: string; role: string; bio: string }> = [
@@ -690,22 +683,21 @@ export default function LandingPage() {
                   How the 14-day pilot runs
                 </h3>
               </Reveal>
-              <ol className="mt-5 grid gap-3 sm:grid-cols-2">
-                {PILOT_STEPS.map((step, i) => (
-                  <Reveal
-                    key={step.title}
-                    className="rounded-lg bg-white/[0.06] p-5 lg:p-6"
-                  >
-                    <li className="list-none">
-                      <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-200 text-[15px] font-semibold text-brand-900">
-                        {i + 1}
-                      </span>
-                      <p className="mt-4 text-[17px] font-semibold text-white lg:text-[19px]">{step.title}</p>
-                      <p className="mt-1.5 text-[15px] leading-relaxed text-slate-300 lg:text-[16px]">{accentBrand(step.body, true)}</p>
-                    </li>
-                  </Reveal>
-                ))}
-              </ol>
+              <Reveal className="mt-5">
+                <div className="rounded-lg bg-white/[0.06] p-6 lg:p-8">
+                  <p className="text-[16px] leading-relaxed text-slate-300 lg:text-[18px]">
+                    We set up your <Brand onDark /> number, your text-back message and who
+                    gets the alerts, then turn on call forwarding with you and make a test
+                    call on your real line. For the next two weeks, every call that rings
+                    out gets a text back and lands in your log.
+                  </p>
+                  <p className="mt-4 text-[16px] leading-relaxed text-slate-300 lg:text-[18px]">
+                    <strong className="font-semibold text-white">On day 14 we go through
+                    what it caught with you.</strong>{" "}
+                    Then we agree a price that fits, or switch it off and you owe nothing.
+                  </p>
+                </div>
+              </Reveal>
             </div>
             </div>
           </section>
