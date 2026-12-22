@@ -70,28 +70,35 @@ export async function createPortalSession(opts: {
   return session.url as string;
 }
 
-// Verify a Stripe webhook signature. Header looks like "t=123,v1=abc...". We
-// recompute HMAC-SHA256(secret, `${t}.${rawBody}`) and compare in constant time.
+// Stripe's own libraries reject events signed more than 5 minutes ago, so a
+// captured webhook can't be replayed later.
+const SIGNATURE_TOLERANCE_SEC = 300;
+
+// Verify a Stripe webhook signature. Header looks like "t=123,v1=abc..." (with
+// more than one v1 while a secret is being rotated). We recompute
+// HMAC-SHA256(secret, `${t}.${rawBody}`) and compare in constant time.
 export function verifyStripeSignature(
   payload: string,
   sigHeader: string | null,
   secret: string,
+  nowMs = Date.now(),
 ): boolean {
   if (!sigHeader) return false;
-  const parts: Record<string, string> = {};
+  let t = "";
+  const candidates: string[] = [];
   for (const kv of sigHeader.split(",")) {
     const [k, v] = kv.split("=");
-    if (k && v) parts[k.trim()] = v.trim();
+    if (!k || !v) continue;
+    if (k.trim() === "t") t = v.trim();
+    else if (k.trim() === "v1") candidates.push(v.trim());
   }
-  const t = parts["t"];
-  const v1 = parts["v1"];
-  if (!t || !v1) return false;
-  const expected = crypto.createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex");
-  try {
-    const a = Buffer.from(v1);
-    const b = Buffer.from(expected);
-    return a.length === b.length && crypto.timingSafeEqual(a, b);
-  } catch {
-    return false;
-  }
+  if (!/^\d+$/.test(t) || candidates.length === 0) return false;
+  if (Math.abs(nowMs / 1000 - Number(t)) > SIGNATURE_TOLERANCE_SEC) return false;
+  const expected = Buffer.from(
+    crypto.createHmac("sha256", secret).update(`${t}.${payload}`).digest("hex"),
+  );
+  return candidates.some((c) => {
+    const given = Buffer.from(c);
+    return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+  });
 }

@@ -56,3 +56,30 @@ export function oneOf<T extends string>(value: unknown, allowed: readonly T[]): 
     ? (value as T)
     : null;
 }
+
+// Where to send someone after an email link. Only a path on this site: values
+// like "@evil.com", "//evil.com" or "/\\evil.com" would leave it.
+export function safeNextPath(input: unknown, fallback = "/dashboard"): string {
+  if (typeof input !== "string" || !input.startsWith("/")) return fallback;
+  try {
+    const base = "https://internal.invalid";
+    const url = new URL(input, base);
+    return url.origin === base ? url.pathname + url.search + url.hash : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+// Real browser push services only. The server posts to this address, so an
+// arbitrary URL would let a signed-in user aim our requests anywhere.
+const PUSH_HOSTS =
+  /^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/i;
+
+export function isPushEndpoint(input: string): boolean {
+  try {
+    const url = new URL(input);
+    return url.protocol === "https:" && !url.port && PUSH_HOSTS.test(url.hostname);
+  } catch {
+    return false;
+  }
+}

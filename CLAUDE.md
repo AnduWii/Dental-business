@@ -66,7 +66,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
 billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time APPLIED 2026-12-16, 0007 appointment requests + front-desk schedule
-APPLIED 2026-12-16). `audit_log` is append-only via triggers and its
+APPLIED 2026-12-16, 0008 retention + erasure + contact_messages NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -207,6 +207,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   redirect a signed-in clinic to onboarding during an outage). Deleted conversations and unknown
   URLs get real not-found pages; Confirm/Decline show "Confirming..." and surface failures. Rules
   in docs/15.
+- **Safety hardening (2026-12-22):** only a platform admin sets a clinic's Catchline number and
+  Messaging Service SID (`canEditNumber` in `ClinicSettingsForm`; the clinic's own save ignores
+  them). Opted-out callers get no texts of any kind, and plain-language asks count as STOP
+  (`src/lib/optout.ts`). Any emergency wording gets a 911 text even when the caller asks for a
+  person or the reply cap trips (`EMERGENCY_REPLY`). Text-backs are capped at 3 per caller per
+  hour. A Content-Security-Policy is set in `next.config.mjs`: a new outside script, font, image
+  or API host must be added there or browsers block it. **Migration 0008 is NOT YET APPLIED and
+  deletes data**: read its header first. Until then the 12-month purge in the Privacy Policy
+  does not happen.
 - **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
   conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
   `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes

@@ -18,5 +18,9 @@ create index if not exists push_subscriptions_clinic_idx on push_subscriptions(c
 
 alter table push_subscriptions enable row level security;
 
-create policy "own push subscriptions" on push_subscriptions
-  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+-- Read and delete only. Rows are added by the server, which sets clinic_id from
+-- the user's profile; a client-side insert could name another clinic.
+create policy "own push subscriptions read" on push_subscriptions
+  for select using (user_id = auth.uid());
+create policy "own push subscriptions delete" on push_subscriptions
+  for delete using (user_id = auth.uid());

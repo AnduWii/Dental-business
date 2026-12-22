@@ -1,15 +1,15 @@
 // =====================================================================
 // POST /api/contact
 //
-// The website contact form. Every submission is saved to the audit log first
+// The website contact form. Every submission is saved to the database first
 // (so nothing is lost even if email is not set up), then emailed to the team
 // inbox through Resend when RESEND_API_KEY is configured.
 // =====================================================================
 import { NextRequest, NextResponse } from "next/server";
 import { BRAND } from "@/lib/constants";
 import { env } from "@/lib/env";
-import { logAudit } from "@/lib/audit";
-import { contactEmail, parseContact } from "@/lib/contact";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { contactEmail, parseContact, type ContactSubmission } from "@/lib/contact";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +22,31 @@ function throttled(ip: string): boolean {
   recent.push(now);
   hits.set(ip, recent);
   return recent.length > 5;
+}
+
+// Saved to contact_messages, which can be erased on request. Before migration
+// 0008 is applied that table is missing, so fall back to the audit log.
+async function saveContact(s: ContactSubmission): Promise<boolean> {
+  try {
+    const admin = createAdminClient();
+    const { clinic, ...rest } = s;
+    const { error } = await admin
+      .from("contact_messages")
+      .insert({ ...rest, business: clinic || null });
+    if (!error) return true;
+    console.warn("[contact] contact_messages unavailable (apply migration 0008?):", error.code);
+    const { error: auditErr } = await admin.from("audit_log").insert({
+      actor_email: s.email,
+      action: "contact.submit",
+      target: s.topic,
+      metadata: { ...s },
+    });
+    if (auditErr) console.error("[contact] not saved:", auditErr.message);
+    return !auditErr;
+  } catch (err) {
+    console.error("[contact] not saved:", err instanceof Error ? err.message : err);
+    return false;
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -52,13 +77,7 @@ export async function POST(req: NextRequest) {
   const s = parsed.value;
 
   // 1) Save it, so the team can see it in /admin even if email fails.
-  await logAudit({
-    clinicId: null,
-    actorEmail: s.email,
-    action: "contact.submit",
-    target: s.topic,
-    metadata: { ...s },
-  });
+  const saved = await saveContact(s);
 
   // 2) Email it to the team inbox.
   const key = env.resendKey();
@@ -83,8 +102,15 @@ export async function POST(req: NextRequest) {
       console.error("[contact] email failed:", err);
     }
   } else {
-    console.warn("[contact] RESEND_API_KEY not set; submission saved to the audit log only");
+    console.warn("[contact] RESEND_API_KEY not set; submission saved to the database only");
   }
 
+  // Never say "sent" when the message reached nobody.
+  if (!saved && !emailed) {
+    return NextResponse.json(
+      { ok: false, error: `Your message could not be sent. Please email ${BRAND.supportEmail}.` },
+      { status: 500 },
+    );
+  }
   return NextResponse.json({ ok: true, emailed });
 }

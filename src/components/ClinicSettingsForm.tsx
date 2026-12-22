@@ -24,10 +24,13 @@ export function ClinicSettingsForm({
   clinic,
   action,
   appUrl,
+  canEditNumber = false,
 }: {
   clinic: Clinic;
   action: (formData: FormData) => Promise<SaveResult>;
   appUrl: string;
+  // Platform admins only. The clinic's own save ignores these fields.
+  canEditNumber?: boolean;
 }) {
   const voiceUrl = `${appUrl}/api/twilio/voice`;
   const smsUrl = `${appUrl}/api/twilio/sms`;
@@ -49,20 +52,33 @@ export function ClinicSettingsForm({
       </Section>
 
       <Section title="Phone & SMS">
-        <Field
-          label="Catchline phone number"
-          name="twilio_number"
-          defaultValue={clinic.twilio_number ?? ""}
-          placeholder="+16475550100"
-          hint="The number missed calls forward to and patients get texts from. Start with +1."
-        />
-        <Field
-          label="Messaging Service SID (optional)"
-          name="twilio_messaging_service_sid"
-          defaultValue={clinic.twilio_messaging_service_sid ?? ""}
-          placeholder="MGxxxxxxxx"
-          hint="Leave blank unless we set one up for you."
-        />
+        {canEditNumber ? (
+          <>
+            <Field
+              label="Catchline phone number"
+              name="twilio_number"
+              defaultValue={clinic.twilio_number ?? ""}
+              placeholder="+16475550100"
+              hint="The number missed calls forward to and patients get texts from. Start with +1."
+            />
+            <Field
+              label="Messaging Service SID (optional)"
+              name="twilio_messaging_service_sid"
+              defaultValue={clinic.twilio_messaging_service_sid ?? ""}
+              placeholder="MGxxxxxxxx"
+              hint="Leave blank unless we set one up for you."
+            />
+          </>
+        ) : (
+          <div>
+            <p className="text-sm font-medium text-slate-700">Catchline phone number</p>
+            <p className="mt-1 text-sm text-slate-900">{clinic.twilio_number ?? "Not set up yet"}</p>
+            <p className="mt-1 text-xs text-slate-500">
+              The number missed calls forward to and callers get texts from. We set this for you.
+              Contact us to change it.
+            </p>
+          </div>
+        )}
       </Section>
 
       <Section title="Where we page the front desk">
