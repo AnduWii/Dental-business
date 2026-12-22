@@ -79,8 +79,9 @@ landing page must never show the AI offering/booking appointment times (Terms co
 
 ## ⛔ Website offline (2026-12-22, owner request)
 The live site returns a 503 notice for every page, form and signed-in API until the security and
-legal check is done (`src/lib/offline.ts`, applied in `src/middleware.ts`). Twilio webhooks, the
-waitlist cron and the Stripe webhook still run. Previews and local dev are not blocked. To bring it
+legal check is done (`src/lib/offline.ts`, applied in `src/middleware.ts`). The phone and text
+line is paused too (owner decision, same day): calls get a busy signal, texts get no reply and are
+not stored, and the waitlist cron sends nothing. Only the Stripe webhook still runs. Previews and local dev are not blocked. To bring it
 back: set `SITE_OFFLINE=false` in Vercel and redeploy. Do not do this without the owner's say-so.
 
 ## ▶ Immediate next steps (where we left off, 2026-10-24)
