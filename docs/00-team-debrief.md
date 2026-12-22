@@ -44,12 +44,10 @@ That's out of date; always say $150.)
 - **Legal:** Privacy Policy, Terms and data agreement are published. The company (Catchline
   Services Inc.) is not registered yet.
 - **Data:** stored in Canada (Montreal) for Ontario health-privacy expectations.
+- **AI disclosure (owner decision, 2026-12-22):** the first text says the replies are automated and
+  the team can step in. Anyone who asks for a person (or asks if it's a bot) is handed to staff.
 
 ## Known gaps (don't pitch around these, fix them)
-- **AI disclosure (owner decision, 2026-12-03):** the texts no longer say they are automated.
-  The assistant never claims to be a person, and anyone who asks for a person (or asks if it's a
-  bot) is handed to staff. Ontario's dental regulator (RCDSO) recommends telling patients when
-  they text with AI, so raise this with any dental clinic before it goes live.
 - **Database plan:** we're on a free plan that pauses when idle and has taken the whole
   product down once. We need to upgrade before the pilot runs unattended.
 - **No traction yet:** the pilot's numbers will be our strongest proof.

@@ -56,7 +56,7 @@ const FAQ: Array<{ q: string; a: string }> = [
   },
   {
     q: "What do callers see when we text back?",
-    a: "A text from your Catchline number that opens with your business name, in words you approve before anything goes live. A typical first message thanks them for calling, says you missed them and asks what they need. Replies stay short and plain, one question at a time, so they read like a quick note from your office rather than a form.",
+    a: "A text from your Catchline number that opens with your business name, in words you approve before anything goes live. A typical first message thanks them for calling, says you missed them and asks what they need, then a short line says the replies are automated and your team can step in. Replies stay short and plain, one question at a time, so they read like a quick note from your office rather than a form.",
   },
   {
     q: "What if the caller doesn't text in English?",

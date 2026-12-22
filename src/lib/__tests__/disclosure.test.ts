@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { handoffLanguage, humanHandoffReply, wantsHuman } from "@/lib/disclosure";
+import { AUTOMATED_NOTICE, withAutomatedNotice, handoffLanguage, humanHandoffReply, wantsHuman } from "@/lib/disclosure";
 
 describe("wantsHuman", () => {
   it.each([
@@ -61,5 +61,13 @@ describe("handoff in other languages", () => {
     for (const lang of ["fr", "es", "pt", "it"] as const) {
       expect(humanHandoffReply("X", lang)).not.toMatch(/\u2014|\b(ia|ai|bot|robot|robô)\b/i);
     }
+  });
+});
+
+describe("withAutomatedNotice", () => {
+  it("adds the line once, whatever the clinic wrote", () => {
+    const once = withAutomatedNotice("Hi, this is Northfield. How can we help? ");
+    expect(once).toBe(`Hi, this is Northfield. How can we help? ${AUTOMATED_NOTICE}`);
+    expect(withAutomatedNotice(once)).toBe(once);
   });
 });

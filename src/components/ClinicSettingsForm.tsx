@@ -5,6 +5,7 @@
 import type { Clinic } from "@/lib/types";
 import { DEFAULT_HOURS, WEEKDAYS, parseHours } from "@/lib/booking";
 import { parseRoster, ROSTER_ROWS } from "@/lib/roster";
+import { AUTOMATED_NOTICE } from "@/lib/disclosure";
 import type { SaveResult } from "@/app/(dashboard)/actions";
 import { SaveSettingsButton, SettingsFormShell } from "@/components/SettingsFormShell";
 
@@ -206,7 +207,8 @@ export function ClinicSettingsForm({
             className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
           <p className="mt-1 text-xs text-slate-500">
-            Use <code>{"{{clinic}}"}</code> to insert the clinic name.
+            Use <code>{"{{clinic}}"}</code> to insert the clinic name. While autopilot is on,
+            we add this line to the end: &ldquo;{AUTOMATED_NOTICE}&rdquo;
           </p>
         </div>
         <label className="flex items-center gap-3">

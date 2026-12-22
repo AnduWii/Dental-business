@@ -13,6 +13,7 @@ import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } fro
 import { isValidE164 } from "@/lib/validation";
 import { pushToClinic } from "@/lib/push";
 import { env } from "@/lib/env";
+import { withAutomatedNotice } from "@/lib/disclosure";
 import { shouldResumeAutopilot } from "@/lib/autopilot";
 import { textBackLimitReached } from "@/lib/ratelimit";
 
@@ -128,7 +129,9 @@ export async function POST(req: NextRequest) {
   // Caller ID can be faked, so repeat calls must not flood that number.
   const tooMany = textable && (await textBackLimitReached(admin, patient!.id));
   if (!patient!.opted_out && textable && !tooMany) {
-    const body = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
+    const message = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
+    // With autopilot off, staff write every reply, so the line would be untrue.
+    const body = clinic.ai_enabled ? withAutomatedNotice(message) : message;
     try {
       const msg = await sendSms({
         to: caller,

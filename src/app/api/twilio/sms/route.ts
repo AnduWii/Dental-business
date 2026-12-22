@@ -10,7 +10,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, EMPTY_TWIML } from "@/lib/twilio";
 import { detectEmergencyText, EMERGENCY_REPLY, runIntake, type IntakeTurn } from "@/lib/ai/intake";
 import { notifyClinic } from "@/lib/notify";
-import { handoffLanguage, humanHandoffReply } from "@/lib/disclosure";
+import { AUTOMATED_NOTICE, handoffLanguage, humanHandoffReply, withAutomatedNotice } from "@/lib/disclosure";
 import { FIRST_REPLY_TITLE } from "@/lib/alert-level";
 import { autoReplyLimitReached, LIMIT_HOLDING_REPLY } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
@@ -362,6 +362,12 @@ export async function POST(req: NextRequest) {
   // --- save an email the patient gave for confirmations ---
   if (booking && result.fields.email && result.fields.email !== patient!.email) {
     await admin.from("patients").update({ email: result.fields.email }).eq("id", patient!.id);
+  }
+
+  // Someone who texted without calling first never got the text-back, so their
+  // first automated reply carries the line instead.
+  if (!turns.some((t) => t.role === "assistant" && t.body.includes(AUTOMATED_NOTICE))) {
+    reply = withAutomatedNotice(reply);
   }
 
   // --- send the AI reply ---
