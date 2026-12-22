@@ -17,16 +17,26 @@ describe("site offline switch", () => {
     expect(isSiteOffline({ NODE_ENV: "development", SITE_OFFLINE: "true" })).toBe(true);
   });
 
-  it("keeps only phone, text, cron and Stripe webhooks running", () => {
-    for (const p of ["/api/twilio/voice", "/api/twilio/sms", "/api/twilio/recording", "/api/cron/waitlist", "/api/stripe/webhook"])
-      expect(servedWhileOffline(p)).toBe(true);
-    for (const p of ["/", "/login", "/signup", "/dashboard", "/auth/callback", "/api/contact", "/api/stripe/checkout", "/api/conversations/1/messages", "/logo.png"])
+  it("keeps only the Stripe webhook running", () => {
+    expect(servedWhileOffline("/api/stripe/webhook")).toBe(true);
+    for (const p of ["/", "/login", "/dashboard", "/api/contact", "/api/twilio/voice", "/api/twilio/sms", "/api/cron/waitlist", "/logo.png"])
       expect(servedWhileOffline(p)).toBe(false);
   });
 
-  it("answers with an uncached 503", () => {
-    const res = offlineResponse();
-    expect(res.status).toBe(503);
-    expect(res.headers.get("Cache-Control")).toBe("no-store");
+  it("answers pages and the cron job with an uncached 503", () => {
+    for (const p of ["/", "/api/cron/waitlist"]) {
+      const res = offlineResponse(p);
+      expect(res.status).toBe(503);
+      expect(res.headers.get("Cache-Control")).toBe("no-store");
+    }
+  });
+
+  it("rejects calls and stays silent on texts and recordings", async () => {
+    const voice = offlineResponse("/api/twilio/voice");
+    expect(voice.status).toBe(200);
+    expect(voice.headers.get("Content-Type")).toContain("text/xml");
+    expect(await voice.text()).toContain('<Reject reason="busy"/>');
+    for (const p of ["/api/twilio/sms", "/api/twilio/recording"])
+      expect(await offlineResponse(p).text()).toContain("<Response/>");
   });
 });

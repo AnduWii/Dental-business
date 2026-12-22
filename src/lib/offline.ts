@@ -1,13 +1,22 @@
 // Temporary site shutdown (owner request, 2026-12-22). While offline, the live
 // deployment answers every page, form and signed-in API with a plain 503 notice.
-// Phone, text and scheduled-job endpoints stay up so callers are never dropped.
+// The phone and text line is paused too (owner decision, same day): calls get a
+// busy signal, incoming texts get no reply and nothing is stored, and the
+// waitlist job sends nothing.
 //
 // To bring the site back: set SITE_OFFLINE=false in Vercel and redeploy, or
 // change OFFLINE_BY_DEFAULT to false.
 const OFFLINE_BY_DEFAULT = true;
 
-// Each of these checks its own caller (Twilio signature, CRON_SECRET, Stripe signature).
-const STILL_SERVED = ["/api/twilio/", "/api/cron/", "/api/stripe/webhook"];
+const STILL_SERVED = ["/api/stripe/webhook"]; // checks Stripe's signature itself
+
+// Valid replies for Twilio. An error status would make it read "an application
+// error has occurred" to callers, so tell it to do nothing instead.
+const PAUSED_TWIML: Record<string, string> = {
+  "/api/twilio/voice": '<Response><Reject reason="busy"/></Response>',
+  "/api/twilio/sms": "<Response/>",
+  "/api/twilio/recording": "<Response/>",
+};
 
 type EnvVars = Record<string, string | undefined>;
 
@@ -22,7 +31,7 @@ export function isSiteOffline(vars: EnvVars = process.env): boolean {
 }
 
 export function servedWhileOffline(path: string): boolean {
-  return STILL_SERVED.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p));
+  return STILL_SERVED.includes(path);
 }
 
 const PAGE = `<!doctype html>
@@ -42,7 +51,13 @@ p{margin:0}
 <body><main><h1>Catchline is offline for now</h1><p>We are doing some work on the site. Please check back later.</p></main></body>
 </html>`;
 
-export function offlineResponse(): Response {
+export function offlineResponse(path: string): Response {
+  const twiml = Object.hasOwn(PAUSED_TWIML, path) ? PAUSED_TWIML[path] : undefined;
+  if (twiml) {
+    return new Response(`<?xml version="1.0" encoding="UTF-8"?>${twiml}`, {
+      headers: { "Content-Type": "text/xml; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
   return new Response(PAGE, {
     status: 503,
     headers: {

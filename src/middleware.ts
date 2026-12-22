@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
 
   if (isSiteOffline()) {
-    return servedWhileOffline(path) ? NextResponse.next() : offlineResponse();
+    return servedWhileOffline(path) ? NextResponse.next() : offlineResponse(path);
   }
   if (!SESSION_PATHS.test(path)) return NextResponse.next();
 
