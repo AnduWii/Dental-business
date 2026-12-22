@@ -1,9 +1,11 @@
 // Refreshes the Supabase auth session on every navigation and gates the
-// dashboard. Twilio webhooks live under /api and are excluded by the matcher,
-// so they're never redirected or auth-checked.
+// dashboard. Twilio webhooks live under /api and are skipped by SESSION_PATHS,
+// so they're never redirected or auth-checked. Also serves the offline notice
+// while the site is down (src/lib/offline.ts).
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { env } from "@/lib/env";
+import { isSiteOffline, offlineResponse, servedWhileOffline } from "@/lib/offline";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -18,8 +20,17 @@ const PROTECTED = [
   "/admin",
 ];
 
+// Session handling runs on everything except API routes, Next internals and static files.
+const SESSION_PATHS = /^\/(?!api|_next\/static|_next\/image|favicon.ico|.*\.).*$/;
+
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+
+  if (isSiteOffline()) {
+    return servedWhileOffline(path) ? NextResponse.next() : offlineResponse();
+  }
+  if (!SESSION_PATHS.test(path)) return NextResponse.next();
+
   const isProtected = PROTECTED.some((p) => path === p || path.startsWith(p + "/"));
 
   // Before Supabase is configured, let public pages render and keep the
@@ -61,6 +72,6 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  // Run on everything except API routes, Next internals and static files.
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|.*\\.).*)"],
+  // Every path, so the offline notice can cover API routes and static files too.
+  matcher: ["/:path*"],
 };
