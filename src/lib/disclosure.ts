@@ -1,12 +1,22 @@
 // =====================================================================
-// "Ask for a person" handoff
+// Automated-replies line and "ask for a person" handoff
 //
-// Owner decision (2026-12-03): the texts no longer announce that an
-// assistant is replying. Two rules stay fixed:
+// Owner decision (2026-12-22, replacing 2026-12-03): the first text says the
+// replies are automated. Two rules stay fixed:
 //   1. The assistant never claims to be a person or uses a human name.
 //   2. Anyone who asks for a person, or asks whether they are talking to a
 //      person or a bot, is handed to the team at once (no answer either way).
 // =====================================================================
+
+export const AUTOMATED_NOTICE =
+  "You're texting with an automated assistant. Our team can step in at any time.";
+
+// Adds the line unless the message already has it, so a clinic's own wording
+// can't leave it out.
+export function withAutomatedNotice(body: string): string {
+  const text = body.trim();
+  return text.includes(AUTOMATED_NOTICE) ? text : `${text} ${AUTOMATED_NOTICE}`.trim();
+}
 
 // A reply that is only a request for a person (punctuation allowed)...
 export const HUMAN_WORDS = /^\s*(human|person|a person|real person|agent|staff|someone real)[\s.!?]*$/i;

@@ -6,6 +6,8 @@
 //
 // Only start/end times are used. Event titles and descriptions (which can
 // hold patient details) are never stored or logged.
+import { lookup } from "node:dns/promises";
+import { BlockList, isIP } from "node:net";
 import ICAL from "ical.js";
 
 export interface Busy {
@@ -97,21 +99,80 @@ export function busyFromIcs(text: string, from: Date, to: Date): Busy[] {
   return out;
 }
 
+// Addresses that are not on the public internet. A public-looking hostname can
+// still resolve to one of these, so every hop is checked after DNS.
+const NON_PUBLIC = new BlockList();
+for (const [net, bits] of [
+  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16],
+  ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15],
+  ["224.0.0.0", 4], ["240.0.0.0", 4],
+] as const) NON_PUBLIC.addSubnet(net, bits, "ipv4");
+
+export function isPublicAddress(address: string): boolean {
+  const family = isIP(address);
+  if (family === 4) return !NON_PUBLIC.check(address, "ipv4");
+  // Global unicast only (2000::/3): excludes loopback, link-local, private and
+  // IPv4-mapped forms.
+  return family === 6 && /^[23][0-9a-f]{3}:/i.test(address);
+}
+
+const MAX_FEED_BYTES = 5_000_000;
+const MAX_REDIRECTS = 4;
+
+// Follows redirects by hand so each target passes the same checks as the
+// address the clinic pasted.
+async function fetchPublic(startUrl: string, signal: AbortSignal): Promise<Response> {
+  let target = startUrl;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const url = normalizeCalendarUrl(target);
+    if (!url) throw new Error("calendar feed address not allowed");
+    const host = new URL(url).hostname.replace(/^\[|\]$/g, "");
+    const found = await lookup(host, { all: true });
+    if (!found.length || !found.every((a) => isPublicAddress(a.address))) {
+      throw new Error("calendar feed address not allowed");
+    }
+    const res = await fetch(url, {
+      signal,
+      redirect: "manual",
+      headers: { Accept: "text/calendar" },
+      cache: "no-store",
+    });
+    const location = res.headers.get("location");
+    if (res.status < 300 || res.status >= 400 || !location) return res;
+    await res.body?.cancel();
+    target = new URL(location, url).toString();
+  }
+  throw new Error("calendar feed redirected too many times");
+}
+
+// Reads at most MAX_FEED_BYTES, so a huge file can't exhaust memory.
+async function readCapped(res: Response): Promise<string> {
+  if (!res.body) return "";
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let size = 0;
+  let text = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += value.byteLength;
+    if (size > MAX_FEED_BYTES) {
+      await reader.cancel();
+      throw new Error("calendar feed too large");
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+}
+
 // Fetches the feed and returns busy intervals. Throws on any failure so the
 // caller can refuse to offer times rather than offer ones that may be taken.
 export async function fetchBusy(url: string, from: Date, to: Date, timeoutMs = 4000): Promise<Busy[]> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      redirect: "follow",
-      headers: { Accept: "text/calendar" },
-      cache: "no-store",
-    });
+    const res = await fetchPublic(url, ctrl.signal);
     if (!res.ok) throw new Error(`calendar feed ${res.status}`);
-    const text = await res.text();
-    if (text.length > 5_000_000) throw new Error("calendar feed too large");
+    const text = await readCapped(res);
     if (!/BEGIN:VCALENDAR/i.test(text)) throw new Error("not an iCal feed");
     return busyFromIcs(text, from, to);
   } finally {

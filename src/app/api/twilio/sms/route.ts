@@ -8,12 +8,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendSms, validateTwilioSignature, EMPTY_TWIML } from "@/lib/twilio";
-import { runIntake, type IntakeTurn } from "@/lib/ai/intake";
+import { detectEmergencyText, EMERGENCY_REPLY, runIntake, type IntakeTurn } from "@/lib/ai/intake";
 import { notifyClinic } from "@/lib/notify";
-import { handoffLanguage, humanHandoffReply } from "@/lib/disclosure";
+import { AUTOMATED_NOTICE, handoffLanguage, humanHandoffReply, withAutomatedNotice } from "@/lib/disclosure";
 import { FIRST_REPLY_TITLE } from "@/lib/alert-level";
 import { autoReplyLimitReached, LIMIT_HOLDING_REPLY } from "@/lib/ratelimit";
 import { sanitizeText, LIMITS } from "@/lib/validation";
+import { isStartRequest, isStopRequest } from "@/lib/optout";
 import { env } from "@/lib/env";
 import { loadBookingContext } from "@/lib/availability";
 import { formatSlot, waitlistedText } from "@/lib/booking";
@@ -26,9 +27,6 @@ export const dynamic = "force-dynamic";
 
 const xml = (body: string) =>
   new NextResponse(body, { headers: { "Content-Type": "text/xml" } });
-
-const STOP_WORDS = /^(stop|stopall|unsubscribe|cancel|end|quit)$/i;
-const START_WORDS = /^(start|yes|unstop)$/i;
 
 export async function POST(req: NextRequest) {
   const form = await req.formData();
@@ -66,12 +64,14 @@ export async function POST(req: NextRequest) {
     .single();
 
   // --- opt-out / opt-in handling (CASL / TCPA compliance) ---
-  if (STOP_WORDS.test(body) || (params.OptOutType || "").toUpperCase() === "STOP") {
+  if (isStopRequest(body) || (params.OptOutType || "").toUpperCase() === "STOP") {
     await admin.from("patients").update({ opted_out: true }).eq("id", patient!.id);
     return xml(EMPTY_TWIML); // Twilio sends the compliance confirmation itself
   }
-  if (START_WORDS.test(body) && patient!.opted_out) {
+  let optedOut = Boolean(patient!.opted_out);
+  if (optedOut && isStartRequest(body)) {
     await admin.from("patients").update({ opted_out: false }).eq("id", patient!.id);
+    optedOut = false;
   }
 
   // --- find or open a conversation ---
@@ -133,6 +133,23 @@ export async function POST(req: NextRequest) {
     .eq("direction", "inbound");
   const isFirstReply = inboundCount === 1;
   const who = conversation.caller_name || patient!.name || from;
+  const emergencyText = detectEmergencyText(body);
+
+  // --- opted out and still writing: staff see it, but we send nothing ---
+  if (optedOut) {
+    await admin
+      .from("conversations")
+      .update({ status: "needs_attention" })
+      .eq("id", conversation.id);
+    await notifyClinic({
+      clinic,
+      conversationId: conversation.id,
+      type: emergencyText ? "emergency" : "new_message",
+      title: emergencyText ? "Possible emergency" : "Message from an opted-out caller",
+      body: `${who}: ${body.slice(0, 140)} (Opted out of texts, so please call them.)`,
+    });
+    return xml(EMPTY_TWIML);
+  }
 
   // --- if a human took over, just page them; never auto-reply ---
   if (conversation.mode === "human" || !clinic.ai_enabled) {
@@ -143,8 +160,12 @@ export async function POST(req: NextRequest) {
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
-      type: isFirstReply ? "new_lead" : "new_message",
-      title: isFirstReply ? FIRST_REPLY_TITLE : "New patient reply",
+      type: emergencyText ? "emergency" : isFirstReply ? "new_lead" : "new_message",
+      title: emergencyText
+        ? "Possible emergency"
+        : isFirstReply
+          ? FIRST_REPLY_TITLE
+          : "New patient reply",
       body: `${who}: ${body.slice(0, 140)}`,
     });
     return xml(EMPTY_TWIML);
@@ -158,7 +179,8 @@ export async function POST(req: NextRequest) {
       .from("conversations")
       .update({ status: "needs_attention", mode: "human" })
       .eq("id", conversation.id);
-    const reply = humanHandoffReply(clinic.name, handoffLang);
+    // Asking for a person must not skip the 911 instruction.
+    const reply = emergencyText ? EMERGENCY_REPLY : humanHandoffReply(clinic.name, handoffLang);
     try {
       const msg = await sendSms({
         to: from,
@@ -181,8 +203,12 @@ export async function POST(req: NextRequest) {
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
-      type: isFirstReply ? "new_lead" : "new_message",
-      title: isFirstReply ? FIRST_REPLY_TITLE : "Patient asked for a person",
+      type: emergencyText ? "emergency" : isFirstReply ? "new_lead" : "new_message",
+      title: emergencyText
+        ? "Possible emergency"
+        : isFirstReply
+          ? FIRST_REPLY_TITLE
+          : "Patient asked for a person",
       body: `${who} asked for a person. Please text or call them back.`,
     });
     return xml(EMPTY_TWIML);
@@ -195,6 +221,7 @@ export async function POST(req: NextRequest) {
       .from("conversations")
       .update({ status: "needs_attention", mode: "human" })
       .eq("id", conversation.id);
+    const holding = emergencyText ? EMERGENCY_REPLY : LIMIT_HOLDING_REPLY;
     // One last holding text so the caller isn't left on read. The thread is in
     // human mode now, so this can't repeat.
     try {
@@ -202,14 +229,14 @@ export async function POST(req: NextRequest) {
         to: from,
         from: clinic.twilio_number!,
         messagingServiceSid: clinic.twilio_messaging_service_sid || undefined,
-        body: LIMIT_HOLDING_REPLY,
+        body: holding,
       });
       await admin.from("messages").insert({
         clinic_id: clinic.id,
         conversation_id: conversation.id,
         direction: "outbound",
         sender: "system",
-        body: LIMIT_HOLDING_REPLY,
+        body: holding,
         twilio_sid: msg.sid,
         status: msg.status,
       });
@@ -219,8 +246,8 @@ export async function POST(req: NextRequest) {
     await notifyClinic({
       clinic,
       conversationId: conversation.id,
-      type: "new_message",
-      title: "Conversation needs a human",
+      type: emergencyText ? "emergency" : "new_message",
+      title: emergencyText ? "Possible emergency" : "Conversation needs a human",
       body: `Auto-reply limit reached for ${conversation.caller_name || from}. Please take over.`,
     });
     return xml(EMPTY_TWIML);
@@ -335,6 +362,12 @@ export async function POST(req: NextRequest) {
   // --- save an email the patient gave for confirmations ---
   if (booking && result.fields.email && result.fields.email !== patient!.email) {
     await admin.from("patients").update({ email: result.fields.email }).eq("id", patient!.id);
+  }
+
+  // Someone who texted without calling first never got the text-back, so their
+  // first automated reply carries the line instead.
+  if (!turns.some((t) => t.role === "assistant" && t.body.includes(AUTOMATED_NOTICE))) {
+    reply = withAutomatedNotice(reply);
   }
 
   // --- send the AI reply ---

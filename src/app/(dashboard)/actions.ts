@@ -99,6 +99,15 @@ export async function createClinic(formData: FormData) {
   const notifyEmailRaw = String(formData.get("notify_email") || user.email || "");
 
   const admin = createAdminClient();
+  // One clinic per login: never re-point an existing member at a new clinic.
+  const { data: existing, error: existingErr } = await admin
+    .from("profiles")
+    .select("clinic_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (existingErr) throw new Error(`Could not check your account: ${existingErr.message}`);
+  if (existing?.clinic_id) redirect("/dashboard");
+
   const { data: clinic, error } = await admin
     .from("clinics")
     .insert({
@@ -128,7 +137,9 @@ export async function createClinic(formData: FormData) {
   redirect("/dashboard");
 }
 
-// Update clinic settings.
+// Update clinic settings. The Catchline number and Messaging Service SID are
+// not saved from here: they route every caller's messages, so only a platform
+// admin sets them (updateClinicAsAdmin).
 export async function updateSettings(formData: FormData): Promise<SaveResult> {
   const supabase = await createClient();
   const {
@@ -150,8 +161,6 @@ export async function updateSettings(formData: FormData): Promise<SaveResult> {
     .from("clinics")
     .update({
       name: sanitizeText(formData.get("name"), LIMITS.clinicName),
-      twilio_number: normalizePhone(formData.get("twilio_number")),
-      twilio_messaging_service_sid: sanitizeText(formData.get("twilio_messaging_service_sid"), 64) || null,
       notify_phone: normalizePhone(formData.get("notify_phone")),
       notify_email: isValidEmail(notifyEmailRaw) ? notifyEmailRaw : null,
       textback_message: sanitizeText(formData.get("textback_message"), 600),

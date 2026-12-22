@@ -20,6 +20,7 @@ import { fetchWithTimeout, withRetry } from "@/lib/retry";
 import type { BookingIntent, UrgencyLevel } from "@/lib/types";
 import type { Slot } from "@/lib/booking";
 import { isValidEmail } from "@/lib/validation";
+import { MAX_SMS_LENGTH } from "@/lib/constants";
 
 export interface IntakeTurn {
   role: "patient" | "assistant";
@@ -80,13 +81,20 @@ const INTENT_VALUES: BookingIntent[] = [
   "not_interested",
 ];
 
-// Safety net: flag obvious dental emergencies regardless of what the model says.
+// Safety net: flag obvious emergencies (medical, dental, or danger in a home)
+// regardless of what the model says.
 const EMERGENCY_PATTERNS =
-  /(can'?t breathe|cannot breathe|trouble breathing|swelling.*(throat|eye|breath|swallow)|knocked out|knocked-out|severe bleeding|won'?t stop bleeding|broke my jaw|broken jaw|face is swollen|unconscious|passed out)/i;
+  /(can'?t breathe|cannot breathe|trouble breathing|swelling.*(throat|eye|breath|swallow)|knocked out|knocked-out|severe bleeding|won'?t stop bleeding|broke my jaw|broken jaw|face is swollen|unconscious|passed out|not breathing|chest pain|heart attack|having a stroke|seizure|overdose|(smell|smells like|smelling) gas|gas leak|carbon monoxide|(house|kitchen|building|furnace|panel) is on fire)/i;
 
-function detectEmergencyText(text: string): boolean {
+export function detectEmergencyText(text: string): boolean {
   return EMERGENCY_PATTERNS.test(text);
 }
+
+// Sent when a caller describes an emergency and no better 911 instruction is
+// already in the reply.
+export const EMERGENCY_REPLY =
+  "This sounds urgent. If anyone is in danger or it's a medical emergency, please call 911 or go " +
+  "to the nearest emergency room now. I'm alerting our team right away.";
 
 // Pull a plausible name out of a free-text reply ("thanks, I'm Andrew" ->
 // "Andrew"). Used by the scripted fallback only; the LLM path extracts names
@@ -281,9 +289,15 @@ function coerce(raw: any, ctx: IntakeContext): IntakeResult {
     urgency === "emergency" ||
     (lastPatient ? detectEmergencyText(lastPatient.body) : false);
 
+  let reply =
+    String(raw?.reply || "").trim().slice(0, MAX_SMS_LENGTH) ||
+    "Thanks for your message, someone from our team will get back to you shortly.";
+  // The site and Terms say emergencies are told to call 911, so don't leave it
+  // to the model.
+  if (emergency && !/911/.test(reply)) reply = EMERGENCY_REPLY;
+
   return {
-    reply: String(raw?.reply || "").trim() ||
-      "Thanks for your message, someone from our team will get back to you shortly.",
+    reply,
     fields: {
       caller_name: raw?.caller_name ?? ctx.current.caller_name,
       reason: raw?.reason ?? ctx.current.reason,
@@ -458,9 +472,7 @@ function runFallback(ctx: IntakeContext): IntakeResult {
 
   if (emergency) {
     return {
-      reply:
-        "This sounds urgent. If it's a medical emergency please call 911 or go to the nearest " +
-        "emergency room now. I'm alerting our team right away.",
+      reply: EMERGENCY_REPLY,
       fields: { ...base, urgency_level: "emergency", intake_complete: true, ...NO_BOOKING },
       emergency: true,
     };

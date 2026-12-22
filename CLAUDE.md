@@ -66,7 +66,7 @@ public URL Twilio calls, or signature validation 403s every webhook.
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
 billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time APPLIED 2026-12-16, 0007 appointment requests + front-desk schedule
-APPLIED 2026-12-16). `audit_log` is append-only via triggers and its
+APPLIED 2026-12-16, 0008 retention + erasure + contact_messages NOT YET APPLIED). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -187,13 +187,13 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   still says the assistant never books or promises availability (true with appointment requests
   off, the default); owner says update the landing page last. With appointment requests ON, the
   free-text preferred-time question (0006) still runs, then the AI offers real open times.
-- **No AI disclosure in texts (owner decision, 2026-12-03); handoff on request stays.** The first
-  text-back and the landing demo no longer say "This is an automated assistant" (that line was added
-  2026-11-30 for RCDSO AI guidance rec 11 and removed at the owner's request). Fixed rules, do not
-  change: the intake prompt never claims to be a person or uses a human name, and
-  `src/lib/disclosure.ts` `wantsHuman()` hands the thread to staff (human mode, confirmation text,
-  desk paged) when a caller asks for a person OR asks whether they are talking to a bot/AI/person.
-  Risk to raise with dental clinics: RCDSO recommends disclosure to patients.
+- **First text says replies are automated (owner decision, 2026-12-22, replaces the 2026-12-03 "no
+  disclosure" call).** `AUTOMATED_NOTICE` in `src/lib/disclosure.ts` is added in code to every
+  missed-call text-back while autopilot is on, and to the first automated reply for someone who
+  texted without calling, so a clinic can't edit it out. The landing demo does not show it yet.
+  Fixed rules, do not change: the intake prompt never claims to be a person or uses a human name,
+  and `wantsHuman()` hands the thread to staff (human mode, confirmation text, desk paged) when a
+  caller asks for a person OR asks whether they are talking to a bot/AI/person.
 - **Autopilot resets after a quiet day (2026-12-17):** a thread in human mode (staff took over,
   or the caller asked for a person) goes back to autopilot when the patient calls or texts again
   after 24 hours with no messages or staff changes (`AUTOPILOT_RESET_HOURS` in
@@ -213,6 +213,15 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   redirect a signed-in clinic to onboarding during an outage). Deleted conversations and unknown
   URLs get real not-found pages; Confirm/Decline show "Confirming..." and surface failures. Rules
   in docs/15.
+- **Safety hardening (2026-12-22):** only a platform admin sets a clinic's Catchline number and
+  Messaging Service SID (`canEditNumber` in `ClinicSettingsForm`; the clinic's own save ignores
+  them). Opted-out callers get no texts of any kind, and plain-language asks count as STOP
+  (`src/lib/optout.ts`). Any emergency wording gets a 911 text even when the caller asks for a
+  person or the reply cap trips (`EMERGENCY_REPLY`). Text-backs are capped at 3 per caller per
+  hour. A Content-Security-Policy is set in `next.config.mjs`: a new outside script, font, image
+  or API host must be added there or browsers block it. **Migration 0008 is NOT YET APPLIED and
+  deletes data**: read its header first. Until then the 12-month purge in the Privacy Policy
+  does not happen.
 - **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
   conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
   `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes

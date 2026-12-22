@@ -23,7 +23,10 @@ export default async function InboxPage() {
 
   // An outage must not look like an empty inbox: show the error page instead.
   if (error) throw new Error(`inbox load failed: ${error.message}`);
-  const list = conversations ?? [];
+  // Urgent conversations still waiting on the team come first, then newest first.
+  const waitingUrgent = (c: { status: string; urgency_level: string }) =>
+    c.status === "needs_attention" && ["emergency", "high"].includes(c.urgency_level) ? 0 : 1;
+  const list = [...(conversations ?? [])].sort((a, b) => waitingUrgent(a) - waitingUrgent(b));
   const needsAttention = list.filter((c) => c.status === "needs_attention").length;
   const active = list.filter((c) => c.status === "active").length;
   const leadsCaptured = list.filter((c) => c.intake_complete).length;

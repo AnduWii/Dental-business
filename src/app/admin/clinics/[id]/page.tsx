@@ -83,7 +83,7 @@ export default async function AdminClinicPage({ params }: { params: Promise<{ id
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
             Configure this clinic (free setup)
           </h2>
-          <ClinicSettingsForm clinic={clinic} action={updateClinicAsAdmin} appUrl={env.appUrl()} />
+          <ClinicSettingsForm clinic={clinic} action={updateClinicAsAdmin} appUrl={env.appUrl()} canEditNumber />
         </section>
       </div>
     </main>

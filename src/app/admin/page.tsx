@@ -53,7 +53,13 @@ export default async function AdminPage() {
     })),
   );
 
-  // Website contact-form messages (saved to the audit log by /api/contact).
+  // Website contact-form messages. New ones are in contact_messages (migration
+  // 0008); older ones, or all of them before 0008, are in the audit log.
+  const { data: savedMessages } = await admin
+    .from("contact_messages")
+    .select("created_at, name, email, business, phone, topic, message")
+    .order("created_at", { ascending: false })
+    .limit(25);
   const { data: contactRows, error: contactErr } = await admin
     .from("audit_log")
     .select("created_at, metadata")
@@ -61,6 +67,16 @@ export default async function AdminPage() {
     .order("created_at", { ascending: false })
     .limit(25);
   if (contactErr) throw new Error(`website messages load failed: ${contactErr.message}`);
+
+  const websiteMessages = [
+    ...(savedMessages ?? []).map(({ created_at, business, ...m }) => ({
+      created_at,
+      metadata: { ...m, clinic: business },
+    })),
+    ...(contactRows ?? []),
+  ]
+    .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    .slice(0, 25);
 
   const totals = rows.reduce(
     (a, r) => ({
@@ -176,11 +192,11 @@ export default async function AdminPage() {
             From the contact form, newest first. Each one is also emailed to the team inbox when
             email is set up.
           </p>
-          {(contactRows ?? []).length === 0 ? (
+          {websiteMessages.length === 0 ? (
             <p className="mt-4 text-sm text-slate-400">No messages yet.</p>
           ) : (
             <ul className="mt-4 divide-y divide-slate-100">
-              {(contactRows ?? []).map((r, i) => {
+              {websiteMessages.map((r, i) => {
                 const m = (r.metadata || {}) as Record<string, string | null>;
                 return (
                   <li key={i} className="py-3 text-sm">

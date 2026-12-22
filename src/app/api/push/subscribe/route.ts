@@ -5,6 +5,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { pushConfigured } from "@/lib/push";
+import { isPushEndpoint } from "@/lib/validation";
 
 export const dynamic = "force-dynamic";
 
@@ -28,7 +29,7 @@ function readSubscription(body: unknown) {
   const endpoint = typeof b?.endpoint === "string" ? b.endpoint : "";
   const p256dh = typeof b?.keys?.p256dh === "string" ? b.keys.p256dh : "";
   const auth = typeof b?.keys?.auth === "string" ? b.keys.auth : "";
-  if (!/^https:\/\//.test(endpoint) || endpoint.length > 1000 || !p256dh || !auth) return null;
+  if (!isPushEndpoint(endpoint) || endpoint.length > 1000 || !p256dh || !auth) return null;
   if (p256dh.length > 200 || auth.length > 100) return null;
   return { endpoint, p256dh, auth };
 }

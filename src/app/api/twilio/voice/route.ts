@@ -13,7 +13,9 @@ import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } fro
 import { isValidE164 } from "@/lib/validation";
 import { pushToClinic } from "@/lib/push";
 import { env } from "@/lib/env";
+import { withAutomatedNotice } from "@/lib/disclosure";
 import { shouldResumeAutopilot } from "@/lib/autopilot";
+import { textBackLimitReached } from "@/lib/ratelimit";
 
 export const dynamic = "force-dynamic";
 
@@ -124,8 +126,12 @@ export async function POST(req: NextRequest) {
   //     caller ID is hidden, which leaves nothing valid to text) ---
   let textbackSent = false;
   const textable = isValidE164(caller);
-  if (!patient!.opted_out && textable) {
-    const body = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
+  // Caller ID can be faked, so repeat calls must not flood that number.
+  const tooMany = textable && (await textBackLimitReached(admin, patient!.id));
+  if (!patient!.opted_out && textable && !tooMany) {
+    const message = clinic.textback_message.replaceAll("{{clinic}}", clinic.name).trim();
+    // With autopilot off, staff write every reply, so the line would be untrue.
+    const body = clinic.ai_enabled ? withAutomatedNotice(message) : message;
     try {
       const msg = await sendSms({
         to: caller,
@@ -156,7 +162,7 @@ export async function POST(req: NextRequest) {
   const missedBody = textbackSent
     ? `Missed call from ${caller}. Text-back sent.`
     : `Missed call from ${caller}. No text-back sent${
-        patient!.opted_out ? " (patient opted out)" : !textable ? " (caller ID hidden)" : ""
+        patient!.opted_out ? " (patient opted out)" : !textable ? " (caller ID hidden)" : tooMany ? " (already texted several times this hour)" : ""
       }.`;
   await pushToClinic({
     clinicId: clinic.id,

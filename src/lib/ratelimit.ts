@@ -12,6 +12,23 @@ export const MAX_AUTO_REPLIES_PER_WINDOW = 20;
 export const LIMIT_HOLDING_REPLY =
   "Thanks for your patience. A team member will pick this up and text you back shortly.";
 
+export const MAX_TEXT_BACKS_PER_WINDOW = 3;
+
+// Missed-call texts already sent to this caller in the window.
+export async function textBackLimitReached(
+  admin: SupabaseClient,
+  patientId: string,
+  windowMin = AUTO_REPLY_WINDOW_MIN,
+): Promise<boolean> {
+  const { count } = await admin
+    .from("call_events")
+    .select("id", { count: "exact", head: true })
+    .eq("patient_id", patientId)
+    .eq("textback_sent", true)
+    .gte("occurred_at", new Date(Date.now() - windowMin * 60_000).toISOString());
+  return (count ?? 0) >= MAX_TEXT_BACKS_PER_WINDOW;
+}
+
 // How many AI/system messages we've sent on this conversation in the window.
 export async function autoRepliesInWindow(
   admin: SupabaseClient,
