@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/constants";
+import { AccessibilityNote } from "./AccessibilityNote";
 import { SITE_NAV, SiteLogo } from "./SiteHeader";
 
 const linkClass = "text-slate-600 transition-colors duration-150 hover:text-slate-900";
@@ -62,8 +63,9 @@ export function SiteFooter() {
         ))}
       </div>
       <div className="mx-auto mt-12 max-w-[1080px] px-6 sm:px-8 xl:max-w-[1240px]">
-        <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-400">
-          © {new Date().getFullYear()} {BRAND.name}
+        <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-600">
+          <p>© {new Date().getFullYear()} {BRAND.name}</p>
+          <AccessibilityNote />
         </div>
       </div>
     </footer>

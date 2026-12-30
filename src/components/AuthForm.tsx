@@ -148,7 +148,7 @@ export function AuthForm({
                 setNotice("");
               }}
               className={`rounded-md py-2 font-medium transition-colors duration-150 ${
-                mode === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-700"
+                mode === m ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               {m === "signin" ? "Sign in" : "Sign up"}
@@ -242,7 +242,7 @@ export function AuthForm({
               </p>
             )}
 
-            <div className="flex items-center gap-3 py-0.5 text-xs text-slate-400">
+            <div className="flex items-center gap-3 py-0.5 text-xs text-slate-600">
               <span className="h-px flex-1 bg-slate-200" />
               or
               <span className="h-px flex-1 bg-slate-200" />
@@ -260,17 +260,17 @@ export function AuthForm({
         )}
       </div>
 
-      <p className="mt-5 text-center text-xs leading-relaxed text-slate-400">
+      <p className="mt-5 text-center text-xs leading-relaxed text-slate-600">
         {mode === "signup" ? "By creating an account you agree to our " : "See our "}
-        <Link href="/terms" className="font-medium text-slate-500 underline hover:text-slate-700">
+        <Link href="/terms" className="font-medium text-slate-700 underline hover:text-slate-900">
           Terms
         </Link>
         {", "}
-        <Link href="/privacy" className="font-medium text-slate-500 underline hover:text-slate-700">
+        <Link href="/privacy" className="font-medium text-slate-700 underline hover:text-slate-900">
           Privacy Policy
         </Link>
         {", and "}
-        <Link href="/dpa" className="font-medium text-slate-500 underline hover:text-slate-700">
+        <Link href="/dpa" className="font-medium text-slate-700 underline hover:text-slate-900">
           Data Processing Agreement
         </Link>
         .

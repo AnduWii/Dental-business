@@ -13,6 +13,7 @@ import {
 } from "@/components/landing/ChatPlayback";
 import { InboxArrival } from "@/components/landing/InboxArrival";
 import { OutnumberedScene, LiveTodayScene } from "@/components/landing/Outnumbered";
+import { AccessibilityNote } from "@/components/site/AccessibilityNote";
 
 function LogoMark({ className = "h-8 w-auto" }: { className?: string }) {
   return (
@@ -962,9 +963,12 @@ export default function LandingPage() {
               </div>
             </div>
             <div className="mx-auto mt-12 max-w-[1080px] xl:max-w-[1240px] px-8">
-              <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-400">
-                © {new Date().getFullYear()} {BRAND.name}. Database hosted in
-                Canada.
+              <div className="border-t border-slate-200 pt-6 text-[13px] text-slate-600">
+                <p>
+                  © {new Date().getFullYear()} {BRAND.name}. Database hosted in
+                  Canada.
+                </p>
+                <AccessibilityNote />
               </div>
             </div>
           </footer>

@@ -214,6 +214,11 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   redirect a signed-in clinic to onboarding during an outage). Deleted conversations and unknown
   URLs get real not-found pages; Confirm/Decline show "Confirming..." and surface failures. Rules
   in docs/15.
+- **Accessibility statement (2026-12-30):** a footnote in both footers (`src/components/site/AccessibilityNote.tsx`)
+  says we aim for WCAG 2.1 AA (aim, not a conformance claim) and gives email and phone for help or
+  other formats. axe-core (WCAG 2.0/2.1 A+AA) passes on /, /contact, /privacy, /login and /signup after
+  darkening the sign-in form greys; footer and helper text stays slate-600 or darker on white/chalk
+  (slate-400/500 fail AA at small sizes). Not checked: the dashboard and a manual screen-reader pass.
 - **Clinics can delete a conversation (2026-12-17):** "Delete conversation" at the bottom of the
   conversation side panel (`src/components/DeleteConversationButton.tsx`, `deleteConversation` in
   `src/app/(dashboard)/actions.ts`, guarded by `requireClinicMember`). It asks first, then removes
