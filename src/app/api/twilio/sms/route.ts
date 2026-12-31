@@ -20,6 +20,7 @@ import { formatSlot, waitlistedText } from "@/lib/booking";
 import { shouldResumeAutopilot } from "@/lib/autopilot";
 import { clearOwnWaitlist, joinWaitlist, releaseSlot } from "@/lib/waitlist";
 import { leadSummary } from "@/lib/summary";
+import { linePausedForPayment } from "@/lib/pilot";
 import type { Clinic, Conversation, Message } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -73,6 +74,10 @@ export async function POST(req: NextRequest) {
   if (START_WORDS.test(body) && patient!.opted_out) {
     await admin.from("patients").update({ opted_out: false }).eq("id", patient!.id);
   }
+
+  // Unpaid after the pilot and its grace period: no replies and the message is
+  // not stored. Opt-outs above are still recorded, so STOP always holds.
+  if (linePausedForPayment(clinic)) return xml(EMPTY_TWIML);
 
   // --- find or open a conversation ---
   let conversation: Conversation;

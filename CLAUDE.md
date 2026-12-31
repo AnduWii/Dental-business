@@ -66,7 +66,8 @@ public URL Twilio calls, or signature validation 403s every webhook.
 **Database changes** are hand-applied: write `supabase/migrations/NNNN_*.sql`, run it in the
 Supabase SQL editor, and record it in this file (0001 schema+RLS, 0002 audit/retention, 0003
 billing NOT YET APPLIED, 0004 audit FK unlink, 0005 push subscriptions NOT YET APPLIED, 0006 preferred_time APPLIED 2026-12-16, 0007 appointment requests + front-desk schedule
-APPLIED 2026-12-16). `audit_log` is append-only via triggers and its
+APPLIED 2026-12-16, 0008 pilot billing + agreed price + generic text-back default NOT YET APPLIED
+(it includes everything in 0003, so applying 0008 alone turns billing on)). `audit_log` is append-only via triggers and its
 `clinic_id` deliberately has NO foreign key (0004) so clinic deletes don't violate the triggers.
 The dashboard is server components + `RealtimeRefresher` (postgres_changes → `router.refresh()`),
 not client state.
@@ -214,6 +215,21 @@ free 14-day pilot), is configured in the app; only their phone line remains. Pla
   redirect a signed-in clinic to onboarding during an outage). Deleted conversations and unknown
   URLs get real not-found pages; Confirm/Decline show "Confirming..." and surface failures. Rules
   in docs/15.
+- **Official pilot, paywall and one-click numbers (2026-12-31, owner):** each clinic row in
+  `/admin` has **Start official pilot** next to its name (`src/components/PilotControl.tsx`,
+  `startPilotAsAdmin` in `src/app/admin/clinic-actions.ts`). It sets `pilot_ends_at` to now + 14
+  days; no card is asked for. When it ends unpaid, every dashboard page shows the payment screen
+  (`src/components/PilotPaywall.tsx`: missed calls texted back during the pilot, the price, one
+  Subscribe button to Stripe Checkout with no trial). The text line keeps working for 3 more days,
+  then calls get a busy signal and texts get no reply until they pay (`PILOT_GRACE_DAYS` in
+  `src/lib/pilot.ts`, checked in the voice and SMS webhooks). Clinics never put on an official
+  pilot are never blocked. Reset pilot undoes a mistaken start. `/admin/clinics/[id]` has a "Get
+  them live" box: the pilot, **Buy a number** (`src/lib/provision.ts`: a Canadian local number in
+  the clinic's area code, falling back to 647/437/416/905/289/365, both webhooks set, saved as
+  the routing key, about $1.15/month) and the **agreed monthly price** (`monthly_price_cents`,
+  default $150; Checkout charges exactly that price, so `STRIPE_PRICE_ID` is no longer needed).
+  New clinics get a generic text-back with no "we're with a patient". Needs migration 0008 for
+  the price field, and Stripe keys for Subscribe to work (until then the paywall says to call us).
 - **Accessibility statement (2026-12-30):** a footnote in both footers (`src/components/site/AccessibilityNote.tsx`)
   says we aim for WCAG 2.1 AA (aim, not a conformance claim) and gives email and phone for help or
   other formats. axe-core (WCAG 2.0/2.1 A+AA) passes on /, /contact, /privacy, /login and /signup after
@@ -353,9 +369,11 @@ run the launch checklist"*).
    webhooks. (See chat notes / `docs/08`.)
 4. **SMTP email:** verify the domain in Resend, set Supabase Custom SMTP to send from
    `noreply@yourdomain`. (Built-in Supabase email works until then.)
-5. **Turn on the paywall:** apply `supabase/migrations/0003_billing.sql`, create the $150 CAD/month
-   recurring price in Stripe, add `STRIPE_SECRET_KEY` + `STRIPE_PRICE_ID` + `STRIPE_WEBHOOK_SECRET`
-   to Vercel, point a Stripe webhook at `/api/stripe/webhook`, test with the 4242 card.
+5. **Turn on the paywall:** apply `supabase/migrations/0008_pilot_billing.sql` (includes 0003), add
+   `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` to Vercel (no price ID needed: Checkout charges
+   each clinic's agreed price), point a Stripe webhook at `/api/stripe/webhook` (events
+   `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`),
+   test with the 4242 card on a test clinic whose pilot you started and then reset to the past.
 6. **Supabase Pro:** upgrade for daily backups; add **PITR** once you run 2-3 clinics.
 7. **Data residency: ✅ DONE**, on `ca-central-1` (Montreal).
 8. **Retention: ✅ DONE**, `pg_cron` job `purge-old-conversations` (monthly

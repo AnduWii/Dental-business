@@ -9,7 +9,14 @@
 // =====================================================================
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { sendSms, validateTwilioSignature, missedCallTwiml, voicemailTwiml } from "@/lib/twilio";
+import {
+  sendSms,
+  validateTwilioSignature,
+  missedCallTwiml,
+  voicemailTwiml,
+  PAUSED_VOICE_TWIML,
+} from "@/lib/twilio";
+import { linePausedForPayment } from "@/lib/pilot";
 import { isValidE164 } from "@/lib/validation";
 import { pushToClinic } from "@/lib/push";
 import { env } from "@/lib/env";
@@ -50,6 +57,9 @@ export async function POST(req: NextRequest) {
     // Unknown number, be polite and hang up.
     return xml(missedCallTwiml("our office"));
   }
+
+  // Unpaid after the pilot and its grace period: line paused until they pay.
+  if (linePausedForPayment(clinic)) return xml(PAUSED_VOICE_TWIML);
 
   // --- idempotency: same CallSid already handled? ---
   if (callSid) {

@@ -1,5 +1,7 @@
 "use server";
 
+import { DEFAULT_TEXTBACK } from "@/lib/constants";
+
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
@@ -106,6 +108,9 @@ export async function createClinic(formData: FormData) {
       timezone: sanitizeText(formData.get("timezone"), 64) || "America/Toronto",
       notify_phone: normalizePhone(formData.get("notify_phone")),
       notify_email: isValidEmail(notifyEmailRaw) ? notifyEmailRaw : null,
+      // Set explicitly: the column default in production may still be the
+      // older dental wording until migration 0008 is applied.
+      textback_message: DEFAULT_TEXTBACK,
     })
     .select("id")
     .single();

@@ -4,6 +4,8 @@ import { getDashboardContext } from "@/lib/auth";
 import { Sidebar } from "@/components/Sidebar";
 import { AlertCenter } from "@/components/AlertCenter";
 import { env } from "@/lib/env";
+import { PilotPaywall } from "@/components/PilotPaywall";
+import { mustPayToContinue } from "@/lib/pilot";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +13,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const { userId, clinic, isAdmin } = await getDashboardContext();
   if (!userId) redirect("/login");
   if (!clinic) redirect(isAdmin ? "/admin" : "/onboarding");
+
+  // After an official pilot ends unpaid, every dashboard page shows the
+  // payment screen instead (src/lib/pilot.ts). Clinics never put on an
+  // official pilot are never blocked.
+  const paywall = mustPayToContinue(clinic);
 
   const needsBilling =
     clinic.subscription_status === "paused" || clinic.subscription_status === "canceled";
@@ -30,7 +37,9 @@ export default async function DashboardLayout({ children }: { children: React.Re
               : "Your subscription is canceled. Restart it to keep recovering missed calls."}
           </Link>
         ) : null}
-        <div className="flex-1 overflow-hidden">{children}</div>
+        <div className="flex-1 overflow-hidden">
+          {paywall ? <PilotPaywall clinic={clinic} /> : children}
+        </div>
       </main>
     </div>
   );

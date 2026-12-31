@@ -2,6 +2,7 @@ import { getDashboardContext } from "@/lib/auth";
 import { stripeConfigured } from "@/lib/stripe";
 import { BillingActions } from "@/components/BillingActions";
 import { formatDateTime } from "@/lib/format";
+import { formatPilotDate, formatPrice, monthlyPriceCents, pilotDaysLeft, pilotState } from "@/lib/pilot";
 
 export const dynamic = "force-dynamic";
 
@@ -39,14 +40,22 @@ export default async function BillingPage() {
               </p>
             </div>
             <span className="shrink-0 rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
-              $150 CAD / month
+              {formatPrice(monthlyPriceCents(clinic))} CAD / month
             </span>
           </div>
 
-          {status === "pilot" && clinic.pilot_ends_at ? (
+          {pilotState(clinic) === "running" ? (
             <p className="mt-4 text-sm leading-relaxed text-slate-600">
-              Your 14-day pilot runs until {formatDateTime(clinic.pilot_ends_at)}. Start your
-              subscription any time to keep Catchline running after that.
+              Your free pilot runs until{" "}
+              {formatPilotDate(clinic.pilot_ends_at as string, clinic.timezone)}, with{" "}
+              {pilotDaysLeft(clinic)} {pilotDaysLeft(clinic) === 1 ? "day" : "days"} left. Nothing is
+              charged before then. You can subscribe now, or when it ends.
+            </p>
+          ) : null}
+          {pilotState(clinic) === "not_started" ? (
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              Your free pilot starts the day we turn on your call forwarding with you. Nothing is
+              charged during the pilot.
             </p>
           ) : null}
           {clinic.current_period_end && (status === "active" || status === "canceled") ? (

@@ -6,9 +6,10 @@ import { env } from "@/lib/env";
 
 const API = "https://api.stripe.com/v1";
 
-// True once the secret key and the recurring price are both configured.
+// True once the secret key is set. The price comes from the clinic (the price
+// agreed after its pilot) or the default, so STRIPE_PRICE_ID is optional.
 export function stripeConfigured(): boolean {
-  return Boolean(env.stripeSecretKey() && env.stripePriceId());
+  return Boolean(env.stripeSecretKey());
 }
 
 async function stripePost(path: string, params: Record<string, string>) {
@@ -29,20 +30,20 @@ async function stripePost(path: string, params: Record<string, string>) {
   return data;
 }
 
-// Create a Checkout Session for the monthly subscription. Returns the hosted URL.
+// Create a Checkout Session for the monthly CAD subscription at the clinic's
+// agreed price and return the hosted URL. No trial period: the pilot already
+// happened without a card, so billing starts on payment.
 export async function createCheckoutSession(opts: {
   clinicId: string;
+  clinicName: string;
+  monthlyPriceCents: number;
   customerEmail?: string | null;
   customerId?: string | null;
   successUrl: string;
   cancelUrl: string;
 }): Promise<string> {
-  const priceId = env.stripePriceId();
-  if (!priceId) throw new Error("Stripe price is not configured");
-
   const params: Record<string, string> = {
     mode: "subscription",
-    "line_items[0][price]": priceId,
     "line_items[0][quantity]": "1",
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -51,6 +52,12 @@ export async function createCheckoutSession(opts: {
     "metadata[clinic_id]": opts.clinicId,
     allow_promotion_codes: "true",
   };
+  // Always the exact price the clinic was shown (agreed or the default), so
+  // what they see and what Stripe charges can never differ.
+  params["line_items[0][price_data][currency]"] = "cad";
+  params["line_items[0][price_data][unit_amount]"] = String(opts.monthlyPriceCents);
+  params["line_items[0][price_data][recurring][interval]"] = "month";
+  params["line_items[0][price_data][product_data][name]"] = `Catchline for ${opts.clinicName}`.slice(0, 250);
   if (opts.customerId) params.customer = opts.customerId;
   else if (opts.customerEmail) params.customer_email = opts.customerEmail;
 

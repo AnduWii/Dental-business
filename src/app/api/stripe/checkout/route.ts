@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createCheckoutSession, stripeConfigured } from "@/lib/stripe";
 import { env } from "@/lib/env";
+import { monthlyPriceCents } from "@/lib/pilot";
 import type { Clinic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -39,6 +40,8 @@ export async function POST() {
   try {
     const url = await createCheckoutSession({
       clinicId: clinic.id,
+      clinicName: clinic.name,
+      monthlyPriceCents: monthlyPriceCents(clinic),
       customerId: clinic.stripe_customer_id,
       customerEmail: clinic.notify_email || user.email,
       successUrl: `${env.appUrl()}/billing?status=success`,

@@ -95,5 +95,10 @@ export const HANGUP_TWIML =
 
 // Empty TwiML, used when we reply to an SMS asynchronously via the REST API
 // instead of inline, so Twilio doesn't also send a response.
+// A clinic whose unpaid pilot has run past its grace period: the forwarded
+// call is turned away with a busy signal, nothing is logged or texted.
+export const PAUSED_VOICE_TWIML =
+  '<?xml version="1.0" encoding="UTF-8"?><Response><Reject reason="busy"/></Response>';
+
 export const EMPTY_TWIML =
   '<?xml version="1.0" encoding="UTF-8"?><Response></Response>';

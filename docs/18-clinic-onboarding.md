@@ -19,6 +19,11 @@ budget: about 30 minutes of your work, plus a 15-minute call with their front de
 - Timezone if not America/Toronto.
 - The name of a front-desk person who will be your contact (they get the 15-minute walkthrough).
 
+> **Shortcut (2026-12-31):** create the clinic first (step 3), then on `/admin/clinics/[id]`
+> use **Buy a number** in the "Get them live" box. It does steps 1, 2 and the phone-number part
+> of step 3 in one click (area code from their front-desk mobile, both webhooks set, saved as the
+> routing key). The manual steps below are the fallback if Twilio refuses the purchase.
+
 ## Step 1 · Buy their dedicated number (Twilio, ~3 min)
 1. Twilio Console → Phone Numbers → Buy a number → country **Canada**, type **Local**,
    capabilities **Voice + SMS**. Pick one with their area code if available (patients trust it).
@@ -115,12 +120,17 @@ never quotes prices, and never books; a person always closes. Emergencies tell t
 call 911 and page the desk immediately.
 
 ## Step 9 · Pilot bookkeeping
-- Note the pilot end date (14 days out) and put a reminder in your calendar.
+- In `/admin`, press **Start official pilot** next to the clinic's name the day forwarding is on
+  (not before). It ends 14 days later. No card is asked for during the pilot.
+- Set the **agreed monthly price** on `/admin/clinics/[id]` once you have agreed it (default $150).
+- On day 14 their dashboard shows the payment screen with what the pilot caught. Their text line
+  keeps working 3 more days, then pauses until they subscribe. Reset pilot undoes a mistaken start.
+- Put the end date in your calendar too.
 - Check in on day 2 (is everything landing?), day 7 (show them the recovered-lead count from
   their dashboard), and day 13 (the conversion conversation: "It caught N patients this month.
   $150/month to keep it on.").
-- To start billing: their dashboard → Billing → Start subscription (requires the paywall to be
-  live per the CLAUDE.md checklist).
+- They subscribe from the payment screen or Billing, Start subscription (needs migration 0008 and
+  the Stripe keys, per the CLAUDE.md checklist).
 
 ## If they ever want out
 Turn off the forwarding codes (step 6's undo) and their phones are exactly as before, in under

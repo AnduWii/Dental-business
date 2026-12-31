@@ -8,6 +8,8 @@ import { BRAND } from "@/lib/constants";
 import { ClinicRowMenu } from "@/components/ClinicRowMenu";
 import { WebhookPanel } from "@/components/WebhookPanel";
 import { KeyFigure } from "@/components/ui/KeyFigure";
+import { PilotControl } from "@/components/PilotControl";
+import { formatPilotDate, pilotEndsAt, pilotLabel, pilotState } from "@/lib/pilot";
 import type { Clinic } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -61,6 +63,8 @@ export default async function AdminPage() {
     .order("created_at", { ascending: false })
     .limit(25);
   if (contactErr) throw new Error(`website messages load failed: ${contactErr.message}`);
+
+  const now = new Date();
 
   const totals = rows.reduce(
     (a, r) => ({
@@ -143,13 +147,23 @@ export default async function AdminPage() {
                 rows.map((r) => (
                   <tr key={r.clinic.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3 font-medium">
-                      <Link href={`/admin/clinics/${r.clinic.id}`} className="text-brand-700 hover:underline">
-                        {r.clinic.name}
-                      </Link>
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                        <Link href={`/admin/clinics/${r.clinic.id}`} className="text-brand-700 hover:underline">
+                          {r.clinic.name}
+                        </Link>
+                        {pilotState(r.clinic, now) === "not_started" || pilotState(r.clinic, now) === "ended" ? (
+                          <PilotControl
+                            clinicId={r.clinic.id}
+                            clinicName={r.clinic.name}
+                            state={pilotState(r.clinic, now)}
+                            label=""
+                            endsIfStartedToday={formatPilotDate(pilotEndsAt(now), r.clinic.timezone)}
+                            hasNumber={Boolean(r.clinic.twilio_number)}
+                          />
+                        ) : null}
+                      </div>
                     </td>
-                    <td className="px-4 py-3 capitalize text-slate-600">
-                      {r.clinic.subscription_status}
-                    </td>
+                    <td className="px-4 py-3 text-slate-600">{pilotLabel(r.clinic, now)}</td>
                     <td className="px-4 py-3 text-slate-600">{r.conversations}</td>
                     <td className="px-4 py-3 text-slate-600">{r.leads}</td>
                     <td className="px-4 py-3 text-slate-600">{r.missed}</td>

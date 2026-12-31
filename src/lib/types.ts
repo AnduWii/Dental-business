@@ -35,6 +35,8 @@ export interface Clinic {
   stripe_customer_id: string | null;
   stripe_subscription_id: string | null;
   current_period_end: string | null;
+  // Agreed price in CAD cents (migration 0008; undefined until it is applied).
+  monthly_price_cents?: number | null;
   // Appointment requests (migration 0007; undefined until it is applied).
   booking_enabled?: boolean;
   booking_hours?: unknown;
