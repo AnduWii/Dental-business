@@ -1,12 +1,12 @@
-// Temporary site shutdown (owner request, 2026-12-22). While offline, the live
-// deployment answers every page, form and signed-in API with a plain 503 notice.
-// The phone and text line is paused too (owner decision, same day): calls get a
-// busy signal, incoming texts get no reply and nothing is stored, and the
-// waitlist job sends nothing.
+// Site shutdown switch. Taken offline 2026-12-22 (owner request) and brought
+// back online 2026-12-31 (owner request). While offline, the live deployment
+// answers every page, form and signed-in API with a plain 503 notice, and the
+// phone and text line is paused: calls get a busy signal, incoming texts get no
+// reply and nothing is stored, and the waitlist job sends nothing.
 //
-// To bring the site back: set SITE_OFFLINE=false in Vercel and redeploy, or
-// change OFFLINE_BY_DEFAULT to false.
-const OFFLINE_BY_DEFAULT = true;
+// To take the site offline again: set SITE_OFFLINE=true in Vercel and redeploy,
+// or change OFFLINE_BY_DEFAULT to true.
+const OFFLINE_BY_DEFAULT = false;
 
 const STILL_SERVED = ["/api/stripe/webhook"]; // checks Stripe's signature itself
 
@@ -24,8 +24,8 @@ export function isSiteOffline(vars: EnvVars = process.env): boolean {
   const flag = vars.SITE_OFFLINE?.trim().toLowerCase();
   if (flag === "true") return true;
   if (flag === "false") return false;
-  // Local dev and Vercel previews stay usable so fixes can be reviewed. If
-  // VERCEL_ENV is missing on a production build, stay offline.
+  // Local dev and Vercel previews stay usable so fixes can be reviewed even
+  // while production is switched off.
   if (vars.NODE_ENV !== "production" || vars.VERCEL_ENV === "preview") return false;
   return OFFLINE_BY_DEFAULT;
 }

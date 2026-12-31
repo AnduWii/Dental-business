@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { isSiteOffline, offlineResponse, servedWhileOffline } from "@/lib/offline";
 
 describe("site offline switch", () => {
-  it("is offline in production, including when VERCEL_ENV is missing", () => {
-    expect(isSiteOffline({ NODE_ENV: "production", VERCEL_ENV: "production" })).toBe(true);
-    expect(isSiteOffline({ NODE_ENV: "production" })).toBe(true);
+  it("is online in production unless SITE_OFFLINE is set", () => {
+    expect(isSiteOffline({ NODE_ENV: "production", VERCEL_ENV: "production" })).toBe(false);
+    expect(isSiteOffline({ NODE_ENV: "production" })).toBe(false);
+    expect(isSiteOffline({ NODE_ENV: "production", VERCEL_ENV: "production", SITE_OFFLINE: "true" })).toBe(true);
   });
 
   it("leaves previews and local dev usable", () => {

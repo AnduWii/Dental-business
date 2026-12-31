@@ -77,12 +77,12 @@ project, real fix: Supabase Pro). Vercel deployment-hash URLs (`catchline-xxxxx-
 are per-deploy throwaways, never configure anything against them. The demo conversation on the
 landing page must never show the AI offering/booking appointment times (Terms consistency).
 
-## ⛔ Website offline (2026-12-22, owner request)
-The live site returns a 503 notice for every page, form and signed-in API until the security and
-legal check is done (`src/lib/offline.ts`, applied in `src/middleware.ts`). The phone and text
-line is paused too (owner decision, same day): calls get a busy signal, texts get no reply and are
-not stored, and the waitlist cron sends nothing. Only the Stripe webhook still runs. Previews and local dev are not blocked. To bring it
-back: set `SITE_OFFLINE=false` in Vercel and redeploy. Do not do this without the owner's say-so.
+## Website back online (2026-12-31, owner request)
+The site was offline from 2026-12-22 to 2026-12-31 (503 notice, phone and text line paused) for a
+security and legal check. The owner brought it back on 2026-12-31: `OFFLINE_BY_DEFAULT` is now
+`false` in `src/lib/offline.ts`, so pages, forms, the phone line, texts and the waitlist cron all
+run again. The switch stays: set `SITE_OFFLINE=true` in Vercel and redeploy to take everything
+offline again (only the Stripe webhook keeps running). Previews and local dev are never blocked.
 
 ## ▶ Immediate next steps (where we left off, 2026-10-24)
 The platform is LIVE end to end (text + call + AI intake + front-desk page all verified on the
